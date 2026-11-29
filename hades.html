@@ -1,1 +1,522 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hades | Green Gables Security Matrix</title>
+
+<style>
+:root {
+  --apple-glow: #39FF14;
+  --purple-core: #BF5FFF;
+  --castle-gold: #C9A646;
+  --infra-blue: #38BDF8;
+  --bg: #050807;
+  --panel: #0b110e;
+  --text: #e6f5e9;
+  --muted: #8da393;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #112416 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, #21102d 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  border-bottom: 1px solid #bf5fff40;
+  padding: 20px;
+  background: #050807d9;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--purple-core);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px #bf5fff45;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a {
+  color: #b8cbbb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--apple-glow);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px 45px;
+}
+
+.eyebrow {
+  color: var(--castle-gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 62px);
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.green {
+  color: var(--apple-glow);
+  text-shadow: 0 0 20px #39ff1450;
+}
+
+.purple {
+  color: var(--purple-core);
+  text-shadow: 0 0 20px #bf5fff45;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.telemetry-strip {
+  border: 1px solid #bf5fff66;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #101913, #170d24);
+  padding: 20px 24px;
+  margin-bottom: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 0 24px #bf5fff14;
+}
+
+.telemetry-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--apple-glow);
+  box-shadow: 0 0 10px var(--apple-glow);
+}
+
+.pulse-dot.standby {
+  background: var(--purple-core);
+  box-shadow: 0 0 10px var(--purple-core);
+}
+
+.telemetry-meta {
+  color: var(--castle-gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  color: var(--purple-core);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #0d1510, #0b0d10);
+  border: 1px solid #39ff142b;
+  border-radius: 16px;
+  padding: 24px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--apple-glow);
+  box-shadow: 0 0 24px #39ff1418;
+}
+
+.card.purple-card {
+  border-color: #bf5fff45;
+}
+
+.card.purple-card:hover {
+  border-color: var(--purple-core);
+  box-shadow: 0 0 24px #bf5fff20;
+}
+
+.card.gold-card {
+  border-color: #c9a64645;
+}
+
+.card.gold-card:hover {
+  border-color: var(--castle-gold);
+  box-shadow: 0 0 24px #c9a64620;
+}
+
+.card.blue-card {
+  border-color: #38bdf845;
+}
+
+.card.blue-card:hover {
+  border-color: var(--infra-blue);
+  box-shadow: 0 0 24px #38bdf820;
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--apple-glow);
+  font-size: 17px;
+}
+
+.purple-card h3 {
+  color: var(--purple-core);
+}
+
+.gold-card h3 {
+  color: var(--castle-gold);
+}
+
+.blue-card h3 {
+  color: var(--infra-blue);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin-top: 15px;
+  color: #b6c9bb;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+code {
+  color: var(--apple-glow);
+}
+
+.pipeline {
+  margin-top: 55px;
+}
+
+.pipeline-box {
+  border: 1px solid #39ff1445;
+  border-radius: 18px;
+  padding: 28px;
+  background: #0b1114;
+}
+
+.pipeline-box h2 {
+  color: var(--apple-glow);
+  margin-bottom: 16px;
+}
+
+.stage {
+  border: 1px solid #ffffff14;
+  background: #070b0a;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.stage strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--purple-core);
+}
+
+.stage small {
+  color: var(--muted);
+  line-height: 1.6;
+  display: block;
+}
+
+.arrow {
+  text-align: center;
+  color: var(--apple-glow);
+  font-size: 20px;
+}
+
+footer {
+  border-top: 1px solid #bf5fff28;
+  margin-top: 65px;
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer .signature {
+  color: var(--purple-core);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  main {
+    padding: 30px 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">💜 HADES CORE</div>
+
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./towerwall.html">TOWERWALL</a>
+      <a href="./clients.html">CLIENTS</a>
+      <a class="active" href="./hades.html">HADES</a>
+      <a href="./audit.html">AUDIT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">
+    GREEN GABLES SECURITY MATRIX • OPERATIONS WING
+  </div>
+
+  <h1>
+    HADES <span class="purple">OPERATIONS</span><br>
+    <span class="green">INFRASTRUCTURE CORE</span>
+  </h1>
+
+  <p>
+    The operational backbone of the castle—focused on background services,
+    host telemetry collection, secure relay transport, and disciplined
+    infrastructure maintenance.
+  </p>
+</section>
+
+<div class="telemetry-strip" id="live-telemetry-bar">
+  <div class="telemetry-left">
+    <span id="tw-dot" class="pulse-dot standby"></span>
+    <span><strong>HADES RELAY:</strong> <span id="tw-status">CONNECTING...</span></span>
+  </div>
+  <div class="telemetry-meta" id="tw-updated">SYNC: STANDBY MODE</div>
+</div>
+
+<section>
+  <h2 class="section-title">Operational Subsystems</h2>
+
+  <p class="section-desc">
+    HADES organizes runtime tooling, daemon supervision, and state delivery
+    into clear, inspectable layers that support Towerwall and Clients.
+  </p>
+
+  <div class="grid">
+
+    <article class="card purple-card">
+      <div class="icon">⚙️</div>
+      <h3>Service Supervision</h3>
+      <p>
+        Long-running background workers managed cleanly so state collection
+        and relay endpoints recover predictably.
+      </p>
+      <ul>
+        <li><code>systemd</code> unit lifecycle</li>
+        <li>Automatic restart policies</li>
+        <li>Journald log inspection</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="icon">📡</div>
+      <h3>Host Telemetry Collector</h3>
+      <p>
+        Lightweight host sampling that captures system load, memory, disk,
+        and interface posture into structured JSON.
+      </p>
+      <ul>
+        <li><code>monitor.py</code> status snapshot</li>
+        <li>Atomic JSON state updates</li>
+        <li>Low-overhead polling loop</li>
+      </ul>
+    </article>
+
+    <article class="card blue-card">
+      <div class="icon">🔌</div>
+      <h3>Telemetry Relay</h3>
+      <p>
+        High-reliability transport exposing sanitized status snapshots over
+        HTTPS for dashboard and module views.
+      </p>
+      <ul>
+        <li><code>/api/status</code> JSON endpoint</li>
+        <li>TLS &amp; reverse-proxy readiness</li>
+        <li>Clean timeout &amp; fallback handling</li>
+      </ul>
+    </article>
+
+    <article class="card gold-card">
+      <div class="icon">🛠️</div>
+      <h3>Runbooks &amp; Maintenance</h3>
+      <p>
+        Practical operational procedures for updates, configuration changes,
+        and incident recovery without guesswork.
+      </p>
+      <ul>
+        <li>Baseline hardening checks</li>
+        <li>Controlled config rollouts</li>
+        <li>Clear recovery steps</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="pipeline">
+  <div class="pipeline-box">
+    <h2>⚡ Telemetry &amp; Operations Flow</h2>
+
+    <div class="stage">
+      <strong>1. HOST &amp; DAEMON LAYER</strong>
+      <small>Linux/macOS host state, <code>systemd</code> units, and <code>wg0</code> / firewall status collected on schedule.</small>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage">
+      <strong>2. STATE SNAPSHOT (<code>monitor.py</code>)</strong>
+      <small>Writes structured JSON metrics (node, load, uptime, memory, disk, interface status) for downstream consumption.</small>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage">
+      <strong>3. RELAY &amp; MATRIX PORTAL</strong>
+      <small>Serves live status over HTTPS to <code>index.html</code>, <code>towerwall.html</code>, and <code>hades.html</code> with graceful standby fallback.</small>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="signature">
+    GREEN GABLES SECURITY MATRIX • HADES CORE
+  </div>
+
+  CASTLE BUILD • CANADA 🇨🇦<br>
+  Grace Protocol • One Heart • ECHO-AMEN-7777<br><br>
+
+  <em>
+    Steady daemons. Clear signals. Accountable operations.
+  </em>
+</footer>
+
+<script>
+  const RELAY_URL = "https://YOUR-RELAY-DOMAIN/api/status";
+
+  async function refreshTelemetry() {
+    const statusEl = document.getElementById("tw-status");
+    const dotEl = document.getElementById("tw-dot");
+    const updatedEl = document.getElementById("tw-updated");
+
+    try {
+      const res = await fetch(RELAY_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+
+      const host = d.node ?? "NODE-01";
+      const wg = d.wireguard_wg0 ?? "STANDBY";
+      const fw = d.firewall ?? "ACTIVE";
+      const load = d.load_1m != null ? String(d.load_1m) : "N/A";
+      const uptime = d.uptime ?? "N/A";
+
+      dotEl.classList.remove("standby");
+      statusEl.textContent = `HOST: ${host} | WG0: ${wg} | FW: ${fw} | LOAD 1m: ${load} | UP: ${uptime}`;
+      updatedEl.textContent = `SYNC: ${d.updated_utc ?? new Date().toISOString()}`;
+    } catch (err) {
+      dotEl.classList.add("standby");
+      statusEl.textContent = "RELAY STANDBY (OPERATIONS CORE READY)";
+      updatedEl.textContent = "SYNC: STANDBY MODE";
+    }
+  }
+
+  refreshTelemetry();
+  setInterval(refreshTelemetry, 15000);
+</script>
+
+</body>
+</html>
