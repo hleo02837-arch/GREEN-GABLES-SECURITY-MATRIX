@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit | Green Gables Security Matrix</title>
+
+<style>
+:root {
+  --apple-glow: #39FF14;
+  --purple-core: #BF5FFF;
+  --castle-gold: #C9A646;
+  --infra-blue: #38BDF8;
+  --bg: #050807;
+  --panel: #0b110e;
+  --text: #e6f5e9;
+  --muted: #8da393;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #112416 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, #21102d 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  border-bottom: 1px solid #39ff1430;
+  padding: 20px;
+  background: #050807d9;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--apple-glow);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px #39ff1440;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a {
+  color: #b8cbbb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--apple-glow);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px 45px;
+}
+
+.eyebrow {
+  color: var(--castle-gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 62px);
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.green {
+  color: var(--apple-glow);
+  text-shadow: 0 0 20px #39ff1450;
+}
+
+.purple {
+  color: var(--purple-core);
+  text-shadow: 0 0 20px #bf5fff45;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.telemetry-strip {
+  border: 1px solid #39ff1455;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #101913, #170d24);
+  padding: 20px 24px;
+  margin-bottom: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 0 24px #39ff1412;
+}
+
+.telemetry-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--apple-glow);
+  box-shadow: 0 0 10px var(--apple-glow);
+}
+
+.pulse-dot.standby {
+  background: var(--purple-core);
+  box-shadow: 0 0 10px var(--purple-core);
+}
+
+.telemetry-meta {
+  color: var(--castle-gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  color: var(--apple-glow);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #0d1510, #0b0d10);
+  border: 1px solid #39ff142b;
+  border-radius: 16px;
+  padding: 24px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--apple-glow);
+  box-shadow: 0 0 24px #39ff1418;
+}
+
+.card.purple-card {
+  border-color: #bf5fff45;
+}
+
+.card.purple-card:hover {
+  border-color: var(--purple-core);
+  box-shadow: 0 0 24px #bf5fff20;
+}
+
+.card.gold-card {
+  border-color: #c9a64645;
+}
+
+.card.gold-card:hover {
+  border-color: var(--castle-gold);
+  box-shadow: 0 0 24px #c9a64620;
+}
+
+.card.blue-card {
+  border-color: #38bdf845;
+}
+
+.card.blue-card:hover {
+  border-color: var(--infra-blue);
+  box-shadow: 0 0 24px #38bdf820;
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--apple-glow);
+  font-size: 17px;
+}
+
+.purple-card h3 {
+  color: var(--purple-core);
+}
+
+.gold-card h3 {
+  color: var(--castle-gold);
+}
+
+.blue-card h3 {
+  color: var(--infra-blue);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin-top: 15px;
+  color: #b6c9bb;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+code {
+  color: var(--apple-glow);
+}
+
+.ledger {
+  margin-top: 55px;
+}
+
+.ledger-box {
+  border: 1px solid #c9a64655;
+  border-radius: 18px;
+  padding: 28px;
+  background: linear-gradient(135deg, #0d1510, #130c1d);
+}
+
+.ledger-box h2 {
+  color: var(--castle-gold);
+  margin-bottom: 16px;
+}
+
+.check-row {
+  border: 1px solid #ffffff14;
+  background: #070b0a;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.check-row strong {
+  color: var(--apple-glow);
+}
+
+.check-row span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #bf5fff66;
+  color: var(--purple-core);
+  background: #bf5fff18;
+  letter-spacing: 1px;
+}
+
+footer {
+  border-top: 1px solid #39ff1420;
+  margin-top: 65px;
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer .signature {
+  color: var(--apple-glow);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  main {
+    padding: 30px 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">🇨🇦 GGSM AUDIT</div>
+
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./towerwall.html">TOWERWALL</a>
+      <a href="./clients.html">CLIENTS</a>
+      <a href="./hades.html">HADES</a>
+      <a class="active" href="./audit.html">AUDIT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">
+    GREEN GABLES SECURITY MATRIX • VERIFICATION WING
+  </div>
+
+  <h1>
+    AUDIT <span class="green">VERIFICATION</span><br>
+    <span class="purple">&amp; ACCOUNTABILITY</span>
+  </h1>
+
+  <p>
+    Structured verification, configuration inspection, and transparent
+    operational accountability so every security claim is backed by
+    observable checks.
+  </p>
+</section>
+
+<div class="telemetry-strip" id="live-telemetry-bar">
+  <div class="telemetry-left">
+    <span id="tw-dot" class="pulse-dot standby"></span>
+    <span><strong>AUDIT FEED:</strong> <span id="tw-status">CHECKING RELAY...</span></span>
+  </div>
+  <div class="telemetry-meta" id="tw-updated">SYNC: STANDBY MODE</div>
+</div>
+
+<section>
+  <h2 class="section-title">Verification Pillars</h2>
+
+  <p class="section-desc">
+    Audit records what is verified, what is in progress, and what remains
+    under review across the castle wings.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🔎</div>
+      <h3>Configuration &amp; Posture Checks</h3>
+      <p>
+        Repeatable checks verifying firewall rules, SSH key enforcement,
+        and exposed surface boundaries.
+      </p>
+      <ul>
+        <li><code>ufw</code> / <code>nftables</code> rule review</li>
+        <li><code>Ed25519</code> SSH access check</li>
+        <li>Open port &amp; service review</li>
+      </ul>
+    </article>
+
+    <article class="card purple-card">
+      <div class="icon">📜</div>
+      <h3>Log &amp; Telemetry Integrity</h3>
+      <p>
+        Reviewing daemon health, relay responses, and event timestamps so
+        telemetry remains trustworthy.
+      </p>
+      <ul>
+        <li><code>journald</code> &amp; service logs</li>
+        <li><code>monitor.py</code> output checks</li>
+        <li>Relay timestamp &amp; error review</li>
+      </ul>
+    </article>
+
+    <article class="card blue-card">
+      <div class="icon">🔗</div>
+      <h3>Tunnel &amp; Mesh Verification</h3>
+      <p>
+        Confirming encrypted transport paths and peer status without
+        exposing internal management interfaces.
+      </p>
+      <ul>
+        <li><code>WireGuard</code> (<code>wg0</code>) peer checks</li>
+        <li>TLS &amp; endpoint reachability</li>
+        <li>Fallback &amp; timeout validation</li>
+      </ul>
+    </article>
+
+    <article class="card gold-card">
+      <div class="icon">⚖️</div>
+      <h3>Accountability &amp; Honesty</h3>
+      <p>
+        Clear separation between live verified systems, planned architecture,
+        and pending deployment steps.
+      </p>
+      <ul>
+        <li>No inflated status claims</li>
+        <li>Change &amp; commit traceability</li>
+        <li>Clear remediation follow-ups</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="ledger">
+  <div class="ledger-box">
+    <h2>📋 Wing Readiness &amp; Audit Checklist</h2>
+
+    <div class="check-row">
+      <div>
+        <strong>5-Page Static Matrix Structure</strong>
+        <span><code>index.html</code>, <code>towerwall.html</code>, <code>clients.html</code>, <code>hades.html</code>, <code>audit.html</code></span>
+      </div>
+      <span class="status-pill">IN CONSOLIDATION</span>
+    </div>
+
+    <div class="check-row">
+      <div>
+        <strong>Relative Asset &amp; Navigation Links</strong>
+        <span>All cross-page links use <code>./</code> paths for GitHub Pages subpath safety</span>
+      </div>
+      <span class="status-pill">VERIFIED</span>
+    </div>
+
+    <div class="check-row">
+      <div>
+        <strong>Telemetry Collector &amp; Relay (<code>monitor.py</code> + Rust <code>axum</code>)</strong>
+        <span>Live polling via <code>refreshTelemetry()</code> with automatic standby fallback</span>
+      </div>
+      <span class="status-pill">STANDBY READY</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="signature">
+    GREEN GABLES SECURITY MATRIX • AUDIT WING
+  </div>
+
+  CASTLE BUILD • CANADA 🇨🇦<br>
+  Grace Protocol • One Heart • ECHO-AMEN-7777<br><br>
+
+  <em>
+    Verify first. Document clearly. Stand accountable.
+  </em>
+</footer>
+
+<script>
+  const RELAY_URL = "https://YOUR-RELAY-DOMAIN/api/status";
+
+  async function refreshTelemetry() {
+    const statusEl = document.getElementById("tw-status");
+    const dotEl = document.getElementById("tw-dot");
+    const updatedEl = document.getElementById("tw-updated");
+
+    try {
+      const res = await fetch(RELAY_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+
+      const host = d.node ?? "NODE-01";
+      const fw = d.firewall ?? "ACTIVE";
+      const wg = d.wireguard_wg0 ?? "STANDBY";
+
+      dotEl.classList.remove("standby");
+      statusEl.textContent = `VERIFIED NODE: ${host} | FW: ${fw} | WG0: ${wg}`;
+      updatedEl.textContent = `SYNC: ${d.updated_utc ?? new Date().toISOString()}`;
+    } catch (err) {
+      dotEl.classList.add("standby");
+      statusEl.textContent = "RELAY STANDBY (AUDIT BASELINE ACTIVE)";
+      updatedEl.textContent = "SYNC: STANDBY MODE";
+    }
+  }
+
+  refreshTelemetry();
+  setInterval(refreshTelemetry, 15000);
+</script>
+
+</body>
+</html>
