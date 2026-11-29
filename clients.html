@@ -1,1 +1,541 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clients | Green Gables Security Matrix</title>
+
+<style>
+:root {
+  --apple-glow: #39FF14;
+  --purple-core: #BF5FFF;
+  --castle-gold: #C9A646;
+  --infra-blue: #38BDF8;
+  --bg: #050807;
+  --panel: #0b110e;
+  --text: #e6f5e9;
+  --muted: #8da393;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #112416 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, #21102d 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  border-bottom: 1px solid #39ff1430;
+  padding: 20px;
+  background: #050807d9;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--apple-glow);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px #39ff1440;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a {
+  color: #b8cbbb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--apple-glow);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px 45px;
+}
+
+.eyebrow {
+  color: var(--castle-gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 62px);
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.green {
+  color: var(--apple-glow);
+  text-shadow: 0 0 20px #39ff1450;
+}
+
+.purple {
+  color: var(--purple-core);
+  text-shadow: 0 0 20px #bf5fff45;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.banner {
+  border: 1px solid #c9a64655;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #111b13, #160e20);
+  padding: 24px;
+  margin-bottom: 45px;
+  text-align: center;
+  box-shadow: 0 0 25px #39ff1408;
+}
+
+.banner strong {
+  color: var(--castle-gold);
+}
+
+.section-title {
+  color: var(--apple-glow);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #0d1510, #0b0d10);
+  border: 1px solid #39ff142b;
+  border-radius: 16px;
+  padding: 24px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--apple-glow);
+  box-shadow: 0 0 24px #39ff1418;
+}
+
+.card.purple-card {
+  border-color: #bf5fff45;
+}
+
+.card.purple-card:hover {
+  border-color: var(--purple-core);
+  box-shadow: 0 0 24px #bf5fff20;
+}
+
+.card.gold-card {
+  border-color: #c9a64645;
+}
+
+.card.gold-card:hover {
+  border-color: var(--castle-gold);
+  box-shadow: 0 0 24px #c9a64620;
+}
+
+.card.blue-card {
+  border-color: #38bdf845;
+}
+
+.card.blue-card:hover {
+  border-color: var(--infra-blue);
+  box-shadow: 0 0 24px #38bdf820;
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--apple-glow);
+  font-size: 17px;
+}
+
+.purple-card h3 {
+  color: var(--purple-core);
+}
+
+.gold-card h3 {
+  color: var(--castle-gold);
+}
+
+.blue-card h3 {
+  color: var(--infra-blue);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin-top: 15px;
+  color: #b6c9bb;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.architecture {
+  margin-top: 55px;
+}
+
+.architecture-box {
+  border: 1px solid #bf5fff50;
+  border-radius: 18px;
+  padding: 28px;
+  background: #100c18;
+}
+
+.architecture-box h2 {
+  color: var(--purple-core);
+  margin-bottom: 18px;
+}
+
+.layer {
+  border: 1px solid #ffffff12;
+  background: #080c0a;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.layer strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--apple-glow);
+}
+
+.layer small {
+  color: var(--muted);
+}
+
+.arrow {
+  text-align: center;
+  color: var(--castle-gold);
+  font-size: 22px;
+}
+
+.principles {
+  margin-top: 55px;
+}
+
+.principles h2 {
+  color: var(--castle-gold);
+  margin-bottom: 18px;
+}
+
+.principle-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.principle {
+  background: #0c110e;
+  border: 1px solid #c9a64625;
+  padding: 18px;
+  border-radius: 12px;
+  color: #d8e7dc;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid #39ff1420;
+  margin-top: 65px;
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer .signature {
+  color: var(--apple-glow);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  main {
+    padding: 30px 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">🇨🇦 GGSM</div>
+
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./towerwall.html">TOWERWALL</a>
+      <a class="active" href="./clients.html">CLIENTS</a>
+      <a href="./hades.html">HADES</a>
+      <a href="./audit.html">AUDIT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">
+    GREEN GABLES SECURITY MATRIX • CANADA
+  </div>
+
+  <h1>
+    CLIENT <span class="green">SERVICES</span><br>
+    <span class="purple">SECURITY MATRIX</span>
+  </h1>
+
+  <p>
+    A Canadian cybersecurity architecture built around
+    resilience, transparency, protection, accountability,
+    and responsible technology stewardship.
+  </p>
+</section>
+
+<div class="banner">
+  <strong>THE CLIENT MISSION</strong><br><br>
+  Security should be understandable.
+  Infrastructure should be accountable.
+  Protection should be built on trust.
+</div>
+
+<section>
+  <h2 class="section-title">Security Service Framework</h2>
+
+  <p class="section-desc">
+    The Green Gables Security Matrix organizes its service
+    architecture into foundational protection, secure
+    infrastructure, monitoring, and accountability.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🛡️</div>
+      <h3>Infrastructure Protection</h3>
+      <p>
+        A defensive foundation designed to help protect
+        systems, services, and authorized network access.
+      </p>
+      <ul>
+        <li>Firewall policy planning</li>
+        <li>Network segmentation concepts</li>
+        <li>Secure access architecture</li>
+      </ul>
+    </article>
+
+    <article class="card purple-card">
+      <div class="icon">🔐</div>
+      <h3>Secure Connectivity</h3>
+      <p>
+        Encrypted communication architecture and
+        responsible access-management practices.
+      </p>
+      <ul>
+        <li>VPN design concepts</li>
+        <li>Identity and access controls</li>
+        <li>Connection security review</li>
+      </ul>
+    </article>
+
+    <article class="card gold-card">
+      <div class="icon">📋</div>
+      <h3>Security Assessment</h3>
+      <p>
+        Structured reviews that help identify weaknesses,
+        document risks, and support improvement.
+      </p>
+      <ul>
+        <li>Configuration reviews</li>
+        <li>Risk documentation</li>
+        <li>Security recommendations</li>
+      </ul>
+    </article>
+
+    <article class="card blue-card">
+      <div class="icon">📡</div>
+      <h3>Monitoring &amp; Visibility</h3>
+      <p>
+        A responsible telemetry framework designed to
+        provide visibility into infrastructure health
+        and system activity.
+      </p>
+      <ul>
+        <li>System health concepts</li>
+        <li>Event visibility</li>
+        <li>Operational reporting</li>
+      </ul>
+    </article>
+
+    <article class="card purple-card">
+      <div class="icon">♻️</div>
+      <h3>Resilience &amp; Recovery</h3>
+      <p>
+        Planning for continuity, recovery, and the
+        ability to restore critical operations.
+      </p>
+      <ul>
+        <li>Backup planning</li>
+        <li>Recovery procedures</li>
+        <li>Continuity documentation</li>
+      </ul>
+    </article>
+
+    <article class="card gold-card">
+      <div class="icon">🇨🇦</div>
+      <h3>Canadian Stewardship</h3>
+      <p>
+        A Canada-rooted vision for responsible technology,
+        transparent operations, and security-minded service.
+      </p>
+      <ul>
+        <li>Privacy-conscious design</li>
+        <li>Responsible data handling</li>
+        <li>Trust and accountability</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="architecture">
+
+  <div class="architecture-box">
+    <h2>🏰 Castle Architecture</h2>
+
+    <p class="section-desc">
+      The platform is organized into distinct functional
+      layers. This diagram represents the intended
+      architecture, not a claim that all services
+      are currently deployed.
+    </p>
+
+    <div class="layer">
+      <strong>CLIENTS — SERVICE INTERFACE</strong>
+      <small>Service framework • communication • documentation</small>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">
+      <strong>TOWERWALL — DEFENSIVE FOUNDATION</strong>
+      <small>Firewall concepts • access control • secure perimeter</small>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">
+      <strong>HADES — OPERATIONS CORE</strong>
+      <small>Infrastructure • relay architecture • operations</small>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">
+      <strong>AUDIT — ACCOUNTABILITY</strong>
+      <small>Verification • records • review • documentation</small>
+    </div>
+
+  </div>
+</section>
+
+<section class="principles">
+  <h2>Our Foundation</h2>
+
+  <div class="principle-list">
+    <div class="principle">🙏 Grace Before Power</div>
+    <div class="principle">🧠 Wisdom Before Action</div>
+    <div class="principle">🛡️ Protection With Purpose</div>
+    <div class="principle">🤝 Service Before Recognition</div>
+    <div class="principle">🔎 Transparency &amp; Accountability</div>
+    <div class="principle">🇨🇦 Canadian Identity</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="signature">
+    GREEN GABLES SECURITY MATRIX
+  </div>
+
+  CASTLE BUILD • CANADA 🇨🇦<br>
+  Grace Protocol • One Heart • ECHO-AMEN-7777<br><br>
+
+  <em>
+    Grace before power. Wisdom before action.
+    Service before recognition.
+  </em>
+</footer>
+
+</body>
+</html>
