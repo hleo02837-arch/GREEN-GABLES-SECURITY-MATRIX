@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,11 +39,10 @@ body {
 
 header {
   border-bottom: 1px solid #1e3a5f80;
-  background: #060d19eb;
+  background: #060d19f2;
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(8px);
 }
 
 .topbar {
@@ -98,37 +98,6 @@ header {
   padding: 10px 16px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: 0.2s ease;
-}
-
-.cta-top:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
-
-.wing-nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 18px 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.wing-nav a {
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.wing-nav a:hover,
-.wing-nav a.active {
-  color: var(--apple-glow);
-  background: #39ff1414;
 }
 
 main {
@@ -185,12 +154,6 @@ h1 .gold {
   padding: 13px 22px;
   border-radius: 999px;
   display: inline-block;
-  transition: 0.2s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
 }
 
 .btn-secondary {
@@ -203,12 +166,6 @@ h1 .gold {
   padding: 13px 22px;
   border-radius: 999px;
   display: inline-block;
-  transition: 0.2s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--gold);
-  color: var(--gold);
 }
 
 .sub-strip {
@@ -225,7 +182,6 @@ h1 .gold {
   overflow: hidden;
   background: #0c192d;
   margin-bottom: 48px;
-  box-shadow: 0 12px 30px #00000055;
 }
 
 .hero-frame img {
@@ -263,13 +219,11 @@ h1 .gold {
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 22px 20px;
-  transition: 0.22s ease;
+  transition: 0.2s ease;
 }
 
 .module-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--apple-glow);
-  box-shadow: 0 0 22px #39ff1420;
+  border-color: var(--gold);
 }
 
 .mod-badge {
@@ -288,15 +242,6 @@ h1 .gold {
   font-size: 18px;
   font-weight: 900;
   margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.module-card h3 .go {
-  color: var(--gold);
-  font-size: 15px;
 }
 
 .module-card p {
@@ -355,14 +300,6 @@ h1 .gold {
 
     <a href="./towerwall.html" class="cta-top">Enter the Castle →</a>
   </div>
-
-  <nav class="wing-nav" aria-label="Castle Wings">
-    <a class="active" href="./index.html">HOME</a>
-    <a href="./towerwall.html">TOWERWALL</a>
-    <a href="./hades.html">HADES</a>
-    <a href="./clients.html">CLIENTS</a>
-    <a href="./audit.html">AUDIT</a>
-  </nav>
 </header>
 
 <main>
@@ -396,31 +333,31 @@ h1 .gold {
 
   <section id="system">
     <h2 class="section-heading">THE SYSTEM — One Castle. Four Core Modules.</h2>
-    <p class="section-sub">Every layer has a job. Together they form one protected kingdom. Tap any module to enter.</p>
+    <p class="section-sub">Every layer has a job. Together they form one protected kingdom.</p>
 
     <div class="modules-grid">
 
       <a href="./towerwall.html" class="module-card">
         <span class="mod-badge">MODULE 01</span>
-        <h3><span>🏰 TOWERWALL</span> <span class="go">→</span></h3>
+        <h3>🏰 TOWERWALL</h3>
         <p><strong>Security foundation.</strong> Identity, access, encryption, perimeter defence — grace before power.</p>
       </a>
 
       <a href="./hades.html" class="module-card">
         <span class="mod-badge">MODULE 02</span>
-        <h3><span>⚙️ HADES</span> <span class="go">→</span></h3>
+        <h3>⚙️ HADES</h3>
         <p><strong>Operations &amp; infrastructure.</strong> Systems, uptime, automation, steady hands behind the castle.</p>
       </a>
 
       <a href="./clients.html" class="module-card">
         <span class="mod-badge">MODULE 03</span>
-        <h3><span>👥 CLIENTS</span> <span class="go">→</span></h3>
+        <h3>👥 CLIENTS</h3>
         <p><strong>Platform interface &amp; service.</strong> People first. Service with compassion and trusted care.</p>
       </a>
 
       <a href="./audit.html" class="module-card">
         <span class="mod-badge">MODULE 04</span>
-        <h3><span>📋 AUDIT</span> <span class="go">→</span></h3>
+        <h3>📋 AUDIT</h3>
         <p><strong>Verification &amp; accountability.</strong> Records, proof, truth — integrity before recognition.</p>
       </a>
 
