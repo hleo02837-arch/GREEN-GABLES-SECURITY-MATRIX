@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,64 +9,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Green Gables - Real Check</title>
 <style>
-body{background:#07101f;color:#f1f5f9;font-family:system-ui;padding:18px}
-h1{font-size:28px}
-.purple{color:#a855f7}
-.card{background:#0e1e36;border:1px solid #a855f7;border-radius:16px;padding:16px;margin:12px 0}
-button{background:linear-gradient(135deg,#00ff66,#a855f7);color:white;border:0;padding:12px 18px;border-radius:999px;font-weight:800}
-input{width:100%;padding:10px;border-radius:10px;border:1px solid #1e3a5f;background:#060d19;color:white;margin:6px 0}
-small{color:#94a3b8}
+:root {
+  --apple-glow: #39FF14;
+  --purple-core: #BF5FFF;
+  --bg: #050807;
+  --panel: #0b110e;
+  --card-grad: linear-gradient(145deg, #0d1711, #140b22);
+  --text: #e6f5e9;
+  --muted: #8da393;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #132918 0%, transparent 38%),
+    radial-gradient(circle at 85% 20%, #241033 0%, transparent 38%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 18px;
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  color: var(--apple-glow);
+  text-shadow: 0 0 18px #39ff1440;
+}
+
+.purple {
+  color: var(--purple-core);
+  text-shadow: 0 0 18px #bf5fff45;
+}
+
+.card {
+  background: var(--card-grad);
+  border: 1px solid #bf5fff66;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 0 22px #39ff1414;
+}
+
+.card b {
+  color: var(--apple-glow);
+}
+
+button {
+  background: linear-gradient(135deg, var(--apple-glow), var(--purple-core));
+  color: #050807;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  box-shadow: 0 0 14px #bf5fff33;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #bf5fff55;
+  background: var(--panel);
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--apple-glow);
+  box-shadow: 0 0 10px #39ff1433;
+}
+
+small {
+  color: var(--muted);
+}
+
+ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+li {
+  margin: 6px 0;
+}
 </style>
 </head>
 <body>
-<h1>🍏 Green Gables <span class="purple">Real Check</span></h1>
-<p><small>Real measurement only — no fake numbers. ECHO-AMEN-7777</small></p>
+<h1>🍏 Green Gables <span class="purple">Real Check 💜</span></h1>
+<p><small>Real measurement only - no fake numbers. ECHO-AMEN-7777</small></p>
 
 <div class="card">
-<b>Real Time:</b> <span id="time">Checking...</span><br>
-<b>Internet:</b> <span id="online">Checking...</span><br>
-<b>Battery:</b> <span id="battery">Checking...</span>
+  <b>Real Time:</b> <span id="time">Checking...</span><br>
+  <b>Internet:</b> <span id="online">Checking...</span><br>
+  <b>Battery:</b> <span id="battery">Checking...</span>
 </div>
 
 <div class="card">
-<b>Real Page Check:</b><br>
-Towerwall: <span id="c-towerwall">—</span><br>
-Clients: <span id="c-clients">—</span><br>
-Hades: <span id="c-hades">—</span><br>
-Audit: <span id="c-audit">—</span><br
-<br><br>
-<button onclick="runCheck()">Run Real Check</button>
+  <b>Real Page Check:</b><br>
+  Towerwall: <span id="c-towerwall">-</span><br>
+  Clients: <span id="c-clients">-</span><br>
+  Hades: <span id="c-hades">-</span><br>
+  Audit: <span id="c-audit">-</span><br><br>
+  <button type="button" onclick="runCheck()">Run Real Check</button>
 </div>
 
 <div class="card">
-<b>My Real Devices (your house only):</b><br>
-<input id="devName" placeholder="Example: My Phone">
-<button onclick="addDevice()">Add Device</button>
-<ul id="devList"></ul>
-<small>Saved on THIS phone only. Your list, not an automatic network scan.</small>
+  <b>My Real Devices (your house only):</b><br>
+  <input id="devName" placeholder="Example: My Phone">
+  <button type="button" onclick="addDevice()">Add Device</button>
+  <ul id="devList"></ul>
+  <small>Saved on THIS phone only. Your list, not an automatic network scan.</small>
 </div>
 
 <script>
 function tick(){
   document.getElementById("time").textContent = new Date().toLocaleString();
-  document.getElementById("online").textContent = navigator.onLine ? "🟢 ONLINE - Real" : "🔴 OFFLINE - Real";
+  document.getElementById("online").textContent = navigator.onLine ? "🍏 ONLINE - Real browser flag" : "💜 OFFLINE - Real browser flag";
 }
 setInterval(tick,1000); tick();
 if(navigator.getBattery){
   navigator.getBattery().then(b=>{
-    function show(){ document.getElementById("battery").textContent = Math.round(b.level*100)+"% " + (b.charging?"⚡ Charging":"🔋 Not charging") + " - Real"; }
+    function show(){ document.getElementById("battery").textContent = Math.round(b.level*100) + "% (" + (b.charging ? "Charging" : "Not charging") + ")"; }
     show(); b.addEventListener("levelchange",show); b.addEventListener("chargingchange",show);
   });
 } else {
-  document.getElementById("battery").textContent = "Not available on this device";
+  document.getElementById("battery").textContent = "Not available on this device/browser";
 }
 async function check(url,id){
   let el=document.getElementById(id);
   el.textContent="Checking...";
   try{
     let r=await fetch(url,{cache:"no-store"});
-    el.textContent=r.ok?"🟢 ONLINE - Real, page opened":"🔴 OFFLINE - Real, "+r.status;
-  }catch(e){ el.textContent="🔴 OFFLINE - Real, could not open"; }
+    el.textContent=r.ok?"🍏 ONLINE - Real, page opened":"💜 OFFLINE - Real, page failed ("+r.status+")";
+  }catch(e){ el.textContent="💜 OFFLINE - Real, could not open"; }
 }
 function runCheck(){
   check("./towerwall.html","c-towerwall");
@@ -73,7 +163,20 @@ function runCheck(){
 runCheck();
 let devices=JSON.parse(localStorage.getItem("gg_devices")||"[]");
 function render(){
-  document.getElementById("devList").innerHTML=devices.map((d,i)=>`<li>${d} <button onclick="delDev(${i})">Remove</button></li>`).join("")||"<li>No devices yet</li>";
+  const list=document.getElementById("devList");
+  list.textContent="";
+  devices.forEach((d,i)=>{
+    const li=document.createElement("li");
+    li.textContent=d+" ";
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.textContent="Remove";
+    btn.style.padding="4px 8px";
+    btn.style.marginLeft="6px";
+    btn.onclick=()=>delDev(i);
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
 }
 function addDevice(){
   let v=document.getElementById("devName").value.trim();
@@ -87,3 +190,7 @@ window.addEventListener("online",tick); window.addEventListener("offline",tick);
 </script>
 </body>
 </html>
+
+
+
+
