@@ -31,3 +31,60 @@ Towerwall: <span id="c-towerwall">—</span><br>
 Clients: <span id="c-clients">—</span><br>
 Hades: <span id="c-hades">—</span><br>
 Audit: <span id="c-audit">—</span><br
+<br><br>
+<button onclick="runCheck()">Run Real Check</button>
+</div>
+
+<div class="card">
+<b>My Real Devices (your house only):</b><br>
+<input id="devName" placeholder="Example: My Phone">
+<button onclick="addDevice()">Add Device</button>
+<ul id="devList"></ul>
+<small>Saved on THIS phone only. Your list, not an automatic network scan.</small>
+</div>
+
+<script>
+function tick(){
+  document.getElementById("time").textContent = new Date().toLocaleString();
+  document.getElementById("online").textContent = navigator.onLine ? "🟢 ONLINE - Real" : "🔴 OFFLINE - Real";
+}
+setInterval(tick,1000); tick();
+if(navigator.getBattery){
+  navigator.getBattery().then(b=>{
+    function show(){ document.getElementById("battery").textContent = Math.round(b.level*100)+"% " + (b.charging?"⚡ Charging":"🔋 Not charging") + " - Real"; }
+    show(); b.addEventListener("levelchange",show); b.addEventListener("chargingchange",show);
+  });
+} else {
+  document.getElementById("battery").textContent = "Not available on this device";
+}
+async function check(url,id){
+  let el=document.getElementById(id);
+  el.textContent="Checking...";
+  try{
+    let r=await fetch(url,{cache:"no-store"});
+    el.textContent=r.ok?"🟢 ONLINE - Real, page opened":"🔴 OFFLINE - Real, "+r.status;
+  }catch(e){ el.textContent="🔴 OFFLINE - Real, could not open"; }
+}
+function runCheck(){
+  check("./towerwall.html","c-towerwall");
+  check("./clients.html","c-clients");
+  check("./hades.html","c-hades");
+  check("./audit.html","c-audit");
+}
+runCheck();
+let devices=JSON.parse(localStorage.getItem("gg_devices")||"[]");
+function render(){
+  document.getElementById("devList").innerHTML=devices.map((d,i)=>`<li>${d} <button onclick="delDev(${i})">Remove</button></li>`).join("")||"<li>No devices yet</li>";
+}
+function addDevice(){
+  let v=document.getElementById("devName").value.trim();
+  if(!v) return;
+  devices.push(v); localStorage.setItem("gg_devices",JSON.stringify(devices));
+  document.getElementById("devName").value=""; render();
+}
+function delDev(i){ devices.splice(i,1); localStorage.setItem("gg_devices",JSON.stringify(devices)); render(); }
+render();
+window.addEventListener("online",tick); window.addEventListener("offline",tick);
+</script>
+</body>
+</html>
