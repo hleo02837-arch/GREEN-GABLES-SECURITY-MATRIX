@@ -1,1 +1,33 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Gables - Real Check</title>
+<style>
+body{background:#07101f;color:#f1f5f9;font-family:system-ui;padding:18px}
+h1{font-size:28px}
+.purple{color:#a855f7}
+.card{background:#0e1e36;border:1px solid #a855f7;border-radius:16px;padding:16px;margin:12px 0}
+button{background:linear-gradient(135deg,#00ff66,#a855f7);color:white;border:0;padding:12px 18px;border-radius:999px;font-weight:800}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid #1e3a5f;background:#060d19;color:white;margin:6px 0}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<h1>🍏 Green Gables <span class="purple">Real Check</span></h1>
+<p><small>Real measurement only — no fake numbers. ECHO-AMEN-7777</small></p>
+
+<div class="card">
+<b>Real Time:</b> <span id="time">Checking...</span><br>
+<b>Internet:</b> <span id="online">Checking...</span><br>
+<b>Battery:</b> <span id="battery">Checking...</span>
+</div>
+
+<div class="card">
+<b>Real Page Check:</b><br>
+Towerwall: <span id="c-towerwall">—</span><br>
+Clients: <span id="c-clients">—</span><br>
+Hades: <span id="c-hades">—</span><br>
+Audit: <span id="c-audit">—</span><br
