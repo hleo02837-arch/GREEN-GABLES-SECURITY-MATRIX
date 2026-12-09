@@ -1,599 +1,603 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LEO ♌️ GRANNY MACINTOSH — TOWERWALL 31-LAYER LATTICE SECURITY</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>31-Layer Lattice — Business & Profit Command Center</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg-void: #0b0018;
-      --card-bg: #16002b;
-      --panel-bg: #100020;
-      --neon-green: #22ff88;
-      --emerald: #00a86b;
-      --green-glow: rgba(34, 255, 136, 0.25);
-      --purple-light: #c77dff;
-      --purple-mid: #a855f7;
-      --purple-glow: rgba(168, 85, 247, 0.35);
-      --text-main: #f3e8ff;
+      --bg: #070b14;
+      --panel: rgba(15, 23, 42, 0.92);
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #2EFF00;
+      --gold: #FFD700;
+      --purple: #A855F7;
+      --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, #1f003d 0%, var(--bg-void) 70%);
-      color: var(--text-main);
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, monospace, sans-serif;
-      text-align: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
+      padding: 16px;
+      border: 6px solid #1e293b;
+      transition: background 0.4s ease, border 0.4s ease;
+    }
+
+    #topBanner {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      transition: all 0.4s ease;
     }
 
     .container {
-      max-width: 880px;
+      max-width: 980px;
       margin: 0 auto;
-    }
-
-    .box {
-      background: var(--card-bg);
-      border: 2px solid var(--purple-mid);
-      border-radius: 18px;
-      padding: 28px 22px;
-      margin-bottom: 24px;
-      box-shadow: 0 0 28px var(--purple-glow);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .box.is-unlocked {
-      border-color: var(--neon-green);
-      box-shadow: 0 0 28px var(--green-glow);
-    }
-
-    .top-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid var(--purple-light);
-      color: var(--purple-light);
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      margin-bottom: 14px;
-      transition: all 0.3s ease;
-    }
-
-    .top-banner.is-unlocked {
-      background: rgba(34, 255, 136, 0.12);
-      border-color: var(--neon-green);
-      color: var(--neon-green);
-    }
-
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--purple-light);
-      box-shadow: 0 0 10px var(--purple-light);
-      animation: pulse 1.6s infinite;
-    }
-
-    .top-banner.is-unlocked .pulse-dot {
-      background: var(--neon-green);
-      box-shadow: 0 0 10px var(--neon-green);
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-
-    .lock-icon {
-      font-size: 58px;
-      line-height: 1;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 12px var(--purple-glow));
-    }
-
-    h1 {
-      color: var(--neon-green);
-      margin: 0 0 6px;
-      font-size: 1.85rem;
-      letter-spacing: 1px;
-    }
-
-    h2 {
-      color: var(--purple-light);
-      margin: 0 0 16px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-
-    /* Prominent Visual Lock State Indicator */
-    .lock-indicator {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      max-width: 520px;
-      margin: 0 auto 18px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.7px;
-      background: rgba(168, 85, 247, 0.18);
-      border: 2px solid var(--purple-mid);
-      color: var(--purple-light);
-      transition: all 0.3s ease;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .lock-indicator.unlocked {
-      background: rgba(34, 255, 136, 0.14);
-      border-color: var(--neon-green);
-      color: var(--neon-green);
-      box-shadow: 0 0 16px rgba(34, 255, 136, 0.25);
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* Dynamic 31-Layer Lattice Grid */
-    .lattice-header {
+    .status-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 640px;
-      margin: 0 auto 8px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    #lockIndicator {
+      font-weight: 800;
       font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    #lockIndicator.unlocked {
+      background: rgba(46, 255, 0, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--purple-light);
+      color: var(--muted);
     }
 
-    .lattice-grid {
-      display: grid;
-      grid-template-columns: repeat(31, 1fr);
-      gap: 3px;
-      max-width: 640px;
-      margin: 0 auto 14px;
-      padding: 8px;
-      background: var(--panel-bg);
-      border: 1px solid var(--purple-mid);
-      border-radius: 10px;
-    }
-
-    .layer-cell {
-      height: 22px;
-      border-radius: 3px;
-      background: #23093d;
-      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-    }
-
-    .layer-cell.active {
-      background: linear-gradient(180deg, var(--neon-green), var(--emerald));
-      box-shadow: 0 0 8px rgba(34, 255, 136, 0.55);
-    }
-
-    .layer-cell.scanning {
-      background: var(--purple-light);
-      transform: scaleY(1.18);
-    }
-
-    .bar {
-      background: var(--panel-bg);
-      height: 16px;
-      border-radius: 10px;
+    .bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #1e293b;
+      border-radius: 999px;
       overflow: hidden;
-      margin: 12px auto 18px;
-      max-width: 640px;
-      border: 1px solid var(--purple-mid);
+      margin: 10px 0 18px;
+      border: 1px solid #334155;
     }
 
-    .fill {
-      background: linear-gradient(90deg, var(--emerald), var(--neon-green), var(--purple-mid), var(--neon-green));
-      background-size: 200% 100%;
+    #progressFill {
       width: 0%;
       height: 100%;
-      transition: width 0.35s ease;
-      animation: flow 3s linear infinite;
+      background: var(--danger);
+      transition: width 0.45s ease, background 0.4s ease;
     }
 
-    @keyframes flow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .gate-controls {
+    .controls {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
-      justify-content: center;
-      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
-    input {
-      padding: 13px 16px;
-      width: 100%;
-      max-width: 320px;
+    #codeInput {
+      flex: 1;
+      min-width: 210px;
+      padding: 14px 16px;
       border-radius: 10px;
-      border: 2px solid var(--purple-mid);
-      background: var(--panel-bg);
-      color: var(--neon-green);
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 0.8px;
-    }
-
-    input::placeholder {
-      color: rgba(199, 125, 255, 0.65);
-      font-weight: 500;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--neon-green);
-      box-shadow: 0 0 14px rgba(34, 255, 136, 0.45);
-    }
-
-    button, .btn {
-      display: inline-block;
-      background: var(--neon-green);
-      color: #0b0018;
-      border: none;
-      padding: 13px 20px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    button:hover, .btn:hover {
-      background: var(--emerald);
+      border: 2px solid #475569;
+      background: #020617;
       color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    #codeInput:focus {
+      border-color: var(--green);
+    }
+
+    .btn-primary {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2EFF00, #16a34a);
+      color: #041304;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 14px rgba(34, 255, 136, 0.4);
+      box-shadow: 0 0 18px rgba(46, 255, 0, 0.5);
     }
 
     .btn-lock {
-      background: #280a47;
-      color: var(--purple-light);
-      border: 2px solid var(--purple-mid);
-    }
-
-    .btn-lock:hover {
-      background: var(--purple-mid);
-      color: #0b0018;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--neon-green);
-      border: 2px solid var(--emerald);
-    }
-
-    .btn-outline:hover {
-      background: rgba(34, 255, 136, 0.15);
-      color: var(--neon-green);
+      padding: 14px 16px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     #result {
       margin-top: 14px;
       font-weight: 800;
       min-height: 24px;
+      font-size: 0.95rem;
+    }
+
+    .status-green { color: var(--green); }
+
+    /* COMMAND VAULT — BUSINESS & PROFIT DOMINANCE SUITE */
+    #command-vault {
+      display: none;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(6, 24, 10, 0.97), rgba(10, 18, 28, 0.97));
+    }
+
+    .vault-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .vault-header h2 {
+      color: var(--gold);
+      font-size: 1.25rem;
       letter-spacing: 0.5px;
     }
 
-    .status-green { color: var(--neon-green); }
-    .status-purple { color: var(--purple-light); }
-
-    /* Symmetrical 2x2 Telemetry Grid */
-    .telemetry-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-      text-align: left;
-    }
-
-    @media (min-width: 680px) {
-      .telemetry-bar {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .metric {
-      background: var(--panel-bg);
-      border: 1px solid var(--purple-mid);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      color: var(--purple-light);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .metric-value {
-      font-size: 1rem;
+    .badge-gold {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--neon-green);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(46, 255, 0, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--gold);
       margin-top: 4px;
+      font-weight: 600;
     }
 
-    .metric-value.locked-text {
-      color: var(--purple-light);
+    /* Profit Simulator */
+    .sim-box {
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
     }
 
-    /* Unlocked Command Vault */
-    #command-vault {
-      display: none;
-      text-align: left;
-      border-color: var(--neon-green);
+    .sim-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 14px;
     }
 
-    .log-feed {
-      background: var(--panel-bg);
-      border: 1px solid var(--emerald);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: monospace;
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Offer Tiers & Execution Checklist */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .sub-card {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sub-card h3 {
+      font-size: 0.95rem;
+      color: var(--green);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .tier-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border-left: 4px solid var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .tier-item strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.88rem;
+    }
+
+    .tier-item span {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
       font-size: 0.85rem;
-      color: var(--neon-green);
-      max-height: 150px;
-      overflow-y: auto;
+      cursor: pointer;
+    }
+
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      accent-color: var(--green);
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* 31-Layer Lattice Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
       margin-top: 12px;
     }
 
-    .log-line { margin-bottom: 5px; }
-    .log-time { color: var(--purple-light); }
-
-    /* Service Storefront Tiers */
-    .tiers {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 18px;
-      text-align: left;
-      margin-top: 18px;
+    .cell {
+      height: 48px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      transition: transform 0.2s ease, all 0.35s ease;
     }
 
-    .tier-card {
-      background: var(--card-bg);
-      border: 2px solid var(--purple-mid);
-      border-radius: 16px;
-      padding: 22px;
+    /* Telemetry Log */
+    #log {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      max-height: 140px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .tier-card.featured {
-      border-color: var(--neon-green);
-      box-shadow: 0 0 20px rgba(34, 255, 136, 0.16);
-    }
-
-    .tier-title {
-      color: var(--purple-light);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0 0 6px;
-    }
-
-    .tier-price {
-      color: var(--neon-green);
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
-
-    .tier-price span {
-      font-size: 0.9rem;
-      color: var(--purple-light);
-      font-weight: 500;
-    }
-
-    .tier-list {
-      padding-left: 18px;
-      margin: 0 0 20px;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    .tier-list li { margin-bottom: 6px; }
-    .tier-card .btn { text-align: center; width: 100%; }
-
-    .meta-line {
-      font-size: 0.85rem;
-      color: var(--purple-light);
-      margin-top: 16px;
-      font-weight: 600;
+      gap: 4px;
     }
   </style>
 </head>
 <body>
+
+  <div id="topBanner">
+    <span id="topBannerText">🔒 SYSTEM SEALED — ENTER MASTER KEY TO UNLOCK PROFIT ENGINE</span>
+  </div>
+
   <div class="container">
-    <!-- Towerwall Security Gate -->
-    <div class="box" id="mainBox">
-      <div class="top-banner" id="topBanner">
-        <span class="pulse-dot"></span>
-        <span id="topBannerText">🔒 GRANNY MACINTOSH TOWERWALL • LOCKED</span>
-      </div>
-
-      <div class="lock-icon" id="lockIcon">🔒</div>
-      <h1>LEO ♌️ GRANNY MACINTOSH</h1>
-      <h2>TOWERWALL SECURITY • 31-LAYER LATTICE MATRIX</h2>
-
-      <!-- Dedicated Visual Lock Indicator -->
-      <div class="lock-indicator" id="lockIndicator">
-        <span>🔒 STATUS: SYSTEM LOCKED — ACCESS RESTRICTED</span>
-      </div>
-
-      <div class="lattice-header">
-        <span>LATTICE INTEGRITY: <span id="layerCount">0 / 31</span> ACTIVE</span>
-        <span id="latticeMode">STATE: LOCKED 🔒</span>
-      </div>
-
-      <!-- 31 Dynamic Lattice Cells -->
-      <div class="lattice-grid" id="latticeGrid"></div>
-
-      <div class="bar"><div class="fill" id="progressFill"></div></div>
-
-      <div class="gate-controls">
-        <input id="code" type="password" placeholder="Enter Grace Code" autocomplete="off">
-        <button type="button" onclick="check()">UNLOCK LATTICE</button>
-        <button type="button" class="btn-lock" onclick="lockLattice()">LOCK LATTICE 🔒</button>
-        <button type="button" class="btn-outline" onclick="pulseLattice()">SWEEP 31 LAYERS</button>
-      </div>
-
-      <p id="result"></p>
-
-      <div class="telemetry-bar">
-        <div class="metric">
-          <div class="metric-label">Node Designation</div>
-          <div class="metric-value">KING_LEO_HALL</div>
+    <!-- MASTER ACCESS GATE -->
+    <div class="panel">
+      <div class="status-row">
+        <div class="brand-title">
+          <span id="lockIcon" style="font-size:1.6rem;">🔒</span>
+          <span>31-LAYER REVENUE &amp; PROFIT LATTICE</span>
         </div>
-        <div class="metric">
-          <div class="metric-label">Active Protocol</div>
-          <div class="metric-value">ECHO-AMEN-7777</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label">Corridor Link</div>
-          <div class="metric-value">BELLEVILLE ⇄ HVGB</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label">Towerwall Status</div>
-          <div class="metric-value locked-text" id="wallStatus">🔒 LOCKED</div>
+        <div id="lockIndicator">
+          <span>STATUS: LOCKED — 0 / 31 LAYERS</span>
         </div>
       </div>
 
-      <p class="meta-line">I SAY GRACE. ECHO-AMEN. • LEO TEC KING CYBER DEFENSE</p>
+      <div class="meta-row">
+        <span>PERIMETER: <strong id="wallStatus" style="color:#f87171;">LOCKED</strong></span>
+        <span>ACTIVE NODES: <strong id="layerCount">0 / 31</strong></span>
+      </div>
+
+      <div class="bar-wrap"><div id="progressFill"></div></div>
+
+      <div class="controls">
+        <input id="codeInput" type="text" placeholder="Enter ECHO-AMEN-7777" autocomplete="off" />
+        <button type="button" class="btn-primary" onclick="check()">UNLOCK LATTICE</button>
+        <button type="button" class="btn-lock" onclick="lockSystem()">SEAL</button>
+      </div>
+
+      <div id="result"></div>
     </div>
 
-    <!-- Unlocked Dynamic Command Vault -->
-    <div class="box is-unlocked" id="command-vault">
-      <h2 style="color: var(--neon-green); margin-top: 0;">💚 TOWERWALL COMMAND CONSOLE — UNLOCKED (LEO ♌️)</h2>
-      <p><strong>Granny Macintosh Towerwall:</strong> All 31 lattice layers verified green. Automated firewall enforcement, Ed25519 key verification, and real-time intrusion telemetry active.</p>
-      <div class="log-feed" id="logFeed"></div>
-    </div>
+    <!-- COMMAND VAULT (PROFIT & MARKET DOMINANCE ENGINE) -->
+    <div class="panel" id="command-vault">
+      <div class="vault-header">
+        <h2>🍏👑 EXECUTIVE PROFIT &amp; MARKET DOMINANCE VAULT 👑🍏</h2>
+        <span class="badge-gold">31/31 LATTICE VERIFIED</span>
+      </div>
 
-    <!-- Business Service Storefront -->
-    <div id="packages">
-      <h2 style="color: var(--neon-green); font-size: 1.4rem; margin-bottom: 6px;">TOWERWALL COMMERCIAL SECURITY TIERS</h2>
-      <div class="tiers">
-        <div class="tier-card">
-          <div>
-            <h3 class="tier-title">System Health Check</h3>
-            <div class="tier-price">$99 <span>CAD / one-time</span></div>
-            <ul class="tier-list">
-              <li>Full OS, port &amp; startup audit</li>
-              <li>Malware &amp; vulnerability scan</li>
-              <li>Written remediation roadmap</li>
-            </ul>
-          </div>
-          <a href="#book-check" class="btn">Deploy $99 Check</a>
+      <!-- LIVE PROFIT KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Projected Monthly Revenue</div>
+          <div class="kpi-value" id="kpiRev">$45,000</div>
+          <div class="kpi-sub" id="kpiAnnual">$540,000 / yr run-rate</div>
         </div>
-
-        <div class="tier-card featured">
-          <div>
-            <h3 class="tier-title">Full Towerwall Hardening</h3>
-            <div class="tier-price">$499 <span>CAD / one-time</span></div>
-            <ul class="tier-list">
-              <li>UFW / nftables default-drop firewall</li>
-              <li>Ed25519 SSH &amp; fail2ban defense</li>
-              <li>Automated patching &amp; backup check</li>
-            </ul>
-          </div>
-          <a href="#book-hardening" class="btn">Deploy Hardening</a>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Monthly Profit</div>
+          <div class="kpi-value" id="kpiProfit">$31,500</div>
+          <div class="kpi-sub" id="kpiMargin">70.0% Net Margin</div>
         </div>
-
-        <div class="tier-card">
-          <div>
-            <h3 class="tier-title">24/7 Lattice Monitoring</h3>
-            <div class="tier-price">$99 <span>CAD / month</span></div>
-            <ul class="tier-list">
-              <li>Automated log &amp; IP ban enforcement</li>
-              <li>Monthly 31-layer integrity audit</li>
-              <li>Priority remote &amp; on-site dispatch</li>
-            </ul>
-          </div>
-          <a href="#subscribe-defense" class="btn">Activate Monitoring</a>
+        <div class="kpi-card">
+          <div class="kpi-label">Daily Profit Target</div>
+          <div class="kpi-value" id="kpiDaily">$1,050</div>
+          <div class="kpi-sub">30-day sprint pace</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Execution Score</div>
+          <div class="kpi-value" id="kpiExec">0 / 5</div>
+          <div class="kpi-sub">Daily dominance levers</div>
         </div>
       </div>
+
+      <!-- INTERACTIVE PROFIT SIMULATOR -->
+      <div class="sim-box">
+        <div class="sim-title">⚡ LIVE UNIT ECONOMICS &amp; MARGIN DOMINANCE SIMULATOR</div>
+        <div class="sim-grid">
+          <div class="field">
+            <label for="simPrice">Average Offer Price ($)</label>
+            <input type="number" id="simPrice" value="1500" min="1" oninput="recalcProfit()" />
+          </div>
+          <div class="field">
+            <label for="simClients">Closed Deals / Month</label>
+            <input type="number" id="simClients" value="30" min="0" oninput="recalcProfit()" />
+          </div>
+          <div class="field">
+            <label for="simCost">Delivery Cost / Deal ($)</label>
+            <input type="number" id="simCost" value="250" min="0" oninput="recalcProfit()" />
+          </div>
+          <div class="field">
+            <label for="simOverhead">Fixed Monthly Overhead ($)</label>
+            <input type="number" id="simOverhead" value="6000" min="0" oninput="recalcProfit()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- VALUE LADDER & DAILY EXECUTION -->
+      <div class="two-col">
+        <div class="sub-card">
+          <h3>👑 HIGH-MARGIN VALUE LADDER</h3>
+          <div class="tier-item">
+            <strong>TIER 1 — FAST-CASH ENTRY ($297 – $497)</strong>
+            <span>Audit / Diagnostic / Quick-Win Setup. Paid acquisition self-liquidator.</span>
+          </div>
+          <div class="tier-item">
+            <strong>TIER 2 — CORE PROFIT ENGINE ($1,500 – $3,500)</strong>
+            <span>Done-For-You Implementation System with 75%+ gross margin.</span>
+          </div>
+          <div class="tier-item">
+            <strong>TIER 3 — SOVEREIGN RETAINER ($5,000+ / mo)</strong>
+            <span>Ongoing growth, priority access &amp; recurring compounding cashflow.</span>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>🍏 DAILY PROFIT EXECUTION CHECKLIST</h3>
+          <label class="check-item">
+            <input type="checkbox" class="exec-check" onchange="updateExec()" />
+            <span>Send 20 high-intent outbound offers before 11:00 AM</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="exec-check" onchange="updateExec()" />
+            <span>Follow up with every open proposal within 24 hours</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="exec-check" onchange="updateExec()" />
+            <span>Pitch Tier-3 recurring upgrade to top active clients</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="exec-check" onchange="updateExec()" />
+            <span>Cut or automate any expense not tied to revenue</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="exec-check" onchange="updateExec()" />
+            <span>Publish 1 authority proof asset / case study daily</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31-LAYER LATTICE GRID -->
+    <div class="panel">
+      <div class="meta-row">
+        <strong style="color:#f8fafc;">31-LAYER LATTICE ARRAY</strong>
+        <span>NODES 01 – 31</span>
+      </div>
+      <div class="grid" id="latticeGrid"></div>
+    </div>
+
+    <!-- SYSTEM TELEMETRY LOG -->
+    <div class="panel">
+      <strong style="font-size:0.9rem;">COMMAND TELEMETRY LOG</strong>
+      <div id="log"></div>
     </div>
   </div>
 
   <script>
-    const totalLayers = 31;
-    const grid = document.getElementById('latticeGrid');
-    const codeInput = document.getElementById('code');
-    const logFeed = document.getElementById('logFeed');
+    const codeInput = document.getElementById('codeInput');
+    const latticeGrid = document.getElementById('latticeGrid');
+    const logEl = document.getElementById('log');
+    const cells = [];
 
-    for (let i = 1; i <= totalLayers; i++) {
+    for (let i = 1; i <= 31; i++) {
       const cell = document.createElement('div');
-      cell.className = 'layer-cell';
-      cell.title = `Layer ${i} / 31`;
-      grid.appendChild(cell);
+      cell.className = 'cell';
+      cell.textContent = String(i).padStart(2, '0');
+      latticeGrid.appendChild(cell);
+      cells.push(cell);
     }
 
-    const cells = document.querySelectorAll('.layer-cell');
-
-    function addLog(message) {
-      const now = new Date().toLocaleTimeString();
+    function addLog(msg) {
       const line = document.createElement('div');
-      line.className = 'log-line';
-      line.innerHTML = `<span class="log-time">[${now}]</span> ${message}`;
-      logFeed.prepend(line);
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logEl.prepend(line);
     }
 
-    function pulseLattice() {
-      const isUnlocked = document.getElementById('command-vault').style.display === 'block';
-      document.getElementById('latticeMode').textContent = 'STATE: SWEEPING...';
+    function pulseAll() {
       cells.forEach((cell, idx) => {
         setTimeout(() => {
-          cell.classList.add('scanning');
-          setTimeout(() => cell.classList.remove('scanning'), 180);
-          if (idx === totalLayers - 1) {
-            document.getElementById('latticeMode').textContent = isUnlocked ? 'STATE: 31/31 UNLOCKED 💚' : 'STATE: LOCKED 🔒';
-            addLog('GRANNY MACINTOSH Towerwall 31-Layer sweep complete.');
-          }
-        }, idx * 25);
+          cell.style.transform = 'scale(1.14)';
+          setTimeout(() => {
+            cell.style.transform = 'scale(1)';
+          }, 180);
+        }, idx * 18);
       });
     }
 
-    function lockLattice() {
-      codeInput.value = '';
-      document.getElementById('mainBox').classList.remove('is-unlocked');
-      document.getElementById('topBanner').classList.remove('is-unlocked');
-      document.getElementById('topBannerText').textContent = '🔒 GRANNY MACINTOSH TOWERWALL • LOCKED';
-      document.getElementById('lockIcon').textContent = '🔒';
-
-      const indicator = document.getElementById('lockIndicator');
-      indicator.classList.remove('unlocked');
-      indicator.innerHTML = '<span>🔒 STATUS: SYSTEM LOCKED — ACCESS RESTRICTED</span>';
-
-      document.getElementById('layerCount').textContent = '0 / 31';
-      document.getElementById('latticeMode').textContent = 'STATE: LOCKED 🔒';
-      document.getElementById('progressFill').style.width = '0%';
-
-      const wallStatus = document.getElementById('wallStatus');
-      wallStatus.textContent = '🔒 LOCKED';
-      wallStatus.classList.add('locked-text');
-
-      document.getElementById('result').innerHTML = '<span class="status-purple">🔒 TOWERWALL SEALED — 31-LAYER LATTICE LOCKED</span>';
-      document.getElementById('command-vault').style.display = 'none';
-      cells.forEach(cell => cell.classList.remove('active'));
-      addLog('Towerwall locked — Command Console sealed.');
+    function fmtMoney(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(Math.round(n)).toLocaleString();
     }
 
-    codeInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') check();
-    });
+    function recalcProfit() {
+      const price = parseFloat(document.getElementById('simPrice').value) || 0;
+      const clients = parseFloat(document.getElementById('simClients').value) || 0;
+      const cost = parseFloat(document.getElementById('simCost').value) || 0;
+      const overhead = parseFloat(document.getElementById('simOverhead').value) || 0;
+
+      const rev = price * clients;
+      const totalCost = (cost * clients) + overhead;
+      const profit = rev - totalCost;
+      const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) : '0.0';
+      const daily = profit / 30;
+
+      document.getElementById('kpiRev').textContent = fmtMoney(rev);
+      document.getElementById('kpiAnnual').textContent = fmtMoney(rev * 12) + ' / yr run-rate';
+      const profitEl = document.getElementById('kpiProfit');
+      profitEl.textContent = fmtMoney(profit);
+      profitEl.style.color = profit >= 0 ? '#2EFF00' : '#ef4444';
+      document.getElementById('kpiMargin').textContent = margin + '% Net Margin';
+      document.getElementById('kpiDaily').textContent = fmtMoney(daily);
+    }
+
+    function updateExec() {
+      const checks = document.querySelectorAll('.exec-check');
+      const done = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('kpiExec').textContent = `${done} / ${checks.length}`;
+      addLog(`Profit execution lever updated: ${done}/${checks.length} complete.`);
+    }
 
     function check() {
       const v = codeInput.value.trim().toUpperCase();
@@ -603,23 +607,81 @@
       const wallStatus = document.getElementById('wallStatus');
       const indicator = document.getElementById('lockIndicator');
 
-      if (v === 'ECHO-AMEN-7777' || v === 'GRANNY MACINTOSH' || v === 'KING_LEO_HALL') {
-        document.getElementById('mainBox').classList.add('is-unlocked');
+      if (v === 'ECHO-AMEN-7777' || v === 'GRANNY MACINTOSH' || v === 'KING_LEO') {
+        document.body.style.background = '#061306';
+        document.body.style.border = '6px solid #FFD700';
         document.getElementById('topBanner').classList.add('is-unlocked');
-        document.getElementById('topBannerText').textContent = '💚 GRANNY MACINTOSH TOWERWALL • 100% GREEN';
-        lockIcon.textContent = '💚';
-
+        document.getElementById('topBannerText').textContent = "🍏👑 GRANNY MACINTOSH - GREEN APPLE + GOD'S ARMOR ACTIVE 👑🍏";
+        document.getElementById('topBanner').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700, #A855F7)';
+        document.getElementById('topBanner').style.color = '#061306';
+        lockIcon.textContent = '🍏👑';
         indicator.classList.add('unlocked');
-        indicator.innerHTML = '<span>💚 STATUS: UNLOCKED — 31-LAYER LATTICE ACTIVE</span>';
-
+        indicator.innerHTML = "<span>🍏👑 STATUS: UNLOCKED - 31-LAYER LATTICE ACTIVE - GOD'S ARMOR 👑🍏</span>";
+        indicator.style.color = '#FFD700';
         document.getElementById('layerCount').textContent = '31 / 31';
         document.getElementById('progressFill').style.width = '100%';
-
-        wallStatus.textContent = '💚 UNLOCKED';
-        wallStatus.classList.remove('locked-text');
-
-        result.innerHTML = '<span class="status-green">✓ UNLOCKED — GRANNY MACINTOSH TOWERWALL 31-LAYER LATTICE ACTIVE (LEO ♌️)</span>';
+        document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700)';
+        wallStatus.textContent = 'UNLOCKED';
+        wallStatus.style.color = '#2EFF00';
+        result.innerHTML = '<span class="status-green">🍏👑 UNLOCKED - GREEN APPLE + GOD\'S ARMOR - 31/31 GREEN 👑🍏</span>';
         vault.style.display = 'block';
-        cells.forEach(cell => cell.classList.add('active'));
-        pulseLattice();
-        addLog
+
+        cells.forEach(cell => {
+          cell.classList.add('active');
+          cell.style.background = 'linear-gradient(135deg, #2EFF00, #FFD700)';
+          cell.style.border = '2px solid #FFD700';
+          cell.style.boxShadow = '0 0 12px #2EFF00, 0 0 12px #FFD700';
+          cell.style.color = '#061306';
+        });
+
+        recalcProfit();
+        pulseAll();
+        addLog(`🍏👑 GREEN APPLE + GOD'S ARMOR ON - ${v} - 31/31 GREEN 👑🍏`);
+      } else {
+        result.innerHTML = '<span style="color:#FFD700">Wrong code - try ECHO-AMEN-7777 🍏👑</span>';
+        addLog('Rejected access attempt: ' + (v || '[EMPTY]'));
+      }
+    }
+
+    function lockSystem() {
+      document.body.style.background = '#070b14';
+      document.body.style.border = '6px solid #1e293b';
+      document.getElementById('topBanner').classList.remove('is-unlocked');
+      document.getElementById('topBannerText').textContent = '🔒 SYSTEM SEALED — ENTER MASTER KEY TO UNLOCK PROFIT ENGINE';
+      document.getElementById('topBanner').style.background = '#1e293b';
+      document.getElementById('topBanner').style.color = '#cbd5e1';
+      document.getElementById('lockIcon').textContent = '🔒';
+      const indicator = document.getElementById('lockIndicator');
+      indicator.classList.remove('unlocked');
+      indicator.innerHTML = '<span>STATUS: LOCKED — 0 / 31 LAYERS</span>';
+      indicator.style.color = '#f87171';
+      document.getElementById('layerCount').textContent = '0 / 31';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('progressFill').style.background = '#ef4444';
+      const wallStatus = document.getElementById('wallStatus');
+      wallStatus.textContent = 'LOCKED';
+      wallStatus.style.color = '#f87171';
+      document.getElementById('result').innerHTML = '';
+      document.getElementById('command-vault').style.display = 'none';
+      codeInput.value = '';
+
+      cells.forEach(cell => {
+        cell.classList.remove('active');
+        cell.style.background = '#1e293b';
+        cell.style.border = '1px solid #334155';
+        cell.style.boxShadow = 'none';
+        cell.style.color = '#94a3b8';
+      });
+
+      addLog('Perimeter sealed. Command Vault locked.');
+    }
+
+    codeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') check();
+    });
+
+    recalcProfit();
+    addLog('31-Layer Profit Lattice ready.');
+  </script>
+</body>
+</html>
