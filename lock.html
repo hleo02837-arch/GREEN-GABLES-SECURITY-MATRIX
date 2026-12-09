@@ -14,6 +14,7 @@
       --green-glow: rgba(34, 255, 136, 0.25);
       --purple-light: #c77dff;
       --purple-mid: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.35);
       --text-main: #f3e8ff;
     }
 
@@ -36,13 +37,17 @@
 
     .box {
       background: var(--card-bg);
-      border: 2px solid var(--neon-green);
+      border: 2px solid var(--purple-mid);
       border-radius: 18px;
       padding: 28px 22px;
       margin-bottom: 24px;
+      box-shadow: 0 0 28px var(--purple-glow);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .box.is-unlocked {
+      border-color: var(--neon-green);
       box-shadow: 0 0 28px var(--green-glow);
-      position: relative;
-      overflow: hidden;
     }
 
     .top-banner {
@@ -51,22 +56,34 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(34, 255, 136, 0.12);
-      border: 1px solid var(--neon-green);
-      color: var(--neon-green);
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--purple-light);
+      color: var(--purple-light);
       font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       margin-bottom: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .top-banner.is-unlocked {
+      background: rgba(34, 255, 136, 0.12);
+      border-color: var(--neon-green);
+      color: var(--neon-green);
     }
 
     .pulse-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
+      background: var(--purple-light);
+      box-shadow: 0 0 10px var(--purple-light);
+      animation: pulse 1.6s infinite;
+    }
+
+    .top-banner.is-unlocked .pulse-dot {
       background: var(--neon-green);
       box-shadow: 0 0 10px var(--neon-green);
-      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
@@ -75,10 +92,10 @@
     }
 
     .lock-icon {
-      font-size: 56px;
+      font-size: 58px;
       line-height: 1;
       margin-bottom: 10px;
-      filter: drop-shadow(0 0 12px var(--green-glow));
+      filter: drop-shadow(0 0 12px var(--purple-glow));
     }
 
     h1 {
@@ -86,15 +103,40 @@
       margin: 0 0 6px;
       font-size: 1.85rem;
       letter-spacing: 1px;
-      text-shadow: 0 0 14px rgba(34, 255, 136, 0.35);
     }
 
     h2 {
       color: var(--purple-light);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 1.1rem;
       font-weight: 700;
       letter-spacing: 0.6px;
+    }
+
+    /* Prominent Visual Lock State Indicator */
+    .lock-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 18px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.7px;
+      background: rgba(168, 85, 247, 0.18);
+      border: 2px solid var(--purple-mid);
+      color: var(--purple-light);
+      transition: all 0.3s ease;
+    }
+
+    .lock-indicator.unlocked {
+      background: rgba(34, 255, 136, 0.14);
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      box-shadow: 0 0 16px rgba(34, 255, 136, 0.25);
     }
 
     /* Dynamic 31-Layer Lattice Grid */
@@ -106,7 +148,7 @@
       margin: 0 auto 8px;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--neon-green);
+      color: var(--purple-light);
     }
 
     .lattice-grid {
@@ -145,14 +187,15 @@
       overflow: hidden;
       margin: 12px auto 18px;
       max-width: 640px;
-      border: 1px solid var(--emerald);
+      border: 1px solid var(--purple-mid);
     }
 
     .fill {
       background: linear-gradient(90deg, var(--emerald), var(--neon-green), var(--purple-mid), var(--neon-green));
       background-size: 200% 100%;
-      width: 100%;
+      width: 0%;
       height: 100%;
+      transition: width 0.35s ease;
       animation: flow 3s linear infinite;
     }
 
@@ -172,9 +215,9 @@
     input {
       padding: 13px 16px;
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       border-radius: 10px;
-      border: 2px solid var(--neon-green);
+      border: 2px solid var(--purple-mid);
       background: var(--panel-bg);
       color: var(--neon-green);
       font-size: 1rem;
@@ -190,6 +233,7 @@
 
     input:focus {
       outline: none;
+      border-color: var(--neon-green);
       box-shadow: 0 0 14px rgba(34, 255, 136, 0.45);
     }
 
@@ -198,10 +242,10 @@
       background: var(--neon-green);
       color: #0b0018;
       border: none;
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
@@ -212,6 +256,17 @@
       color: #ffffff;
       transform: translateY(-1px);
       box-shadow: 0 0 14px rgba(34, 255, 136, 0.4);
+    }
+
+    .btn-lock {
+      background: #280a47;
+      color: var(--purple-light);
+      border: 2px solid var(--purple-mid);
+    }
+
+    .btn-lock:hover {
+      background: var(--purple-mid);
+      color: #0b0018;
     }
 
     .btn-outline {
@@ -235,13 +290,19 @@
     .status-green { color: var(--neon-green); }
     .status-purple { color: var(--purple-light); }
 
-    /* Dynamic Telemetry Console */
+    /* Symmetrical 2x2 Telemetry Grid */
     .telemetry-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 18px;
       text-align: left;
+    }
+
+    @media (min-width: 680px) {
+      .telemetry-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
     .metric {
@@ -252,17 +313,21 @@
     }
 
     .metric-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--purple-light);
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
 
     .metric-value {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--neon-green);
       margin-top: 4px;
+    }
+
+    .metric-value.locked-text {
+      color: var(--purple-light);
     }
 
     /* Unlocked Command Vault */
@@ -354,29 +419,35 @@
 <body>
   <div class="container">
     <!-- Towerwall Security Gate -->
-    <div class="box">
-      <div class="top-banner">
+    <div class="box" id="mainBox">
+      <div class="top-banner" id="topBanner">
         <span class="pulse-dot"></span>
-        <span>💚 GRANNY MACINTOSH TOWERWALL • 100% GREEN</span>
+        <span id="topBannerText">🔒 GRANNY MACINTOSH TOWERWALL • LOCKED</span>
       </div>
 
-      <div class="lock-icon" id="lockIcon">🛡️</div>
+      <div class="lock-icon" id="lockIcon">🔒</div>
       <h1>LEO ♌️ GRANNY MACINTOSH</h1>
       <h2>TOWERWALL SECURITY • 31-LAYER LATTICE MATRIX</h2>
 
+      <!-- Dedicated Visual Lock Indicator -->
+      <div class="lock-indicator" id="lockIndicator">
+        <span>🔒 STATUS: SYSTEM LOCKED — ACCESS RESTRICTED</span>
+      </div>
+
       <div class="lattice-header">
-        <span>LATTICE INTEGRITY: <span id="layerCount">31 / 31</span> LAYERS</span>
-        <span id="latticeMode">STATE: GREEN LOCK</span>
+        <span>LATTICE INTEGRITY: <span id="layerCount">0 / 31</span> ACTIVE</span>
+        <span id="latticeMode">STATE: LOCKED 🔒</span>
       </div>
 
       <!-- 31 Dynamic Lattice Cells -->
       <div class="lattice-grid" id="latticeGrid"></div>
 
-      <div class="bar"><div class="fill"></div></div>
+      <div class="bar"><div class="fill" id="progressFill"></div></div>
 
       <div class="gate-controls">
-        <input id="code" type="text" placeholder="Enter Grace Code (ECHO-AMEN-7777)" autocomplete="off">
+        <input id="code" type="password" placeholder="Enter Grace Code" autocomplete="off">
         <button type="button" onclick="check()">UNLOCK LATTICE</button>
+        <button type="button" class="btn-lock" onclick="lockLattice()">LOCK LATTICE 🔒</button>
         <button type="button" class="btn-outline" onclick="pulseLattice()">SWEEP 31 LAYERS</button>
       </div>
 
@@ -397,7 +468,7 @@
         </div>
         <div class="metric">
           <div class="metric-label">Towerwall Status</div>
-          <div class="metric-value" id="wallStatus">ARMED • GREEN</div>
+          <div class="metric-value locked-text" id="wallStatus">🔒 LOCKED</div>
         </div>
       </div>
 
@@ -405,7 +476,7 @@
     </div>
 
     <!-- Unlocked Dynamic Command Vault -->
-    <div class="box" id="command-vault">
+    <div class="box is-unlocked" id="command-vault">
       <h2 style="color: var(--neon-green); margin-top: 0;">💚 TOWERWALL COMMAND CONSOLE — UNLOCKED (LEO ♌️)</h2>
       <p><strong>Granny Macintosh Towerwall:</strong> All 31 lattice layers verified green. Automated firewall enforcement, Ed25519 key verification, and real-time intrusion telemetry active.</p>
       <div class="log-feed" id="logFeed"></div>
@@ -463,11 +534,10 @@
     const codeInput = document.getElementById('code');
     const logFeed = document.getElementById('logFeed');
 
-    // Build 31 interactive lattice cells
     for (let i = 1; i <= totalLayers; i++) {
       const cell = document.createElement('div');
-      cell.className = 'layer-cell active';
-      cell.title = `Layer ${i} / 31 — GREEN`;
+      cell.className = 'layer-cell';
+      cell.title = `Layer ${i} / 31`;
       grid.appendChild(cell);
     }
 
@@ -481,19 +551,44 @@
       logFeed.prepend(line);
     }
 
-    // Dynamic 31-layer sequential sweep animation
     function pulseLattice() {
+      const isUnlocked = document.getElementById('command-vault').style.display === 'block';
       document.getElementById('latticeMode').textContent = 'STATE: SWEEPING...';
       cells.forEach((cell, idx) => {
         setTimeout(() => {
           cell.classList.add('scanning');
           setTimeout(() => cell.classList.remove('scanning'), 180);
           if (idx === totalLayers - 1) {
-            document.getElementById('latticeMode').textContent = 'STATE: 31/31 GREEN';
-            addLog('GRANNY MACINTOSH Towerwall 31-Layer sweep complete — 100% GREEN.');
+            document.getElementById('latticeMode').textContent = isUnlocked ? 'STATE: 31/31 UNLOCKED 💚' : 'STATE: LOCKED 🔒';
+            addLog('GRANNY MACINTOSH Towerwall 31-Layer sweep complete.');
           }
-        }, idx * 28);
+        }, idx * 25);
       });
+    }
+
+    function lockLattice() {
+      codeInput.value = '';
+      document.getElementById('mainBox').classList.remove('is-unlocked');
+      document.getElementById('topBanner').classList.remove('is-unlocked');
+      document.getElementById('topBannerText').textContent = '🔒 GRANNY MACINTOSH TOWERWALL • LOCKED';
+      document.getElementById('lockIcon').textContent = '🔒';
+
+      const indicator = document.getElementById('lockIndicator');
+      indicator.classList.remove('unlocked');
+      indicator.innerHTML = '<span>🔒 STATUS: SYSTEM LOCKED — ACCESS RESTRICTED</span>';
+
+      document.getElementById('layerCount').textContent = '0 / 31';
+      document.getElementById('latticeMode').textContent = 'STATE: LOCKED 🔒';
+      document.getElementById('progressFill').style.width = '0%';
+
+      const wallStatus = document.getElementById('wallStatus');
+      wallStatus.textContent = '🔒 LOCKED';
+      wallStatus.classList.add('locked-text');
+
+      document.getElementById('result').innerHTML = '<span class="status-purple">🔒 TOWERWALL SEALED — 31-LAYER LATTICE LOCKED</span>';
+      document.getElementById('command-vault').style.display = 'none';
+      cells.forEach(cell => cell.classList.remove('active'));
+      addLog('Towerwall locked — Command Console sealed.');
     }
 
     codeInput.addEventListener('keydown', function (e) {
@@ -506,26 +601,25 @@
       const vault = document.getElementById('command-vault');
       const lockIcon = document.getElementById('lockIcon');
       const wallStatus = document.getElementById('wallStatus');
+      const indicator = document.getElementById('lockIndicator');
 
       if (v === 'ECHO-AMEN-7777' || v === 'GRANNY MACINTOSH' || v === 'KING_LEO_HALL') {
+        document.getElementById('mainBox').classList.add('is-unlocked');
+        document.getElementById('topBanner').classList.add('is-unlocked');
+        document.getElementById('topBannerText').textContent = '💚 GRANNY MACINTOSH TOWERWALL • 100% GREEN';
         lockIcon.textContent = '💚';
-        result.innerHTML = '<span class="status-green">✓ UNLOCKED — GRANNY MACINTOSH TOWERWALL 31-LAYER LATTICE ACTIVE (LEO ♌️)</span>';
-        wallStatus.textContent = 'UNLOCKED • GREEN';
-        vault.style.display = 'block';
-        pulseLattice();
-        addLog(`Access verified with key [${v}] — LEO ♌️ Command Console online.`);
-      } else {
-        lockIcon.textContent = '🛡️';
-        result.innerHTML = '<span class="status-purple">STAY LOCKED — VERIFY GRACE CODE &amp; TRY AGAIN</span>';
-        wallStatus.textContent = 'ARMED • GREEN';
-        vault.style.display = 'none';
-      }
-    }
 
-    // Initial boot sweep on load
-    window.addEventListener('DOMContentLoaded', () => {
-      pulseLattice();
-    });
-  </script>
-</body>
-</html>
+        indicator.classList.add('unlocked');
+        indicator.innerHTML = '<span>💚 STATUS: UNLOCKED — 31-LAYER LATTICE ACTIVE</span>';
+
+        document.getElementById('layerCount').textContent = '31 / 31';
+        document.getElementById('progressFill').style.width = '100%';
+
+        wallStatus.textContent = '💚 UNLOCKED';
+        wallStatus.classList.remove('locked-text');
+
+        result.innerHTML = '<span class="status-green">✓ UNLOCKED — GRANNY MACINTOSH TOWERWALL 31-LAYER LATTICE ACTIVE (LEO ♌️)</span>';
+        vault.style.display = 'block';
+        cells.forEach(cell => cell.classList.add('active'));
+        pulseLattice();
+        addLog
