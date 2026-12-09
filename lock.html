@@ -1,22 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>31-Layer Lattice — Business & Profit Command Center</title>
+  <title>31-Layer Quantum Lattice — 0x86C1 Master Key Lock</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.92);
-      --border: #334155;
+      --panel: rgba(12, 20, 32, 0.94);
+      --border: #2b3d4f;
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #2EFF00;
       --gold: #FFD700;
       --purple: #A855F7;
-      --danger: #ef4444;
+      --danger: #FFD700;
     }
 
     body {
@@ -26,12 +25,12 @@
       min-height: 100vh;
       padding: 16px;
       border: 6px solid #1e293b;
-      transition: background 0.4s ease, border 0.4s ease;
+      transition: background 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
     }
 
     #topBanner {
       background: #1e293b;
-      color: #cbd5e1;
+      color: var(--gold);
       padding: 14px 18px;
       border-radius: 12px;
       font-weight: 900;
@@ -39,12 +38,12 @@
       margin-bottom: 20px;
       letter-spacing: 1px;
       font-size: 0.9rem;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
       transition: all 0.4s ease;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -81,9 +80,9 @@
       font-size: 0.85rem;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #f87171;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--gold);
     }
 
     #lockIndicator.unlocked {
@@ -95,6 +94,8 @@
     .meta-row {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
@@ -113,7 +114,7 @@
     #progressFill {
       width: 0%;
       height: 100%;
-      background: var(--danger);
+      background: var(--gold);
       transition: width 0.45s ease, background 0.4s ease;
     }
 
@@ -152,22 +153,12 @@
       font-size: 0.95rem;
       letter-spacing: 0.8px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.3s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
       box-shadow: 0 0 18px rgba(46, 255, 0, 0.5);
-    }
-
-    .btn-lock {
-      padding: 14px 16px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     #result {
@@ -179,11 +170,11 @@
 
     .status-green { color: var(--green); }
 
-    /* COMMAND VAULT — BUSINESS & PROFIT DOMINANCE SUITE */
+    /* COMMAND VAULT */
     #command-vault {
       display: none;
       border: 2px solid var(--gold);
-      background: linear-gradient(180deg, rgba(6, 24, 10, 0.97), rgba(10, 18, 28, 0.97));
+      background: linear-gradient(180deg, rgba(6, 24, 10, 0.97), rgba(10, 18, 32, 0.97));
     }
 
     .vault-header {
@@ -193,14 +184,20 @@
       flex-wrap: wrap;
       gap: 10px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.28);
       margin-bottom: 20px;
     }
 
     .vault-header h2 {
       color: var(--gold);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 0.5px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .badge-gold {
@@ -209,89 +206,91 @@
       color: var(--gold);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid var(--purple);
+      color: #e9d5ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
-    .kpi-card {
-      background: rgba(2, 6, 23, 0.75);
+    /* QUANTUM LATTICE MONITOR & PULSE BAR */
+    .monitor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .monitor-card {
+      background: rgba(2, 6, 23, 0.82);
       border: 1px solid rgba(46, 255, 0, 0.35);
       border-radius: 12px;
       padding: 16px;
     }
 
-    .kpi-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 900;
+    .monitor-card h3 {
+      font-size: 0.88rem;
       color: var(--green);
+      margin-bottom: 10px;
+      letter-spacing: 0.6px;
     }
 
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--gold);
-      margin-top: 4px;
-      font-weight: 600;
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
     }
 
-    /* Profit Simulator */
-    .sim-box {
-      background: rgba(2, 6, 23, 0.8);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 22px;
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+      padding-bottom: 5px;
     }
 
-    .sim-title {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 14px;
+    .kv-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-label { color: var(--muted); font-weight: 700; }
+    .kv-val { color: var(--gold); font-weight: 800; text-align: right; }
+
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+    .lattice-svg {
+      width: 144px;
+      height: 144px;
+      overflow: visible;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .pulse-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      margin-top: 12px;
     }
 
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
+    .pulse-bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--gold), var(--green));
+      border-radius: 4px 4px 0 0;
+      transition: height 0.3s ease;
     }
 
-    /* Offer Tiers & Execution Checklist */
+    /* VALUE LADDER & DAILY EXECUTION */
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -299,7 +298,7 @@
     }
 
     .sub-card {
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.78);
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 16px;
@@ -315,10 +314,12 @@
     .tier-item {
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border-left: 4px solid var(--gold);
       margin-bottom: 10px;
     }
+
+    .tier-item:last-child { margin-bottom: 0; }
 
     .tier-item strong {
       display: block;
@@ -341,7 +342,7 @@
       cursor: pointer;
     }
 
-    .check-item:last-child { border-bottom: none; }
+    .check-item:last-of-type { border-bottom: none; }
     .check-item input[type="checkbox"] {
       accent-color: var(--green);
       width: 18px;
@@ -350,7 +351,14 @@
       cursor: pointer;
     }
 
-    /* 31-Layer Lattice Grid */
+    .exec-footer {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    /* 31-LAYER LATTICE GRID */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
@@ -372,13 +380,13 @@
       transition: transform 0.2s ease, all 0.35s ease;
     }
 
-    /* Telemetry Log */
+    /* TELEMETRY LOG */
     #log {
       margin-top: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.82rem;
       color: #94a3b8;
-      max-height: 140px;
+      max-height: 150px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -389,7 +397,7 @@
 <body>
 
   <div id="topBanner">
-    <span id="topBannerText">🔒 SYSTEM SEALED — ENTER MASTER KEY TO UNLOCK PROFIT ENGINE</span>
+    <span id="topBannerText">🔒 COMBINED DEFENSE SEALED — ENTER 0x86C1 TO UNLOCK</span>
   </div>
 
   <div class="container">
@@ -398,7 +406,7 @@
       <div class="status-row">
         <div class="brand-title">
           <span id="lockIcon" style="font-size:1.6rem;">🔒</span>
-          <span>31-LAYER REVENUE &amp; PROFIT LATTICE</span>
+          <span>31-LAYER QUANTUM LATTICE &amp; PROFIT COMMAND</span>
         </div>
         <div id="lockIndicator">
           <span>STATUS: LOCKED — 0 / 31 LAYERS</span>
@@ -406,71 +414,80 @@
       </div>
 
       <div class="meta-row">
-        <span>PERIMETER: <strong id="wallStatus" style="color:#f87171;">LOCKED</strong></span>
+        <span>GATEWAY: <strong style="color:#FFD700;">CROWN GATEWAY • BELLEVILLE</strong></span>
+        <span>PERIMETER: <strong id="wallStatus" style="color:#FFD700;">LOCKED</strong></span>
         <span>ACTIVE NODES: <strong id="layerCount">0 / 31</strong></span>
       </div>
 
       <div class="bar-wrap"><div id="progressFill"></div></div>
 
       <div class="controls">
-        <input id="codeInput" type="text" placeholder="Enter ECHO-AMEN-7777" autocomplete="off" />
-        <button type="button" class="btn-primary" onclick="check()">UNLOCK LATTICE</button>
-        <button type="button" class="btn-lock" onclick="lockSystem()">SEAL</button>
+        <input id="codeInput" type="text" placeholder="Enter 0x86C1 to unlock or lock" autocomplete="off" />
+        <button type="button" id="toggleBtn" class="btn-primary" onclick="toggleKey()">🔑 UNLOCK LATTICE</button>
       </div>
 
       <div id="result"></div>
     </div>
 
-    <!-- COMMAND VAULT (PROFIT & MARKET DOMINANCE ENGINE) -->
+    <!-- COMMAND VAULT -->
     <div class="panel" id="command-vault">
       <div class="vault-header">
-        <h2>🍏👑 EXECUTIVE PROFIT &amp; MARKET DOMINANCE VAULT 👑🍏</h2>
-        <span class="badge-gold">31/31 LATTICE VERIFIED</span>
-      </div>
-
-      <!-- LIVE PROFIT KPIs -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Projected Monthly Revenue</div>
-          <div class="kpi-value" id="kpiRev">$45,000</div>
-          <div class="kpi-sub" id="kpiAnnual">$540,000 / yr run-rate</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Net Monthly Profit</div>
-          <div class="kpi-value" id="kpiProfit">$31,500</div>
-          <div class="kpi-sub" id="kpiMargin">70.0% Net Margin</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Daily Profit Target</div>
-          <div class="kpi-value" id="kpiDaily">$1,050</div>
-          <div class="kpi-sub">30-day sprint pace</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Execution Score</div>
-          <div class="kpi-value" id="kpiExec">0 / 5</div>
-          <div class="kpi-sub">Daily dominance levers</div>
+        <h2>🍏👑 GRANNY MACINTOSH — COMBINED DEFENSE &amp; PROFIT VAULT 👑🍏</h2>
+        <div class="badge-row">
+          <span class="badge-gold">31/31 LATTICE ACTIVE</span>
+          <span class="badge-purple">LH-HYDRO • BELLEVILLE</span>
+          <span class="badge-gold">KEY: 0x86C1</span>
         </div>
       </div>
 
-      <!-- INTERACTIVE PROFIT SIMULATOR -->
-      <div class="sim-box">
-        <div class="sim-title">⚡ LIVE UNIT ECONOMICS &amp; MARGIN DOMINANCE SIMULATOR</div>
-        <div class="sim-grid">
-          <div class="field">
-            <label for="simPrice">Average Offer Price ($)</label>
-            <input type="number" id="simPrice" value="1500" min="1" oninput="recalcProfit()" />
+      <!-- QUANTUM LATTICE & PULSE MONITOR -->
+      <div class="monitor-grid">
+        <div class="monitor-card">
+          <h3>⚡ 31-NODE QUANTUM RING &amp; PULSE</h3>
+          <div class="ring-wrap">
+            <svg class="lattice-svg" viewBox="-80 -80 160 160" aria-label="31-layer lattice ring">
+              <circle cx="0" cy="0" r="64" fill="none" stroke="#2EFF00" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65" />
+              <circle cx="0" cy="0" r="42" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.75" />
+              <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="rgba(168,85,247,0.16)" stroke="#A855F7" stroke-width="1.8" />
+              <g id="svgNodes"></g>
+              <text x="0" y="4" text-anchor="middle" fill="#FFD700" font-size="11" font-weight="900">31/31</text>
+            </svg>
+            <div style="flex:1; min-width:140px;">
+              <div style="font-size:0.8rem; font-weight:800; color:#2EFF00;">PULSE TELEMETRY: STABLE</div>
+              <div style="font-size:0.78rem; color:#FFD700; margin-top:2px;">HARMONIC LOCK • 100% SYNC</div>
+              <div class="pulse-bars" id="pulseBars">
+                <div class="pulse-bar" style="height:45%;"></div>
+                <div class="pulse-bar" style="height:80%;"></div>
+                <div class="pulse-bar" style="height:60%;"></div>
+                <div class="pulse-bar" style="height:95%;"></div>
+                <div class="pulse-bar" style="height:70%;"></div>
+                <div class="pulse-bar" style="height:100%;"></div>
+                <div class="pulse-bar" style="height:55%;"></div>
+                <div class="pulse-bar" style="height:85%;"></div>
+              </div>
+            </div>
           </div>
-          <div class="field">
-            <label for="simClients">Closed Deals / Month</label>
-            <input type="number" id="simClients" value="30" min="0" oninput="recalcProfit()" />
-          </div>
-          <div class="field">
-            <label for="simCost">Delivery Cost / Deal ($)</label>
-            <input type="number" id="simCost" value="250" min="0" oninput="recalcProfit()" />
-          </div>
-          <div class="field">
-            <label for="simOverhead">Fixed Monthly Overhead ($)</label>
-            <input type="number" id="simOverhead" value="6000" min="0" oninput="recalcProfit()" />
+        </div>
+
+        <div class="monitor-card">
+          <h3>🛡️ DEFENSE &amp; SECTOR TELEMETRY</h3>
+          <div class="kv-list">
+            <div class="kv-item">
+              <span class="kv-label">AUTHORIZATION</span>
+              <span class="kv-val">DIRECTOR HALL • CROWN GATEWAY</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-label">TARGET SECTOR</span>
+              <span class="kv-val">BELLEVILLE • LH-HYDRO</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-label">ARMOR PROTOCOL</span>
+              <span class="kv-val">GREEN APPLE + GOD'S GOLD + PURPLE</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-label">SOLE KEY SEAL</span>
+              <span class="kv-val">0x86C1 LOCK / UNLOCK</span>
+            </div>
           </div>
         </div>
       </div>
@@ -481,15 +498,15 @@
           <h3>👑 HIGH-MARGIN VALUE LADDER</h3>
           <div class="tier-item">
             <strong>TIER 1 — FAST-CASH ENTRY ($297 – $497)</strong>
-            <span>Audit / Diagnostic / Quick-Win Setup. Paid acquisition self-liquidator.</span>
+            <span>Audit / Diagnostic / Quick-Win Setup with rapid delivery.</span>
           </div>
           <div class="tier-item">
             <strong>TIER 2 — CORE PROFIT ENGINE ($1,500 – $3,500)</strong>
-            <span>Done-For-You Implementation System with 75%+ gross margin.</span>
+            <span>Done-For-You Implementation System with strong gross margin.</span>
           </div>
           <div class="tier-item">
             <strong>TIER 3 — SOVEREIGN RETAINER ($5,000+ / mo)</strong>
-            <span>Ongoing growth, priority access &amp; recurring compounding cashflow.</span>
+            <span>Ongoing growth, priority access &amp; recurring revenue.</span>
           </div>
         </div>
 
@@ -515,6 +532,7 @@
             <input type="checkbox" class="exec-check" onchange="updateExec()" />
             <span>Publish 1 authority proof asset / case study daily</span>
           </label>
+          <div class="exec-footer" id="execScore">EXECUTION SCORE: 0 / 5</div>
         </div>
       </div>
     </div>
@@ -537,16 +555,30 @@
 
   <script>
     const codeInput = document.getElementById('codeInput');
+    const toggleBtn = document.getElementById('toggleBtn');
     const latticeGrid = document.getElementById('latticeGrid');
+    const svgNodes = document.getElementById('svgNodes');
     const logEl = document.getElementById('log');
     const cells = [];
+    let isUnlocked = false;
 
+    // Build 31 lattice cells + 31 SVG ring dots
     for (let i = 1; i <= 31; i++) {
       const cell = document.createElement('div');
       cell.className = 'cell';
       cell.textContent = String(i).padStart(2, '0');
       latticeGrid.appendChild(cell);
       cells.push(cell);
+
+      const angle = ((i - 1) / 31) * Math.PI * 2 - Math.PI / 2;
+      const x = (Math.cos(angle) * 64).toFixed(1);
+      const y = (Math.sin(angle) * 64).toFixed(1);
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', '3.2');
+      dot.setAttribute('fill', i % 2 === 0 ? '#FFD700' : '#2EFF00');
+      svgNodes.appendChild(dot);
     }
 
     function addLog(msg) {
@@ -564,105 +596,99 @@
           }, 180);
         }, idx * 18);
       });
-    }
 
-    function fmtMoney(n) {
-      const sign = n < 0 ? '-' : '';
-      return sign + '$' + Math.abs(Math.round(n)).toLocaleString();
-    }
-
-    function recalcProfit() {
-      const price = parseFloat(document.getElementById('simPrice').value) || 0;
-      const clients = parseFloat(document.getElementById('simClients').value) || 0;
-      const cost = parseFloat(document.getElementById('simCost').value) || 0;
-      const overhead = parseFloat(document.getElementById('simOverhead').value) || 0;
-
-      const rev = price * clients;
-      const totalCost = (cost * clients) + overhead;
-      const profit = rev - totalCost;
-      const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) : '0.0';
-      const daily = profit / 30;
-
-      document.getElementById('kpiRev').textContent = fmtMoney(rev);
-      document.getElementById('kpiAnnual').textContent = fmtMoney(rev * 12) + ' / yr run-rate';
-      const profitEl = document.getElementById('kpiProfit');
-      profitEl.textContent = fmtMoney(profit);
-      profitEl.style.color = profit >= 0 ? '#2EFF00' : '#ef4444';
-      document.getElementById('kpiMargin').textContent = margin + '% Net Margin';
-      document.getElementById('kpiDaily').textContent = fmtMoney(daily);
+      const bars = document.querySelectorAll('.pulse-bar');
+      bars.forEach((bar) => {
+        const nextHeight = Math.floor(40 + Math.random() * 60);
+        bar.style.height = nextHeight + '%';
+      });
     }
 
     function updateExec() {
       const checks = document.querySelectorAll('.exec-check');
       const done = Array.from(checks).filter(c => c.checked).length;
-      document.getElementById('kpiExec').textContent = `${done} / ${checks.length}`;
+      document.getElementById('execScore').textContent = `EXECUTION SCORE: ${done} / ${checks.length}`;
       addLog(`Profit execution lever updated: ${done}/${checks.length} complete.`);
     }
 
-    function check() {
-      const v = codeInput.value.trim().toUpperCase();
-      const result = document.getElementById('result');
-      const vault = document.getElementById('command-vault');
-      const lockIcon = document.getElementById('lockIcon');
-      const wallStatus = document.getElementById('wallStatus');
+    function unlockSystem() {
+      isUnlocked = true;
+      document.body.style.background = '#061306';
+      document.body.style.border = '6px solid #FFD700';
+      document.body.style.boxShadow = 'inset 0 0 40px rgba(168, 85, 247, 0.16)';
+
+      document.getElementById('topBanner').classList.add('is-unlocked');
+      document.getElementById('topBannerText').textContent = "🍏👑 GRANNY MACINTOSH - GREEN APPLE + GOD'S ARMOR + PURPLE ACTIVE 👑🍏";
+      document.getElementById('topBanner').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700, #A855F7)';
+      document.getElementById('topBanner').style.color = '#061306';
+
+      document.getElementById('lockIcon').textContent = '🍏👑';
       const indicator = document.getElementById('lockIndicator');
+      indicator.classList.add('unlocked');
+      indicator.innerHTML = "<span>🍏👑 STATUS: UNLOCKED - 31-LAYER LATTICE ACTIVE - COMBINED DEFENSE 👑🍏</span>";
+      indicator.style.color = '#FFD700';
 
-      if (v === 'ECHO-AMEN-7777' || v === 'GRANNY MACINTOSH' || v === 'KING_LEO') {
-        document.body.style.background = '#061306';
-        document.body.style.border = '6px solid #FFD700';
-        document.getElementById('topBanner').classList.add('is-unlocked');
-        document.getElementById('topBannerText').textContent = "🍏👑 GRANNY MACINTOSH - GREEN APPLE + GOD'S ARMOR ACTIVE 👑🍏";
-        document.getElementById('topBanner').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700, #A855F7)';
-        document.getElementById('topBanner').style.color = '#061306';
-        lockIcon.textContent = '🍏👑';
-        indicator.classList.add('unlocked');
-        indicator.innerHTML = "<span>🍏👑 STATUS: UNLOCKED - 31-LAYER LATTICE ACTIVE - GOD'S ARMOR 👑🍏</span>";
-        indicator.style.color = '#FFD700';
-        document.getElementById('layerCount').textContent = '31 / 31';
-        document.getElementById('progressFill').style.width = '100%';
-        document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700)';
-        wallStatus.textContent = 'UNLOCKED';
-        wallStatus.style.color = '#2EFF00';
-        result.innerHTML = '<span class="status-green">🍏👑 UNLOCKED - GREEN APPLE + GOD\'S ARMOR - 31/31 GREEN 👑🍏</span>';
-        vault.style.display = 'block';
+      document.getElementById('layerCount').textContent = '31 / 31';
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #2EFF00, #FFD700, #A855F7)';
 
-        cells.forEach(cell => {
-          cell.classList.add('active');
-          cell.style.background = 'linear-gradient(135deg, #2EFF00, #FFD700)';
-          cell.style.border = '2px solid #FFD700';
-          cell.style.boxShadow = '0 0 12px #2EFF00, 0 0 12px #FFD700';
-          cell.style.color = '#061306';
-        });
+      const wallStatus = document.getElementById('wallStatus');
+      wallStatus.textContent = 'UNLOCKED';
+      wallStatus.style.color = '#2EFF00';
 
-        recalcProfit();
-        pulseAll();
-        addLog(`🍏👑 GREEN APPLE + GOD'S ARMOR ON - ${v} - 31/31 GREEN 👑🍏`);
-      } else {
-        result.innerHTML = '<span style="color:#FFD700">Wrong code - try ECHO-AMEN-7777 🍏👑</span>';
-        addLog('Rejected access attempt: ' + (v || '[EMPTY]'));
-      }
+      document.getElementById('result').innerHTML = '<span class="status-green">🍏👑 UNLOCKED — KEY 0x86C1 VERIFIED — 31/31 GREEN 👑🍏</span>';
+      document.getElementById('command-vault').style.display = 'block';
+
+      toggleBtn.textContent = '🔑 LOCK LATTICE';
+      toggleBtn.style.background = 'linear-gradient(135deg, #FFD700, #A855F7)';
+      codeInput.placeholder = 'Enter 0x86C1 to lock';
+      codeInput.value = '';
+
+      cells.forEach((cell, idx) => {
+        cell.classList.add('active');
+        cell.style.background = idx % 5 === 0
+          ? 'linear-gradient(135deg, #2EFF00, #A855F7)'
+          : 'linear-gradient(135deg, #2EFF00, #FFD700)';
+        cell.style.border = '2px solid #FFD700';
+        cell.style.boxShadow = '0 0 12px #2EFF00, 0 0 12px #FFD700';
+        cell.style.color = '#061306';
+      });
+
+      pulseAll();
+      addLog('🍏👑 UNLOCKED WITH KEY 0x86C1 — 31/31 GREEN 👑🍏');
     }
 
     function lockSystem() {
+      isUnlocked = false;
       document.body.style.background = '#070b14';
       document.body.style.border = '6px solid #1e293b';
+      document.body.style.boxShadow = 'none';
+
       document.getElementById('topBanner').classList.remove('is-unlocked');
-      document.getElementById('topBannerText').textContent = '🔒 SYSTEM SEALED — ENTER MASTER KEY TO UNLOCK PROFIT ENGINE';
+      document.getElementById('topBannerText').textContent = '🔒 COMBINED DEFENSE SEALED — ENTER 0x86C1 TO UNLOCK';
       document.getElementById('topBanner').style.background = '#1e293b';
-      document.getElementById('topBanner').style.color = '#cbd5e1';
+      document.getElementById('topBanner').style.color = '#FFD700';
+
       document.getElementById('lockIcon').textContent = '🔒';
       const indicator = document.getElementById('lockIndicator');
       indicator.classList.remove('unlocked');
       indicator.innerHTML = '<span>STATUS: LOCKED — 0 / 31 LAYERS</span>';
-      indicator.style.color = '#f87171';
+      indicator.style.color = '#FFD700';
+
       document.getElementById('layerCount').textContent = '0 / 31';
       document.getElementById('progressFill').style.width = '0%';
-      document.getElementById('progressFill').style.background = '#ef4444';
+      document.getElementById('progressFill').style.background = '#FFD700';
+
       const wallStatus = document.getElementById('wallStatus');
       wallStatus.textContent = 'LOCKED';
-      wallStatus.style.color = '#f87171';
-      document.getElementById('result').innerHTML = '';
+      wallStatus.style.color = '#FFD700';
+
+      document.getElementById('result').innerHTML = '<span style="color:#FFD700">🔒 SEALED & LOCKED WITH KEY 0x86C1 🔑</span>';
       document.getElementById('command-vault').style.display = 'none';
+
+      toggleBtn.textContent = '🔑 UNLOCK LATTICE';
+      toggleBtn.style.background = 'linear-gradient(135deg, #2EFF00, #16a34a)';
+      codeInput.placeholder = 'Enter 0x86C1 to unlock';
       codeInput.value = '';
 
       cells.forEach(cell => {
@@ -673,15 +699,30 @@
         cell.style.color = '#94a3b8';
       });
 
-      addLog('Perimeter sealed. Command Vault locked.');
+      addLog('🔒 LOCKED & SEALED WITH KEY 0x86C1.');
+    }
+
+    function toggleKey() {
+      const v = codeInput.value.trim().toUpperCase();
+      const result = document.getElementById('result');
+
+      if (v === '0X86C1') {
+        if (!isUnlocked) {
+          unlockSystem();
+        } else {
+          lockSystem();
+        }
+      } else {
+        result.innerHTML = `<span style="color:#FFD700">🔑 Key 0x86C1 required to ${isUnlocked ? 'lock' : 'unlock'}</span>`;
+        addLog(`Rejected ${isUnlocked ? 'lock' : 'unlock'} attempt: ` + (v || '[EMPTY]'));
+      }
     }
 
     codeInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') check();
+      if (e.key === 'Enter') toggleKey();
     });
 
-    recalcProfit();
-    addLog('31-Layer Profit Lattice ready.');
+    addLog('31-Layer Quantum Lattice ready. Sole lock/unlock key: 0x86C1.');
   </script>
 </body>
 </html>
