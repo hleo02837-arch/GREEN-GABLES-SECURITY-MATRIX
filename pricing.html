@@ -1,1 +1,52 @@
 
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Gables - Royal Guard Pricing</title>
+<style>body{font-family:Arial;background:#0b2b16;color:#fff;padding:16px}h1{color:#7CFC00}.card{background:#fff;color:#111;border-radius:14px;padding:16px;margin:12px 0}.price{font-size:32px;font-weight:bold;color:#0b6b2a}button{background:#0b6b2a;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-size:18px;width:100%}a{color:#7CFC00}</style>
+</head><body>
+<h1>👑 Green Gables Security</h1>
+<h2>ROYAL GUARD - Real Protection</h2>
+<p>Real protection, not fake. See proof: <a href="./real-check.html">Run Real Check - All Green</a></p>
+
+<div class="card">
+<h2>GUARD</h2><div class="price">$9 / month</div>
+<p>✅ Dashboard<br>✅ Firewall ON / OFF<br>✅ Block bad IPs<br>✅ Daily report</p>
+<button onclick="order('GUARD - $9')">Choose GUARD</button>
+</div>
+
+<div class="card">
+<h2>ROYAL - Most Popular</h2><div class="price">$19 / month</div>
+<p>✅ Everything in GUARD<br>✅ 3 devices<br>✅ Alerts on phone<br>✅ Weekly security check</p>
+<button onclick="order('ROYAL - $19')">Choose ROYAL</button>
+</div>
+
+<div class="card">
+<h2>CROWN V11</h2><div class="price">$49 / month</div>
+<p>✅ Everything in ROYAL<br>✅ Priority support from Leo<br>✅ Custom rules<br>✅ Home / Business</p>
+<button onclick="order('CROWN V11 - $49')">Choose CROWN</button>
+</div>
+
+<div class="card">
+<h3>Order</h3>
+<input id="name" placeholder="Your Name" style="width:100%;padding:10px;margin:6px 0"><br>
+<input id="phone" placeholder="Your Phone / WhatsApp" style="width:100%;padding:10px;margin:6px 0"><br>
+<input id="plan" placeholder="GUARD, ROYAL or CROWN" style="width:100%;padding:10px;margin:6px 0"><br>
+<button onclick="sendOrder()">Send Order to Leo</button>
+<p id="done"></p>
+<small>Your order is saved on THIS phone only. Leo will contact you to confirm payment.</small>
+</div>
+
+<script>
+function order(p){ document.getElementById("plan").value=p; window.scrollTo(0,document.body.scrollHeight); }
+function sendOrder(){
+  let n=document.getElementById("name").value.trim();
+  let ph=document.getElementById("phone").value.trim();
+  let pl=document.getElementById("plan").value.trim();
+  if(!n||!ph||!pl){ document.getElementById("done").textContent="Please fill Name, Phone and Plan."; return; }
+  let orders=JSON.parse(localStorage.getItem("gg_orders")||"[]");
+  orders.push({name:n,phone:ph,plan:pl,date:new Date().toLocaleString()});
+  localStorage.setItem("gg_orders",JSON.stringify(orders));
+  document.getElementById("done").textContent="✅ Order saved! Leo will contact you about "+pl+". Thank you - I SAY GRACE. ECHO-AMEN.";
+}
+</script>
+</body></html>
