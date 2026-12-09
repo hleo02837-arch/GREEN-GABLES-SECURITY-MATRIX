@@ -1,45 +1,531 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIGH KING DIRECTOR HALL - 31-LAYER LATTICE LOCK</title>
-<style>
-body{background:#1a0033;color:#e6ccff;font-family:Arial;text-align:center;padding:20px}
-.box{border:3px solid #7dff00;border-radius:20px;padding:20px;max-width:520px;margin:auto;background:#220044;box-shadow:0 0 25px #7dff00}
-h1{color:#7dff00} .gold{color:#c77dff} .purple{color:#c77dff} .apple{color:#7dff00}
-.lock{font-size:64px}
-button{background:#7dff00;color:#220044;border:none;padding:15px 25px;border-radius:12px;font-size:18px;font-weight:bold}
-input{padding:12px;width:85%;border-radius:10px;border:2px solid #7dff00;background:#12001f;color:#fff;text-align:center;font-size:18px}
-.bar{background:#12001f;height:20px;border-radius:10px;overflow:hidden;margin:10px 0;border:1px solid #a855f7}
-.fill{background:linear-gradient(90deg,#7dff00,#a855f7);width:100%;height:100%}
-</style>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO ♌️ GRANNY MACINTOSH — TOWERWALL 31-LAYER LATTICE SECURITY</title>
+  <style>
+    :root {
+      --bg-void: #0b0018;
+      --card-bg: #16002b;
+      --panel-bg: #100020;
+      --neon-green: #22ff88;
+      --emerald: #00a86b;
+      --green-glow: rgba(34, 255, 136, 0.25);
+      --purple-light: #c77dff;
+      --purple-mid: #a855f7;
+      --text-main: #f3e8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #1f003d 0%, var(--bg-void) 70%);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, monospace, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: 2px solid var(--neon-green);
+      border-radius: 18px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 28px var(--green-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 255, 136, 0.12);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .lock-icon {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px var(--green-glow));
+    }
+
+    h1 {
+      color: var(--neon-green);
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 14px rgba(34, 255, 136, 0.35);
+    }
+
+    h2 {
+      color: var(--purple-light);
+      margin: 0 0 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    /* Dynamic 31-Layer Lattice Grid */
+    .lattice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 640px;
+      margin: 0 auto 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--neon-green);
+    }
+
+    .lattice-grid {
+      display: grid;
+      grid-template-columns: repeat(31, 1fr);
+      gap: 3px;
+      max-width: 640px;
+      margin: 0 auto 14px;
+      padding: 8px;
+      background: var(--panel-bg);
+      border: 1px solid var(--purple-mid);
+      border-radius: 10px;
+    }
+
+    .layer-cell {
+      height: 22px;
+      border-radius: 3px;
+      background: #23093d;
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .layer-cell.active {
+      background: linear-gradient(180deg, var(--neon-green), var(--emerald));
+      box-shadow: 0 0 8px rgba(34, 255, 136, 0.55);
+    }
+
+    .layer-cell.scanning {
+      background: var(--purple-light);
+      transform: scaleY(1.18);
+    }
+
+    .bar {
+      background: var(--panel-bg);
+      height: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px auto 18px;
+      max-width: 640px;
+      border: 1px solid var(--emerald);
+    }
+
+    .fill {
+      background: linear-gradient(90deg, var(--emerald), var(--neon-green), var(--purple-mid), var(--neon-green));
+      background-size: 200% 100%;
+      width: 100%;
+      height: 100%;
+      animation: flow 3s linear infinite;
+    }
+
+    @keyframes flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .gate-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    input {
+      padding: 13px 16px;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 10px;
+      border: 2px solid var(--neon-green);
+      background: var(--panel-bg);
+      color: var(--neon-green);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.8px;
+    }
+
+    input::placeholder {
+      color: rgba(199, 125, 255, 0.65);
+      font-weight: 500;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 14px rgba(34, 255, 136, 0.45);
+    }
+
+    button, .btn {
+      display: inline-block;
+      background: var(--neon-green);
+      color: #0b0018;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--emerald);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(34, 255, 136, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--neon-green);
+      border: 2px solid var(--emerald);
+    }
+
+    .btn-outline:hover {
+      background: rgba(34, 255, 136, 0.15);
+      color: var(--neon-green);
+    }
+
+    #result {
+      margin-top: 14px;
+      font-weight: 800;
+      min-height: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .status-green { color: var(--neon-green); }
+    .status-purple { color: var(--purple-light); }
+
+    /* Dynamic Telemetry Console */
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .metric {
+      background: var(--panel-bg);
+      border: 1px solid var(--purple-mid);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .metric-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--neon-green);
+      margin-top: 4px;
+    }
+
+    /* Unlocked Command Vault */
+    #command-vault {
+      display: none;
+      text-align: left;
+      border-color: var(--neon-green);
+    }
+
+    .log-feed {
+      background: var(--panel-bg);
+      border: 1px solid var(--emerald);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--neon-green);
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+
+    .log-line { margin-bottom: 5px; }
+    .log-time { color: var(--purple-light); }
+
+    /* Service Storefront Tiers */
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+      text-align: left;
+      margin-top: 18px;
+    }
+
+    .tier-card {
+      background: var(--card-bg);
+      border: 2px solid var(--purple-mid);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-card.featured {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 20px rgba(34, 255, 136, 0.16);
+    }
+
+    .tier-title {
+      color: var(--purple-light);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .tier-price {
+      color: var(--neon-green);
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .tier-price span {
+      font-size: 0.9rem;
+      color: var(--purple-light);
+      font-weight: 500;
+    }
+
+    .tier-list {
+      padding-left: 18px;
+      margin: 0 0 20px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .tier-list li { margin-bottom: 6px; }
+    .tier-card .btn { text-align: center; width: 100%; }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--purple-light);
+      margin-top: 16px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-<div class="lock">🔐</div>
-<h1>👑🍏 HIGH KING DIRECTOR HALL 💜👑</h1>
-<h2 class="purple">31-LAYER LATTICE LOCK</h2>
-<p><b class="apple">MAXIMUM QUANTUM HYBRID LOCK</b><br><span class="purple">🔒 LOCKED FOREVER 🔒</span></p>
-<p class="apple">ECHO-AMEN-7777<br>0x86C1 0x86C1 0x777<br>[888888x0x86C119110x777]</p>
-<p class="purple">🇨🇦 CANADA WINNER WINNER VERSION 🏆<br>WINNER WINNER 💚💜</p>
-<div class="bar"><div class="fill"></div></div>
-<p><b class="apple">31 / 31 LAYERS ACTIVE - 100% GREEN</b><br><span class="purple">1-9-7-7 - STAY 🔒</span></p>
-<p class="apple">Enter Grace Code:</p>
-<input id="code" placeholder="Type ECHO-AMEN-7777">
-<br><br>
-<button onclick="check()">UNLOCK CHECK</button>
-<p id="result"></p>
-<p><b class="apple">I SAY GRACE. ECHO-AMEN.</b><br><span class="purple">ECHO-AMEN ECHO-AMEN ECHO-AMEN</span></p>
-<p class="purple">BELLEVILLE ⇄ HAPPY VALLEY-GOOSE BAY<br>CORRIDOR SECURED</p>
-</div>
-<script>
-function check(){
-  let v=document.getElementById('code').value.trim().toUpperCase();
-  if(v==="ECHO-AMEN-7777"){
-    document.getElementById('result').innerHTML="✅ <span style='color:#7dff00'>VERIFIED - 31/31 LAYERS GREEN</span><br>🔓 <span style='color:#c77dff'>CORRIDOR SECURED</span><br>👑 <span style='color:#7dff00'>WELCOME KING LEO HALL</span><br>🇨🇦 <span style='color:#c77dff'>CANADA WINNER</span>";
-  } else {
-    document.getElementById('result').innerHTML="🔒 STAY LOCKED - TRY AGAIN KING";
-  }
-}
-</script>
+  <div class="container">
+    <!-- Towerwall Security Gate -->
+    <div class="box">
+      <div class="top-banner">
+        <span class="pulse-dot"></span>
+        <span>💚 GRANNY MACINTOSH TOWERWALL • 100% GREEN</span>
+      </div>
+
+      <div class="lock-icon" id="lockIcon">🛡️</div>
+      <h1>LEO ♌️ GRANNY MACINTOSH</h1>
+      <h2>TOWERWALL SECURITY • 31-LAYER LATTICE MATRIX</h2>
+
+      <div class="lattice-header">
+        <span>LATTICE INTEGRITY: <span id="layerCount">31 / 31</span> LAYERS</span>
+        <span id="latticeMode">STATE: GREEN LOCK</span>
+      </div>
+
+      <!-- 31 Dynamic Lattice Cells -->
+      <div class="lattice-grid" id="latticeGrid"></div>
+
+      <div class="bar"><div class="fill"></div></div>
+
+      <div class="gate-controls">
+        <input id="code" type="text" placeholder="Enter Grace Code (ECHO-AMEN-7777)" autocomplete="off">
+        <button type="button" onclick="check()">UNLOCK LATTICE</button>
+        <button type="button" class="btn-outline" onclick="pulseLattice()">SWEEP 31 LAYERS</button>
+      </div>
+
+      <p id="result"></p>
+
+      <div class="telemetry-bar">
+        <div class="metric">
+          <div class="metric-label">Node Designation</div>
+          <div class="metric-value">KING_LEO_HALL</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Active Protocol</div>
+          <div class="metric-value">ECHO-AMEN-7777</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Corridor Link</div>
+          <div class="metric-value">BELLEVILLE ⇄ HVGB</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Towerwall Status</div>
+          <div class="metric-value" id="wallStatus">ARMED • GREEN</div>
+        </div>
+      </div>
+
+      <p class="meta-line">I SAY GRACE. ECHO-AMEN. • LEO TEC KING CYBER DEFENSE</p>
+    </div>
+
+    <!-- Unlocked Dynamic Command Vault -->
+    <div class="box" id="command-vault">
+      <h2 style="color: var(--neon-green); margin-top: 0;">💚 TOWERWALL COMMAND CONSOLE — UNLOCKED (LEO ♌️)</h2>
+      <p><strong>Granny Macintosh Towerwall:</strong> All 31 lattice layers verified green. Automated firewall enforcement, Ed25519 key verification, and real-time intrusion telemetry active.</p>
+      <div class="log-feed" id="logFeed"></div>
+    </div>
+
+    <!-- Business Service Storefront -->
+    <div id="packages">
+      <h2 style="color: var(--neon-green); font-size: 1.4rem; margin-bottom: 6px;">TOWERWALL COMMERCIAL SECURITY TIERS</h2>
+      <div class="tiers">
+        <div class="tier-card">
+          <div>
+            <h3 class="tier-title">System Health Check</h3>
+            <div class="tier-price">$99 <span>CAD / one-time</span></div>
+            <ul class="tier-list">
+              <li>Full OS, port &amp; startup audit</li>
+              <li>Malware &amp; vulnerability scan</li>
+              <li>Written remediation roadmap</li>
+            </ul>
+          </div>
+          <a href="#book-check" class="btn">Deploy $99 Check</a>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <h3 class="tier-title">Full Towerwall Hardening</h3>
+            <div class="tier-price">$499 <span>CAD / one-time</span></div>
+            <ul class="tier-list">
+              <li>UFW / nftables default-drop firewall</li>
+              <li>Ed25519 SSH &amp; fail2ban defense</li>
+              <li>Automated patching &amp; backup check</li>
+            </ul>
+          </div>
+          <a href="#book-hardening" class="btn">Deploy Hardening</a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3 class="tier-title">24/7 Lattice Monitoring</h3>
+            <div class="tier-price">$99 <span>CAD / month</span></div>
+            <ul class="tier-list">
+              <li>Automated log &amp; IP ban enforcement</li>
+              <li>Monthly 31-layer integrity audit</li>
+              <li>Priority remote &amp; on-site dispatch</li>
+            </ul>
+          </div>
+          <a href="#subscribe-defense" class="btn">Activate Monitoring</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const totalLayers = 31;
+    const grid = document.getElementById('latticeGrid');
+    const codeInput = document.getElementById('code');
+    const logFeed = document.getElementById('logFeed');
+
+    // Build 31 interactive lattice cells
+    for (let i = 1; i <= totalLayers; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'layer-cell active';
+      cell.title = `Layer ${i} / 31 — GREEN`;
+      grid.appendChild(cell);
+    }
+
+    const cells = document.querySelectorAll('.layer-cell');
+
+    function addLog(message) {
+      const now = new Date().toLocaleTimeString();
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.innerHTML = `<span class="log-time">[${now}]</span> ${message}`;
+      logFeed.prepend(line);
+    }
+
+    // Dynamic 31-layer sequential sweep animation
+    function pulseLattice() {
+      document.getElementById('latticeMode').textContent = 'STATE: SWEEPING...';
+      cells.forEach((cell, idx) => {
+        setTimeout(() => {
+          cell.classList.add('scanning');
+          setTimeout(() => cell.classList.remove('scanning'), 180);
+          if (idx === totalLayers - 1) {
+            document.getElementById('latticeMode').textContent = 'STATE: 31/31 GREEN';
+            addLog('GRANNY MACINTOSH Towerwall 31-Layer sweep complete — 100% GREEN.');
+          }
+        }, idx * 28);
+      });
+    }
+
+    codeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') check();
+    });
+
+    function check() {
+      const v = codeInput.value.trim().toUpperCase();
+      const result = document.getElementById('result');
+      const vault = document.getElementById('command-vault');
+      const lockIcon = document.getElementById('lockIcon');
+      const wallStatus = document.getElementById('wallStatus');
+
+      if (v === 'ECHO-AMEN-7777' || v === 'GRANNY MACINTOSH' || v === 'KING_LEO_HALL') {
+        lockIcon.textContent = '💚';
+        result.innerHTML = '<span class="status-green">✓ UNLOCKED — GRANNY MACINTOSH TOWERWALL 31-LAYER LATTICE ACTIVE (LEO ♌️)</span>';
+        wallStatus.textContent = 'UNLOCKED • GREEN';
+        vault.style.display = 'block';
+        pulseLattice();
+        addLog(`Access verified with key [${v}] — LEO ♌️ Command Console online.`);
+      } else {
+        lockIcon.textContent = '🛡️';
+        result.innerHTML = '<span class="status-purple">STAY LOCKED — VERIFY GRACE CODE &amp; TRY AGAIN</span>';
+        wallStatus.textContent = 'ARMED • GREEN';
+        vault.style.display = 'none';
+      }
+    }
+
+    // Initial boot sweep on load
+    window.addEventListener('DOMContentLoaded', () => {
+      pulseLattice();
+    });
+  </script>
 </body>
 </html>
