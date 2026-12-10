@@ -1,1 +1,247 @@
 
+#!/usr/bin/env python3
+# ============================================================
+# 🍏 GODS ARMOR APPLE TOWERWALL V1.2
+# 💜 ECHO-AMEN-7777 | REAL MAC TELEMETRY
+# READ-ONLY MONITORING | NO SIMULATION
+# ============================================================
+
+import hashlib
+import json
+import platform
+import subprocess
+import time
+import socket
+from pathlib import Path
+from datetime import datetime, timezone
+
+import psutil
+
+GREEN = "\033[38;2;141;182;0m"
+PURPLE = "\033[38;2;155;48;255m"
+RESET = "\033[0m"
+BOLD = "\033[1m"
+
+SYSTEM = "GODS ARMOR APPLE TOWERWALL"
+DIRECTIVE = "ECHO-AMEN-7777"
+
+BASE_DIR = Path(__file__).resolve().parent
+REPORT_DIR = BASE_DIR / "towerwall_reports"
+BASELINE_FILE = BASE_DIR / "towerwall_baseline.json"
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha256_file(path):
+    try:
+        digest = hashlib.sha256()
+        with open(path, "rb") as file:
+            for chunk in iter(lambda: file.read(65536), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+    except OSError:
+        return None
+
+
+def read_firewall():
+    """Read macOS Application Firewall state."""
+    if platform.system() != "Darwin":
+        return {
+            "status": "UNKNOWN",
+            "reason": "This version checks the macOS firewall only."
+        }
+
+    command = [
+        "/usr/libexec/ApplicationFirewall/socketfilterfw",
+        "--getglobalstate"
+    ]
+
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False
+        )
+
+        output = (result.stdout + result.stderr).strip()
+
+        if result.returncode != 0:
+            return {"status": "UNKNOWN", "reason": output}
+
+        if "enabled" in output.lower():
+            return {"status": "ENABLED", "details": output}
+
+        if "disabled" in output.lower():
+            return {"status": "DISABLED", "details": output}
+
+        return {"status": "UNKNOWN", "details": output}
+
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"status": "UNKNOWN", "reason": str(error)}
+
+
+def collect_telemetry():
+    """Collect actual readings from this computer."""
+    cpu = psutil.cpu_percent(interval=1)
+    memory = psutil.virtual_memory()
+    disk = psutil.disk_usage("/")
+    network = psutil.net_io_counters()
+
+    uptime_seconds = int(time.time() - psutil.boot_time())
+
+    try:
+        connections = psutil.net_connections(kind="inet")
+        listening = [
+            item.laddr.port
+            for item in connections
+            if item.status == psutil.CONN_LISTEN
+            and item.laddr
+        ]
+        listening_status = "READ"
+    except (psutil.AccessDenied, OSError):
+        listening = []
+        listening_status = "UNKNOWN_PERMISSION_DENIED"
+
+    return {
+        "source": "LOCAL_OPERATING_SYSTEM",
+        "collected_at": utc_now(),
+        "hostname": socket.gethostname(),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+        "architecture": platform.machine(),
+
+        "cpu_percent": cpu,
+        "memory_percent": memory.percent,
+        "memory_available_bytes": memory.available,
+
+        "disk_percent": disk.percent,
+        "disk_free_bytes": disk.free,
+
+        "uptime_seconds": uptime_seconds,
+
+        "network_bytes_sent": network.bytes_sent,
+        "network_bytes_received": network.bytes_recv,
+
+        "listening_ports": sorted(set(listening)),
+        "listening_ports_status": listening_status,
+
+        "firewall": read_firewall()
+    }
+
+
+def check_baseline(telemetry):
+    """
+    First run creates a local baseline.
+    Later runs compare stable machine identity.
+    """
+    identity = {
+        "hostname": telemetry["hostname"],
+        "platform": telemetry["platform"],
+        "architecture": telemetry["architecture"]
+    }
+
+    if not BASELINE_FILE.exists():
+        BASELINE_FILE.write_text(
+            json.dumps(identity, indent=4),
+            encoding="utf-8"
+        )
+
+        return {
+            "status": "BASELINE_CREATED",
+            "details": "First-run identity baseline saved."
+        }
+
+    try:
+        saved = json.loads(
+            BASELINE_FILE.read_text(encoding="utf-8")
+        )
+
+        if saved == identity:
+            return {
+                "status": "PASS",
+                "details": "Machine identity matches saved baseline."
+            }
+
+        return {
+            "status": "REVIEW_REQUIRED",
+            "details": {
+                "saved": saved,
+                "current": identity
+            }
+        }
+
+    except (OSError, json.JSONDecodeError) as error:
+        return {
+            "status": "UNKNOWN",
+            "details": str(error)
+        }
+
+
+def run_engine():
+    print(f"\n{GREEN}{BOLD}")
+    print("🍏 GODS ARMOR APPLE TOWERWALL V1.2")
+    print(f"{RESET}{PURPLE}")
+    print("💜 ECHO-AMEN-7777")
+    print("REAL TELEMETRY • NO SIMULATION")
+    print(f"{RESET}")
+
+    if platform.system() != "Darwin":
+        raise SystemExit(
+            "This first release is designed for macOS."
+        )
+
+    telemetry = collect_telemetry()
+    baseline = check_baseline(telemetry)
+
+    script_hash = sha256_file(Path(__file__))
+
+    report = {
+        "system": SYSTEM,
+        "directive": DIRECTIVE,
+        "report_type": "REAL_DEVICE_AUDIT",
+        "generated_at": utc_now(),
+        "telemetry": telemetry,
+        "baseline_integrity": baseline,
+        "engine_sha256": script_hash,
+        "threat_detection": {
+            "status": "NOT_IMPLEMENTED",
+            "note": "This engine collects telemetry; it does not yet detect malware."
+        }
+    }
+
+    REPORT_DIR.mkdir(exist_ok=True)
+
+    filename = (
+        "audit_" +
+        datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S") +
+        ".json"
+    )
+
+    report_path = REPORT_DIR / filename
+
+    report_path.write_text(
+        json.dumps(report, indent=4),
+        encoding="utf-8"
+    )
+
+    print(f"{GREEN}CPU: {telemetry['cpu_percent']}%")
+    print(f"Memory: {telemetry['memory_percent']}%")
+    print(f"Disk: {telemetry['disk_percent']}%")
+    print(f"Uptime: {telemetry['uptime_seconds']} seconds")
+    print(f"Firewall: {telemetry['firewall']['status']}")
+    print(f"Baseline: {baseline['status']}")
+    print(f"{PURPLE}Listening ports: "
+          f"{telemetry['listening_ports_status']}")
+    print(f"Audit: {report_path}")
+    print(f"{RESET}")
+
+    print("🍏 COLLECTION COMPLETE")
+    print("💜 REVIEW FINDINGS BEFORE DECLARING SECURITY PASS")
+
+
+if __name__ == "__main__":
+    run_engine()
