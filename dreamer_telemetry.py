@@ -1,81 +1,199 @@
+
+import json
 import os
 import platform
 import socket
 import ssl
 import subprocess
 import time
+
+from datetime import datetime, timezone
+from pathlib import Path
+
 import psutil
 
-GREEN = "\033[92m"
-BOLD_GREEN = "\033[1;92m"
-DIM_GREEN = "\033[32m"
-RESET = "\033[0m"
+
+# 🍏 ECHO-AMEN-7777
+# GODS ARMOR APPLE — DREAMER 2.0
+# READ-ONLY MACOS TELEMETRY BRIDGE
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_FILE = BASE_DIR / "telemetry.json"
 
 
-def header(title: str) -> None:
-    print(f"\n{BOLD_GREEN}🍏 [GREEN ARMOR] {title}{RESET}")
-    print(f"{DIM_GREEN}{'=' * 54}{RESET}")
-
-
-def run_cmd(cmd: list[str]) -> str:
+def run_cmd(command):
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
-        out = (res.stdout or res.stderr or "").strip()
-        return out if out else "(no output)"
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False
+        )
+        return {
+            "available": result.returncode == 0,
+            "output": (result.stdout or result.stderr).strip()
+        }
     except Exception as exc:
-        return f"(unavailable: {exc})"
+        return {
+            "available": False,
+            "output": str(exc)
+        }
 
 
-def main() -> None:
-    header("01 • MACOS TELEMETRY")
-    vm = psutil.virtual_memory()
+def collect_telemetry():
+    now = datetime.now(timezone.utc).isoformat()
+
+    memory = psutil.virtual_memory()
     disk = psutil.disk_usage("/")
-    load1, load5, load15 = os.getloadavg()
-    uptime_sec = max(0, int(time.time() - psutil.boot_time()))
-    hours, rem = divmod(uptime_sec, 3600)
-    mins, secs = divmod(rem, 60)
+    cpu = psutil.cpu_percent(interval=1)
 
-    print(f"{GREEN}Host / OS       : {socket.gethostname()} | macOS {platform.mac_ver()[0]} ({platform.machine()}){RESET}")
-    print(f"{GREEN}Uptime          : {hours}h {mins}m {secs}s{RESET}")
-    print(f"{GREEN}CPU Cores       : {psutil.cpu_count(logical=False)} physical / {psutil.cpu_count(logical=True)} logical{RESET}")
-    print(f"{GREEN}Load (1/5/15m)  : {load1:.2f} / {load5:.2f} / {load15:.2f}{RESET}")
-    print(f"{GREEN}CPU Usage       : {psutil.cpu_percent(interval=0.5):.1f}%{RESET}")
-    print(f"{GREEN}Memory          : {vm.percent:.1f}% ({vm.used / (1024**3):.2f} GiB / {vm.total / (1024**3):.2f} GiB){RESET}")
-    print(f"{GREEN}Root Disk (/)   : {disk.percent:.1f}% ({disk.used / (1024**3):.1f} GiB / {disk.total / (1024**3):.1f} GiB){RESET}")
+    uptime = int(time.time() - psutil.boot_time())
 
-    header("02 • FIREWALL VERIFICATION (READ-ONLY)")
-    fw_path = "/usr/libexec/ApplicationFirewall/socketfilterfw"
-    if os.path.exists(fw_path):
-        print(f"{GREEN}Firewall State  : {run_cmd([fw_path, '--getglobalstate'])}{RESET}")
-        print(f"{GREEN}Stealth Mode    : {run_cmd([fw_path, '--getstealthmode'])}{RESET}")
+    # SYSTEM INFORMATION
+    system = {
+        "platform": platform.system(),
+        "os_version": platform.mac_ver()[0],
+        "architecture": platform.machine(),
+        "cpu_percent": cpu,
+        "cpu_cores_physical": psutil.cpu_count(logical=False),
+        "cpu_cores_logical": psutil.cpu_count(logical=True),
+        "memory_percent": memory.percent,
+        "memory_used_gib": round(memory.used / 1024**3, 2),
+        "memory_total_gib": round(memory.total / 1024**3, 2),
+        "disk_percent": disk.percent,
+        "disk_used_gib": round(disk.used / 1024**3, 2),
+        "disk_total_gib": round(disk.total / 1024**3, 2),
+        "uptime_seconds": uptime
+    }
+
+    # FIREWALL — READ ONLY
+    firewall_path = (
+        "/usr/libexec/ApplicationFirewall/socketfilterfw"
+    )
+
+    if Path(firewall_path).exists():
+        firewall = {
+            "global_state": run_cmd(
+                [firewall_path, "--getglobalstate"]
+            ),
+            "stealth_mode": run_cmd(
+                [firewall_path, "--getstealthmode"]
+            )
+        }
     else:
-        print(f"{DIM_GREEN}Firewall State  : socketfilterfw not found at standard path{RESET}")
+        firewall = {
+            "global_state": {
+                "available": False,
+                "output": "Firewall utility unavailable"
+            },
+            "stealth_mode": {
+                "available": False,
+                "output": "Unknown"
+            }
+        }
 
-    header("03 • NETWORK INSPECTION")
-    addrs = psutil.net_if_addrs()
-    stats = psutil.net_if_stats()
-    for iface, entries in addrs.items():
-        is_up = stats[iface].isup if iface in stats else False
-        ips = [e.address for e in entries if e.family in (socket.AF_INET, socket.AF_INET6)]
-        if ips:
-            state_label = "UP" if is_up else "DOWN"
-            print(f"{GREEN}Interface {iface:<7} [{state_label}]: {', '.join(ips[:4])}{RESET}")
+    # NETWORK — COUNTS ONLY
+    interfaces = psutil.net_if_stats()
+
+    network = {
+        "interfaces_total": len(interfaces),
+        "interfaces_up": sum(
+            1 for item in interfaces.values() if item.isup
+        ),
+        "established_connections": None,
+        "listening_ports_count": None,
+        "inspection_status": "unknown"
+    }
 
     try:
-        conns = psutil.net_connections(kind="inet")
-        listening = sorted({c.laddr.port for c in conns if c.status == psutil.CONN_LISTEN and c.laddr})
-        established = sum(1 for c in conns if c.status == psutil.CONN_ESTABLISHED)
-        print(f"{GREEN}Sockets         : {established} ESTABLISHED | {len(listening)} LISTEN -> {listening[:15]}{RESET}")
-    except psutil.AccessDenied:
-        print(f"{DIM_GREEN}Sockets         : restricted by macOS permissions (run `lsof -i -n -P` for user sockets){RESET}")
+        connections = psutil.net_connections(kind="inet")
 
-    header("04 • POST-QUANTUM & CRYPTO READINESS")
-    print(f"{GREEN}Python SSL Lib  : {ssl.OPENSSL_VERSION}{RESET}")
-    ctx = ssl.create_default_context()
-    ciphers = [c.get("name") for c in ctx.get_ciphers() if c.get("name")]
-    pq_hints = [name for name in ciphers if any(k in name.upper() for k in ("MLKEM", "KYBER", "HYBRID", "PQ"))]
-    print(f"{GREEN}Default Ciphers : {len(ciphers)} available{RESET}")
-    print(f"{GREEN}PQ Cipher Hint  : {', '.join(pq_hints) if pq_hints else 'Standard TLS ciphers active (no PQ cipher strings in default Python SSL context)'}{RESET}\n")
+        network["established_connections"] = sum(
+            1 for item in connections
+            if item.status == psutil.CONN_ESTABLISHED
+        )
+
+        network["listening_ports_count"] = len({
+            item.laddr.port
+            for item in connections
+            if item.status == psutil.CONN_LISTEN and item.laddr
+        })
+
+        network["inspection_status"] = "available"
+
+    except psutil.AccessDenied:
+        network["inspection_status"] = "permission_restricted"
+    except Exception as exc:
+        network["inspection_status"] = "error: " + str(exc)
+
+    # CRYPTOGRAPHY — CAPABILITY HINTS ONLY
+    context = ssl.create_default_context()
+    cipher_names = [
+        item["name"]
+        for item in context.get_ciphers()
+    ]
+
+    pq_hints = [
+        name for name in cipher_names
+        if any(term in name.upper()
+               for term in ("MLKEM", "KYBER", "HYBRID", "PQ"))
+    ]
+
+    cryptography = {
+        "python_ssl_library": ssl.OPENSSL_VERSION,
+        "default_cipher_count": len(cipher_names),
+        "post_quantum_cipher_hints": pq_hints,
+        "post_quantum_status": "NOT_VERIFIED"
+    }
+
+    return {
+        "schema_version": "2.0",
+        "system_id": "ECHO-AMEN-7777",
+        "project": "GREEN-GABLES-APPLE-TOWERWALL",
+        "engine": "DREAMER-2.0",
+        "updated_at": now,
+        "collection_mode": "READ_ONLY",
+        "system": system,
+        "firewall": firewall,
+        "network": network,
+        "cryptography": cryptography,
+        "privacy": {
+            "hostname_exported": False,
+            "ip_addresses_exported": False,
+            "process_names_exported": False
+        }
+    }
+
+
+def save_telemetry(data):
+    temporary_file = OUTPUT_FILE.with_suffix(".tmp")
+
+    with temporary_file.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2)
+        file.write("\n")
+
+    os.replace(temporary_file, OUTPUT_FILE)
+
+
+def main():
+    try:
+        data = collect_telemetry()
+        save_telemetry(data)
+
+        print("\n🍏 ECHO-AMEN-7777 — DREAMER 2.0")
+        print("💚 Telemetry collection complete")
+        print("💜 Read-only mode active")
+        print(f"CPU: {data['system']['cpu_percent']}%")
+        print(f"RAM: {data['system']['memory_percent']}%")
+        print(f"Disk: {data['system']['disk_percent']}%")
+        print(f"Network: {data['network']['inspection_status']}")
+        print(f"Firewall: {data['firewall']['global_state']['output']}")
+        print(f"\nJSON BRIDGE: {OUTPUT_FILE}")
+        print("Telemetry saved successfully.")
+
+    except Exception as exc:
+        print(f"Telemetry error: {exc}")
 
 
 if __name__ == "__main__":
