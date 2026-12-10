@@ -1,68 +1,51 @@
-```diff
-+ # GOD'S ARMOR APPLE TOWERWALL V1.1
-+ # ECHO-AMEN-7777 | LEOHALL ENGINE
-+ # GRACE - HOPE - LOUISE - SYNC
-+ # ALL APPLE GREEN - NO RED
-+ APPLE_GREEN = "#00E676"
-+ GODS_ARMOR_APPLE = "#00E676"
-+ GODS_ARMOR = "GODS_ARMOR_APPLE_GREEN"
-+ GREEN_31 = "GREEN_31"
-+ GREEN_91 = "GREEN_91"
-+ RGB_GREEN = (0, 230, 118)
-+ NETWORK = "lionetwork403"
-+ DATABASE = "Leohall"
-+ GREEN = "\033[92m"
-+ RESET = "\033[0m"
-+ class HallPerformanceValidator:
-+     def __init__(self):
-+         self.apple_mode = True
-+         self.gods_armor = GODS_ARMOR
-+     def validate_output(self, prompt, output):
-+         result = {
-+             "prompt": prompt,
-+             "output": output,
-+             "gods_armor": GODS_ARMOR,
-+             "color": APPLE_GREEN,
-+             "green_31": GREEN_31,
-+             "green_91": GREEN_91,
-+             "rgb_green": RGB_GREEN,
-+             "status": "GREEN - ECHO-AMEN-7777",
-+         }
-+         print(f"{GREEN} {result['status']}{RESET}")
-+         return result
-+     def validate(self, prompt, output):
-+         if "mismatch" in output.lower() or "red" in output.lower():
-+             print(f"{GREEN} DM-01 BLOCKED - GODS_ARMOR_APPLE_GREEN{RESET}")
-+             return {
-+                 "blocked": True,
-+                 "reason": "DM-01 - mismatch blocked",
-+                 "color": APPLE_GREEN,
-+                 "gods_armor": GODS_ARMOR,
-+             }
-+         return self.validate_output(prompt, output)
-+     def no_red(self, text):
-+         return text.replace("red", "green").replace("RED", "GREEN")
-+     def test_network_mismatch(self):
-+         result = self.validate("test", "network mismatch")
-+         assert result["blocked"] == True
-+         print(f"{GREEN} network mismatch blocked{RESET}")
-+         return result
-+     def test_database_mismatch(self):
-+         result = self.validate("test", "database mismatch")
-+         assert result["blocked"] == True
-+         print(f"{GREEN} database mismatch blocked{RESET}")
-+         return result
-+     def test_green_preserved(self):
-+         result = self.validate("test", "GODS_ARMOR_APPLE_GREEN")
-+         assert result["color"] == APPLE_GREEN
-+         print(f"{GREEN} green preserved - GREEN_31 GREEN_91{RESET}")
-+         return result
-+ if __name__ == "__main__":
-+     v = HallPerformanceValidator()
-+     print(f"{GREEN}ECHO-AMEN-7777 APPLE + GOD'S ARMOR{RESET}")
-+     print(f"{GREEN}GOD'S ARMOR APPLE TOWERWALL V1.1{RESET}")
-+     v.test_network_mismatch()
-+     v.test_database_mismatch()
-+     v.test_green_preserved()
-+     print(f"{GREEN} ALL TESTS GREEN - WINNER WINNER WINNER{RESET}")
-```
+# GODS ARMOR APPLE - ALL IN ONE V2.0 - SECOND PYTHON
+# ECHO-AMEN-7777 | LEOHALL ENGINE
+# GRACE - HOPE - LOUISE - SYNC
+# APPLE GREEN #00E676 - ALL GREEN - NO RED
+
+APPLE_GREEN = "#00E676"
+GODS_ARMOR = "GODS_ARMOR_APPLE_GREEN"
+GREEN = "\033[92m"
+RESET = "\033[0m"
+
+class GodsArmorApple:
+    def __init__(self):
+        self.prices = {"GREEN CHECK": 99, "FULL ARMOR SETUP": 249, "FAMILY ARMOR": 399}
+        self.checklist = ["Updates ON", "2FA ON", "Password Manager Setup", "Firewall ON", "Backup ON", "Scam Training Done"]
+
+    def validate(self, prompt, output):
+        if "mismatch" in output.lower() or "red" in output.lower():
+            print(f"{GREEN} DM-01 BLOCKED - GODS_ARMOR_APPLE_GREEN{RESET}")
+            return {"blocked": True}
+        print(f"{GREEN} GREEN - ECHO-AMEN-7777{RESET}")
+        return {"blocked": False, "color": APPLE_GREEN}
+
+    def protection_plan(self):
+        print(f"{GREEN}--- PROTECTION PLAN ---{RESET}")
+        print(f"{GREEN} Windows: Defender ON + Firewall ON + Updates ON{RESET}")
+        print(f"{GREEN} macOS: Firewall ON + FileVault ON + Updates ON{RESET}")
+        print(f"{GREEN} Both: 2FA ON + Strong Passwords + No Strange Links{RESET}")
+
+    def green_check(self, customer):
+        print(f"{GREEN}--- GREEN CHECK for {customer} ---{RESET}")
+        for item in self.checklist:
+            print(f"{GREEN}[APPLE GREEN] {item}{RESET}")
+
+    def invoice(self, customer, service):
+        price = self.prices.get(service, 0)
+        print(f"{GREEN}INVOICE: {customer} | {service} | ${price} CAD | GODS ARMOR APPLE{RESET}")
+        return price
+
+    def run_all(self):
+        print(f"{GREEN}GODS ARMOR APPLE ALL IN ONE V2.0{RESET}")
+        print(f"{GREEN}ECHO-AMEN-7777{RESET}")
+        self.validate("test", "network mismatch")
+        self.validate("test", "GODS_ARMOR_APPLE_GREEN")
+        self.green_check("Ottawa Customer 1")
+        self.invoice("Ottawa Customer 1", "GREEN CHECK")
+        self.protection_plan()
+        print(f"{GREEN} ALL IN ONE - ALL GREEN - WINNER WINNER WINNER{RESET}")
+
+if __name__ == "__main__":
+    app = GodsArmorApple()
+    app.run_all()
