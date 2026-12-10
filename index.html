@@ -1,66 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>GREEN GABLES SECURITY MATRIX - CROWN V11</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-body{background:#000;color:#fff;font-family:Arial,sans-serif}
-.green{color:#22ff88}.purple{color:#c084fc}
-.card{background:#111;border:1px solid #22ff8855;border-radius:16px;padding:16px}
-.check{display:flex;gap:10px;align-items:center;background:#0a0f0a;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer}
-.check.done{border-color:#22ff88;background:#0a1f12}
-.check input{width:20px;height:20px;accent-color:#22ff88}
+  body { background: #09090b; }
+  .glow-green { box-shadow: 0 0 30px rgba(34,255,136,0.15); }
+  .glow-purple { box-shadow: 0 0 30px rgba(168,85,247,0.25); }
 </style>
 </head>
-<body class="p-4 max-w-3xl mx-auto">
+<body class="bg-neutral-950 text-white font-sans min-h-screen">
 
-<h1 class="text-4xl font-black text-center"><span class="green">GREEN GABLES</span><br><span class="purple">SECURITY MATRIX</span></h1>
-<p class="text-center text-gray-400 mt-2">CROWN V11 • ECHO-AMEN-7777 • IT DOES FOREVER</p>
+<!-- Hero Banner - GREEN + PURPLE ONLY - NO RED -->
+<section class="relative w-full bg-neutral-950 border-b border-emerald-500/30 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row items-center gap-8">
+    <div class="flex-1 text-left space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-purple-400/40 text-emerald-300 text-xs font-mono tracking-wider">
+        <span class="text-purple-300">CROWN V11</span>
+        <span>•</span>
+        <span>ECHO-AMEN-7777</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        <span class="text-emerald-400">GREEN GABLES</span> <span class="text-purple-400">SECURITY MATRIX</span>
+      </h1>
+      <p class="text-sm font-mono text-purple-300 tracking-wide">
+        GREEN APPLE ARMOR • GLORY MOD 1-9-7-7 • GOLD LION GATEKEEPER • GREEN-LITES TOWERWALL
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono text-emerald-200/80">
+        <span class="px-2.5 py-1 bg-neutral-900 border border-emerald-500/20 rounded">LH-HYDRO</span>
+        <span class="px-2.5 py-1 bg-neutral-900 border border-emerald-500/20 rounded">LH-1977-IN-THE-868logic</span>
+        <span class="px-2.5 py-1 bg-neutral-900 border border-purple-400/30 text-purple-200 rounded">🇨🇦 CANADA</span>
+      </div>
+      <p class="text-xs font-mono text-emerald-300/70 tracking-widest pt-1">TECHNOLOGY LIVE CANADA • ALL GREEN • WINNER WINNER WINNER</p>
+    </div>
+    <div class="w-full lg:w-5/12 flex justify-center">
+      <div class="relative rounded-xl overflow-hidden border border-purple-400/40 glow-purple">
+        <img src="./crown-v11-hero.jpg" alt="Crown V11 Green Gables Security Matrix Visual" class="w-full h-auto max-h-80 object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="text-center my-6">
-<div class="text-6xl">🍏</div>
-<div class="green font-bold mt-2">● LIVE • NO DOWNLOAD • BUILT IN</div>
-</div>
+<!-- Dashboard -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold tracking-tight"><span class="text-emerald-400">DASHBOARD</span> <span class="text-purple-400">• CROWN V11</span></h2>
+    <span class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300">● LIVE • ECHO-AMEN-7777</span>
+  </div>
 
-<div class="grid grid-cols-3 gap-3 text-center font-bold">
-<div class="card">AUDIT</div>
-<div class="card">LOCK</div>
-<div class="card">DASHBOARD</div>
-</div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <a href="./audit.html" class="block p-5 rounded-xl bg-neutral-900 border border-emerald-500/20 glow-green hover:border-emerald-400/50">
+      <div class="text-2xl mb-2">🍏</div>
+      <div class="font-bold text-emerald-300">AUDIT</div>
+      <div class="text-xs text-neutral-400 mt-1 font-mono">Security Audit • Green Apple Armor</div>
+    </a>
+    <a href="./lock.html" class="block p-5 rounded-xl bg-neutral-900 border border-purple-500/30 glow-purple hover:border-purple-400/50">
+      <div class="text-2xl mb-2">🔒</div>
+      <div class="font-bold text-purple-300">LOCK</div>
+      <div class="text-xs text-neutral-400 mt-1 font-mono">Lock Matrix • Towerwall</div>
+    </a>
+    <a href="./hades.html" class="block p-5 rounded-xl bg-neutral-900 border border-emerald-500/20 glow-green hover:border-emerald-400/50">
+      <div class="text-2xl mb-2">👑</div>
+      <div class="font-bold text-emerald-300">HADES</div>
+      <div class="text-xs text-neutral-400 mt-1 font-mono">Hades Gate • Gold Lion Gatekeeper</div>
+    </a>
+    <div class="block p-5 rounded-xl bg-neutral-900 border border-purple-500/30 glow-purple">
+      <div class="text-2xl mb-2">💜</div>
+      <div class="font-bold text-purple-300">DREAMER 2.0</div>
+      <div class="text-xs text-neutral-400 mt-1 font-mono">Dreamer Telemetry • 868logic</div>
+      <div class="text-xs font-mono text-purple-300 mt-3">● LIVE • NO DOWNLOAD</div>
+    </div>
+  </div>
 
-<h2 class="text-2xl font-black mt-8 text-center"><span class="green">REAL PROTECTION</span> <span class="purple">- 3 STEPS THAT REALLY WORK</span></h2>
-<p class="text-center text-gray-400 text-sm mt-1">Tap each box when you do it. Keep all 3 green = you are safe.</p>
+  <div class="mt-6 p-5 rounded-xl bg-neutral-900 border border-emerald-500/20">
+    <div class="text-sm font-mono text-emerald-300">CANADA'S ROYALTY CROWN TOWERWALL QUANTUM HYBRID TECHNOLOGY</div>
+    <div class="text-xs font-mono text-purple-300 mt-2">ECHO-AMEN-7777 • LH-HYDRO • LH-1977-IN-THE-868logic • VERSION 11</div>
+    <div class="text-xs font-mono text-neutral-400 mt-2">I SAY GRACE. ECHO-AMEN-7777. 🔑</div>
+  </div>
+</main>
 
-<div class="card mt-4">
-<h3 class="font-black text-lg">1. 🔒 LOCK YOUR ACCOUNTS</h3>
-<p class="text-gray-400 text-sm">Strong password + 2-step check stops 90% of hacks.</p>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>I use a long password I don't reuse</span></label>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>I turned on 2-step / Authenticator</span></label>
-</div>
-
-<div class="card mt-4">
-<h3 class="font-black text-lg">2. 📱 UPDATE YOUR PHONE</h3>
-<p class="text-gray-400 text-sm">Updates close the holes hackers use.</p>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>My phone is updated today</span></label>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>My apps are updated</span></label>
-</div>
-
-<div class="card mt-4">
-<h3 class="font-black text-lg">3. 🛑 DON'T CLICK STRANGE LINKS</h3>
-<p class="text-gray-400 text-sm">Most hacks start with a fake link or fake text.</p>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>I check who sent it before I click</span></label>
-<label class="check"><input type="checkbox" onclick="this.parentElement.classList.toggle('done')"> <span>I never put my password in a link from a text</span></label>
-</div>
-
-<div class="card mt-6 text-center">
-<h3 class="font-black">DREAMER 2.0</h3>
-<p class="text-gray-400 text-sm">● LIVE • NO DOWNLOAD</p>
-<p class="green font-bold mt-2">BUILT IN • ECHO-AMEN-7777</p>
-</div>
-
-<p class="text-center text-gray-500 text-xs mt-6">THE KING LEO • OPS MANAGER: LEO HALL • QUEEN JESSE SWAGATA</p>
+<footer class="max-w-7xl mx-auto px-4 pb-8 text-center text-xs font-mono text-neutral-500">
+  GREEN GABLES SECURITY MATRIX • CROWN V11 • 🇨🇦 CANADA • GREEN 🍏 + PURPLE 💜 • NO RED
+</footer>
 
 </body>
 </html>
