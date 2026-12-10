@@ -1,5 +1,3 @@
-
-
 #!/usr/bin/env python3
 # ============================================================
 # 🍏 GODS ARMOR APPLE TOWERWALL V1.1
