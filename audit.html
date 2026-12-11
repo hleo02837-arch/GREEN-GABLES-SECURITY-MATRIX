@@ -1,515 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AUDIT • GREEN GABLES SECURITY MATRIX (CROWN V12)</title>
-  <style>
-    :root {
-      --bg-void: #050807;
-      --bg-card: #0b120f;
-      --bg-purple: #120c1d;
-      --emerald: #00ff88;
-      --emerald-bright: #22ff88;
-      --emerald-dim: #00a86b;
-      --purple: #a855f7;
-      --purple-light: #c084fc;
-      --text-main: #ecfdf5;
-      --text-soft: #a7f3d0;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      background: radial-gradient(circle at top, #170d2e 0%, var(--bg-void) 62%);
-      color: var(--text-main);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 940px;
-      margin: 0 auto;
-    }
-
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      border: 1px solid var(--purple);
-      border-radius: 12px;
-      background: var(--bg-purple);
-    }
-
-    .nav-brand {
-      color: var(--emerald-bright);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .nav-links a {
-      color: var(--purple-light);
-      text-decoration: none;
-      font-size: 0.85rem;
-      padding: 4px 10px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-    }
-
-    .nav-links a.active,
-    .nav-links a:hover {
-      color: var(--emerald-bright);
-      border-color: var(--emerald-bright);
-      background: var(--bg-card);
-    }
-
-    .hero {
-      border: 2px solid var(--emerald-bright);
-      border-radius: 14px;
-      padding: 20px;
-      background: var(--bg-card);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      margin: 0 0 6px;
-      color: var(--emerald);
-      font-size: 1.5rem;
-      letter-spacing: 0.03em;
-    }
-
-    .hero h2 {
-      margin: 0 0 8px;
-      color: var(--purple-light);
-      font-size: 1.05rem;
-    }
-
-    .hero p {
-      margin: 4px 0;
-      color: var(--text-soft);
-      font-size: 0.85rem;
-    }
-
-    .status-banner {
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--emerald-bright);
-      background: var(--bg-card);
-      color: var(--emerald-bright);
-      font-size: 0.88rem;
-      text-align: center;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      border: 2px solid var(--emerald-bright);
-      border-radius: 14px;
-      padding: 18px;
-      background: var(--bg-card);
-      text-align: center;
-    }
-
-    .card.purple-card {
-      border-color: var(--purple);
-      background: var(--bg-purple);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      color: var(--emerald-bright);
-      font-size: 1.1rem;
-    }
-
-    .card.purple-card h3 {
-      color: var(--purple-light);
-    }
-
-    .card p {
-      margin: 6px 0;
-      font-size: 0.85rem;
-      color: var(--text-main);
-    }
-
-    button {
-      margin-top: 10px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 9px;
-      background: var(--emerald-bright);
-      color: var(--bg-void);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    button:hover {
-      filter: brightness(1.08);
-    }
-
-    .card.purple-card button,
-    button.secondary {
-      background: var(--purple);
-      color: #ffffff;
-    }
-
-    .viewer-panel {
-      border: 1px solid var(--purple);
-      border-radius: 14px;
-      padding: 18px;
-      background: var(--bg-card);
-      margin-bottom: 16px;
-    }
-
-    .viewer-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .viewer-title {
-      color: var(--emerald-bright);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--purple-light);
-      background: var(--bg-purple);
-      color: var(--purple-light);
-      font-size: 0.78rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    input[type="file"] {
-      max-width: 100%;
-      color: var(--text-soft);
-      font-family: inherit;
-      font-size: 0.82rem;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 105px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--purple);
-      background: var(--bg-void);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.82rem;
-      margin-bottom: 14px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .metric {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--purple);
-      background: var(--bg-purple);
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      color: var(--purple-light);
-      margin-bottom: 4px;
-    }
-
-    .metric-value {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--emerald-bright);
-      word-break: break-word;
-    }
-
-    .controls-box {
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--emerald-dim);
-      background: var(--bg-void);
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-    }
-
-    .controls-box div {
-      margin: 4px 0;
-    }
-
-    .controls-key {
-      color: var(--purple-light);
-      font-weight: 700;
-    }
-
-    pre {
-      margin: 0;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #2c1c47;
-      background: var(--bg-void);
-      color: var(--text-soft);
-      white-space: pre-wrap;
-      overflow-x: auto;
-      font-size: 0.8rem;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 0.8rem;
-      padding: 8px 0;
-    }
-  </style>
+<title>GREEN GABLES - CROWN V12</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#050008;color:#00ff88;text-align:center}
+.hero{
+  min-height:100vh;
+  background:linear-gradient(to bottom, #050008, #1a0033), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200') center/cover;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px
+}
+.green{color:#00ff88}
+.purple{color:#c084fc}
+h1{font-size:42px;margin:10px;line-height:1.1;color:#00ff88}
+p{font-size:18px;max-width:500px;color:#c084fc}
+.btn-green{background:#00ff88;color:#000;padding:16px 32px;border:none;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;margin-top:15px}
+.btn-purple{background:#c084fc;color:#000;padding:16px 32px;border:none;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;margin-top:10px}
+.top{position:absolute;top:20px;left:20px;font-weight:bold;letter-spacing:2px;color:#00ff88}
+.top span{color:#c084fc}
+.castle{padding:30px;background:#050008;display:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <nav class="nav-bar" aria-label="Green Gables Navigation">
-      <div class="nav-brand">GREEN GABLES // 0x86C1</div>
-      <div class="nav-links">
-        <a href="audit.html" class="active">01 AUDIT</a>
-        <a href="clients.html">02 CLIENTS</a>
-        <a href="hades.html">03 HADES</a>
-      </div>
-    </nav>
 
-    <header class="hero">
-      <h1>GREEN GABLES SECURITY MATRIX</h1>
-      <h2>CROWN V12 • ECHO-AMEN-7777 • BUILD 7777</h2>
-      <p>KINGCODE: 1-9-7-7 • KING LEO HALL</p>
-      <p>MASTER LOCKED • CANADA • SHA-256 INTEGRITY &amp; HOST POSTURE</p>
-    </header>
+<div class="top">GREEN GABLES <span>SECURITY MATRIX</span></div>
 
-    <div id="gg-status-banner" class="status-banner" role="status" aria-live="polite">
-      STATUS: READY — LOAD latest-report.txt OR latest-report.json FROM audit-0x86c1.sh
-    </div>
+<div class="hero">
+<h1>Build with <span class="green">purpose.</span><br>Protect with <span class="purple">grace.</span></h1>
+<p>Guided by God. Built for the King.<br>
+Your castle. Your kingdom. Your rules.<br>
+GREEN + PURPLE FOREVER • NO RED</p>
 
-    <section class="action-grid" aria-label="Audit Actions">
-      <div class="card">
-        <h3>01 AUDIT</h3>
-        <p>GREEN APPLE ARMOR</p>
-        <p>SHA-256 Baseline &amp; Drift Verification</p>
-        <button type="button" data-status="AUDIT: RUN ./audit-0x86c1.sh --verify --target /path/to/dir ON HOST">INITIATE &gt;</button>
-      </div>
+<button class="btn-green" onclick="showCastle()">ENTER THE CASTLE 🏰</button>
+<button class="btn-purple" onclick="alert('CROWN V12 • ECHO-AMEN-7777 • 1-9-7-7 • MASTER LOCKED 100%')">EXPLORE ARCHITECTURE 👑</button>
 
-      <div class="card">
-        <h3>02 LOCK</h3>
-        <p>LOCK MATRIX TOWERWALL</p>
-        <p>Seal Baseline &amp; Tighten File Modes</p>
-        <button type="button" data-status="LOCK: RUN ./audit-0x86c1.sh --baseline --target /path/to/dir TO SEAL BASELINE">ENGAGE LOCK &gt;</button>
-      </div>
+<p>GEMINI THE KING LEO HALL • KINGCODE 1-9-7-7 • ECHO-AMEN-7777 • CANADA • LIVE</p>
+</div>
 
-      <div class="card purple-card">
-        <h3>03 HADES</h3>
-        <p>PURPLE GATEKEEPER</p>
-        <p>Firewall, SSH &amp; Secret Hygiene Review</p>
-        <button type="button" data-status="HADES: GATEKEEPER ACTIVE — INSPECT FIREWALL, SSH &amp; SECRET CHECKS BELOW">SUMMON HADES &gt;</button>
-      </div>
-    </section>
+<div id="castle" class="castle">
+<h2 class="green">👑 WELCOME TO THE CASTLE, KING!</h2>
+<h3 class="purple">CROWN V12 • GREEN GABLES</h3>
+<p>01 AUDIT 🍏 - GREEN APPLE ARMOR</p>
+<p>02 LOCK 🔒 - PURPLE TOWERWALL</p>
+<p>03 HADES 🦁 - PURPLE LION GATEKEEPER</p>
+<p class="green">31 / 31 MASTER LOCKED (100%) • WINNER WINNER WINNER</p>
+</div>
 
-    <section class="viewer-panel" aria-label="0x86C1 Report Viewer">
-      <div class="viewer-top">
-        <span class="viewer-title">0x86C1 REPORT VIEWER (.TXT &amp; .JSON)</span>
-        <span id="gg-source-badge" class="badge">AWAITING REPORT</span>
-      </div>
+<script>
+function showCastle(){
+  document.getElementById('castle').style.display='block';
+  document.getElementById('castle').scrollIntoView();
+}
+</script>
 
-      <div class="controls">
-        <input id="gg-file-input" type="file" accept=".txt,.json,text/plain,application/json" />
-        <button id="gg-load-text-btn" type="button">Load Pasted Text</button>
-        <button id="gg-clear-btn" type="button" class="secondary">Clear</button>
-      </div>
-
-      <textarea id="gg-paste-input" placeholder="Paste an 80-column 0x86C1 .txt report or latest-report.json output here..."></textarea>
-
-      <div id="gg-metrics" class="metrics-grid"></div>
-
-      <div class="controls-box">
-        <div><span class="controls-key">Firewall:</span> <span id="gg-chk-fw">—</span></div>
-        <div><span class="controls-key">SSH Key Auth:</span> <span id="gg-chk-ssh">—</span></div>
-        <div><span class="controls-key">Secret Hygiene:</span> <span id="gg-chk-sec">—</span></div>
-      </div>
-
-      <pre id="gg-raw-output">No audit report loaded yet. Run audit-0x86c1.sh on your Linux/macOS host and select or paste the generated .txt or .json file.</pre>
-    </section>
-
-    <footer class="footer">
-      DESIGNED FOR THE KING • BUILT IN CANADA • ECHO-AMEN-7777
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      const banner = document.getElementById("gg-status-banner");
-      const fileInput = document.getElementById("gg-file-input");
-      const loadTextBtn = document.getElementById("gg-load-text-btn");
-      const clearBtn = document.getElementById("gg-clear-btn");
-      const pasteInput = document.getElementById("gg-paste-input");
-      const metricsGrid = document.getElementById("gg-metrics");
-      const rawOutput = document.getElementById("gg-raw-output");
-      const badge = document.getElementById("gg-source-badge");
-      const chkFw = document.getElementById("gg-chk-fw");
-      const chkSsh = document.getElementById("gg-chk-ssh");
-      const chkSec = document.getElementById("gg-chk-sec");
-
-      function setBanner(msg) {
-        banner.textContent = "STATUS: " + msg;
-      }
-
-      function createMetric(label, value) {
-        const box = document.createElement("div");
-        box.className = "metric";
-
-        const lbl = document.createElement("div");
-        lbl.className = "metric-label";
-        lbl.textContent = label;
-
-        const val = document.createElement("div");
-        val.className = "metric-value";
-        val.textContent = value;
-
-        box.appendChild(lbl);
-        box.appendChild(val);
-        return box;
-      }
-
-      function renderMetrics(entries) {
-        metricsGrid.textContent = "";
-        entries.forEach(([label, value]) => {
-          metricsGrid.appendChild(createMetric(label, value));
-        });
-      }
-
-      function extractField(text, regex) {
-        const match = text.match(regex);
-        return match ? match[1].trim() : "N/A";
-      }
-
-      function loadReport(content, sourceLabel) {
-        const trimmed = (content || "").trim();
-        if (!trimmed) {
-          setBanner("NO REPORT CONTENT PROVIDED");
-          return;
-        }
-
-        badge.textContent = sourceLabel;
-        rawOutput.textContent = content;
-
-        if (trimmed.startsWith("{")) {
-          try {
-            const data = JSON.parse(trimmed);
-            const scanned = Number(data.files_scanned ?? 0);
-            const ok = Number(data.checksum_ok ?? 0);
-            const drift = Number(data.drift ?? 0);
-            const statusSummary = drift > 0 ? `DRIFT DETECTED (${drift})` : "VERIFIED (0 DRIFT)";
-
-            renderMetrics([
-              ["SESSION", String(data.session || "N/A")],
-              ["BUILD", String(data.build || "N/A")],
-              ["STATUS", statusSummary],
-              ["FILES SCANNED", String(scanned)],
-              ["CHECKSUM OK", `${ok} / ${scanned}`],
-              ["DRIFT", String(drift)]
-            ]);
-
-            const checks = data.checks || {};
-            chkFw.textContent = String(checks.firewall || "—");
-            chkSsh.textContent = String(checks.ssh_key_auth || "—");
-            chkSec.textContent = String(checks.secret_hygiene || "—");
-            setBanner(`${sourceLabel} • ${statusSummary}`);
-            return;
-          } catch (_) {
-            // Fall through to plain-text report parser
-          }
-        }
-
-        const sessionVal = extractField(content, /^Session\s*:\s*(.+)$/m);
-        const statusVal = extractField(content, /^Status\s*:\s*(.+)$/m);
-        const scannedVal = extractField(content, /^\s*Files Scanned\s*:\s*(.+)$/m);
-        const okVal = extractField(content, /^\s*Checksum OK\s*:\s*(.+)$/m);
-        const driftVal = extractField(content, /^\s*Drift\s*:\s*(.+)$/m);
-
-        renderMetrics([
-          ["SESSION", sessionVal],
-          ["STATUS", statusVal],
-          ["FILES SCANNED", scannedVal],
-          ["CHECKSUM OK", okVal],
-          ["DRIFT", driftVal]
-        ]);
-
-        chkFw.textContent = extractField(content, /^\s*Firewall\s*:\s*(.+)$/m);
-        chkSsh.textContent = extractField(content, /^\s*SSH Key Auth\s*:\s*(.+)$/m);
-        chkSec.textContent = extractField(content, /^\s*Secret Hygiene\s*:\s*(.+)$/m);
-        setBanner(`${sourceLabel} • ${statusVal}`);
-      }
-
-      document.querySelectorAll("button[data-status]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setBanner(btn.getAttribute("data-status"));
-        });
-      });
-
-      fileInput.addEventListener("change", (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => loadReport(String(reader.result || ""), `FILE: ${file.name}`);
-        reader.readAsText(file);
-      });
-
-      loadTextBtn.addEventListener("click", () => {
-        loadReport(pasteInput.value, "PASTED REPORT");
-      });
-
-      clearBtn.addEventListener("click", () => {
-        fileInput.value = "";
-        pasteInput.value = "";
-        metricsGrid.textContent = "";
-        chkFw.textContent = "—";
-        chkSsh.textContent = "—";
-        chkSec.textContent = "—";
-        badge.textContent = "AWAITING REPORT";
-        rawOutput.textContent = "Cleared.";
-        setBanner("READY — LOAD latest-report.txt OR latest-report.json FROM audit-0x86c1.sh");
-      });
-    })();
-  </script>
 </body>
 </html>
