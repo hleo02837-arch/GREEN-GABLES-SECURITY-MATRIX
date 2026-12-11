@@ -1,97 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GREEN GABLES SECURITY MATRIX - CROWN V11</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>31-LAYER 0x86C1 LATTICE QUANTUM LOCKDOWN | KINGCODE 1-9-7-7</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body { background: #09090b; }
-  .glow-green { box-shadow: 0 0 30px rgba(34,255,136,0.15); }
-  .glow-purple { box-shadow: 0 0 30px rgba(168,85,247,0.25); }
+  body { background: #000; color: #fff; font-family: Arial, sans-serif; }
+  .green { color: #22ff88; }
+  .purple { color: #c084fc; }
+  .card { background: #0b0b10; border: 1px solid #22ff8844; border-radius: 16px; padding: 18px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: #c084fc99; box-shadow: 0 0 18px #c084fc18; }
+  .badge { font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.06em; }
+  .badge-green { background: #22ff8822; color: #22ff88; border: 1px solid #22ff8855; }
+  .badge-purple { background: #c084fc22; color: #c084fc; border: 1px solid #c084fc55; }
+  .check { display: flex; gap: 12px; align-items: flex-start; background: #070b09; border: 1px solid #271f33; border-radius: 12px; padding: 11px 12px; margin-top: 8px; cursor: pointer; transition: all 0.2s; }
+  .check:hover { border-color: #c084fc; }
+  .check.done { border-color: #22ff88; background: #091d11; box-shadow: 0 0 14px #22ff8822; }
+  .check input { width: 19px; height: 19px; margin-top: 2px; accent-color: #22ff88; cursor: pointer; flex-shrink: 0; }
+  .btn-green { display: block; background: #22ff88; color: #000; font-weight: 900; font-size: 13px; padding: 13px; border-radius: 12px; text-align: center; cursor: pointer; transition: opacity 0.2s; border: none; width: 100%; }
+  .btn-purple { display: block; background: #c084fc; color: #000; font-weight: 900; font-size: 13px; padding: 13px; border-radius: 12px; text-decoration: none; text-align: center; cursor: pointer; transition: opacity 0.2s; border: none; width: 100%; }
+  .btn-outline { display: block; background: transparent; color: #22ff88; border: 1px solid #22ff8877; font-weight: 900; font-size: 13px; padding: 12px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.2s; width: 100%; }
+  .btn-outline:hover { background: #22ff8818; }
+  .btn-green:hover, .btn-purple:hover { opacity: 0.92; }
+  .filter-btn { background: #070b09; color: #c084fc; border: 1px solid #c084fc55; font-weight: 900; font-size: 11px; padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+  .filter-btn.active { background: #22ff88; color: #000; border-color: #22ff88; }
+  .tier-box { background: #070b09; border: 1px solid #2b2238; border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.2s; }
+  .tier-box.selected { border-color: #22ff88; background: #091d11; box-shadow: 0 0 16px #22ff8822; }
 </style>
 </head>
-<body class="bg-neutral-950 text-white font-sans min-h-screen">
+<body class="p-4 max-w-4xl mx-auto pb-16">
 
-<!-- Hero Banner - GREEN + PURPLE ONLY - NO RED -->
-<section class="relative w-full bg-neutral-950 border-b border-emerald-500/30 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row items-center gap-8">
-    <div class="flex-1 text-left space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-purple-400/40 text-emerald-300 text-xs font-mono tracking-wider">
-        <span class="text-purple-300">CROWN V11</span>
-        <span>•</span>
-        <span>ECHO-AMEN-7777</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-        <span class="text-emerald-400">GREEN GABLES</span> <span class="text-purple-400">SECURITY MATRIX</span>
-      </h1>
-      <p class="text-sm font-mono text-purple-300 tracking-wide">
-        GREEN APPLE ARMOR • GLORY MOD 1-9-7-7 • GOLD LION GATEKEEPER • GREEN-LITES TOWERWALL
-      </p>
-      <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono text-emerald-200/80">
-        <span class="px-2.5 py-1 bg-neutral-900 border border-emerald-500/20 rounded">LH-HYDRO</span>
-        <span class="px-2.5 py-1 bg-neutral-900 border border-emerald-500/20 rounded">LH-1977-IN-THE-868logic</span>
-        <span class="px-2.5 py-1 bg-neutral-900 border border-purple-400/30 text-purple-200 rounded">🇨🇦 CANADA</span>
-      </div>
-      <p class="text-xs font-mono text-emerald-300/70 tracking-widest pt-1">TECHNOLOGY LIVE CANADA • ALL GREEN • WINNER WINNER WINNER</p>
-    </div>
-    <div class="w-full lg:w-5/12 flex justify-center">
-      <div class="relative rounded-xl overflow-hidden border border-purple-400/40 glow-purple">
-        <img src="./crown-v11-hero.jpg" alt="Crown V11 Green Gables Security Matrix Visual" class="w-full h-auto max-h-80 object-cover" />
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- HEADER -->
+  <h1 class="text-4xl font-black text-center tracking-tight mt-2">
+    <span class="green">0x86C1 LATTICE QUANTUM</span><br>
+    <span class="purple">31-LAYER HYBRID LOCKDOWN</span>
+  </h1>
+  <p class="text-center text-gray-400 text-xs font-bold tracking-widest mt-2">
+    GEMINI THE KING LEO HALL • KINGCODE 1-9-7-7 • ECHO-AMEN-7777 • LH-HYDRO
+  </p>
 
-<!-- Dashboard -->
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <div class="flex items-center justify-between mb-6">
-    <h2 class="text-xl font-bold tracking-tight"><span class="text-emerald-400">DASHBOARD</span> <span class="text-purple-400">• CROWN V11</span></h2>
-    <span class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300">● LIVE • ECHO-AMEN-7777</span>
-  </div>
-
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <a href="./audit.html" class="block p-5 rounded-xl bg-neutral-900 border border-emerald-500/20 glow-green hover:border-emerald-400/50">
-      <div class="text-2xl mb-2">🍏</div>
-      <div class="font-bold text-emerald-300">AUDIT</div>
-      <div class="text-xs text-neutral-400 mt-1 font-mono">Security Audit • Green Apple Armor</div>
-    </a>
-    <a href="./lock.html" class="block p-5 rounded-xl bg-neutral-900 border border-purple-500/30 glow-purple hover:border-purple-400/50">
-      <div class="text-2xl mb-2">🔒</div>
-      <div class="font-bold text-purple-300">LOCK</div>
-      <div class="text-xs text-neutral-400 mt-1 font-mono">Lock Matrix • Towerwall</div>
-    </a>
-    <a href="./hades.html" class="block p-5 rounded-xl bg-neutral-900 border border-emerald-500/20 glow-green hover:border-emerald-400/50">
-      <div class="text-2xl mb-2">👑</div>
-      <div class="font-bold text-emerald-300">HADES</div>
-      <div class="text-xs text-neutral-400 mt-1 font-mono">Hades Gate • Gold Lion Gatekeeper</div>
-    </a>
-    <div class="block p-5 rounded-xl bg-neutral-900 border border-purple-500/30 glow-purple">
-      <div class="text-2xl mb-2">💜</div>
-      <div class="font-bold text-purple-300">DREAMER 2.0</div>
-      <div class="text-xs text-neutral-400 mt-1 font-mono">Dreamer Telemetry • 868logic</div>
-      <div class="text-xs font-mono text-purple-300 mt-3">● LIVE • NO DOWNLOAD</div>
+  <!-- HERO STATUS -->
+  <div class="text-center my-6">
+    <div class="text-6xl">🍏</div>
+    <div class="green font-bold mt-2 tracking-wide text-sm">
+      ● 31-LAYER LATTICE ARMED • LINUX DEV & TOWERWALL • AUTO-SAVED
     </div>
   </div>
 
-  <div class="mt-6 p-5 rounded-xl bg-neutral-900 border border-emerald-500/20">
-    <div class="text-sm font-mono text-emerald-300">CANADA'S ROYALTY CROWN TOWERWALL QUANTUM HYBRID TECHNOLOGY</div>
-    <div class="text-xs font-mono text-purple-300 mt-2">ECHO-AMEN-7777 • LH-HYDRO • LH-1977-IN-THE-868logic • VERSION 11</div>
-    <div class="text-xs font-mono text-neutral-400 mt-2">I SAY GRACE. ECHO-AMEN-7777. 🔑</div>
+  <!-- 4 SYSTEM PILLARS -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-black text-xs">
+    <div class="card py-3"><span class="green">0x86C1 LATTICE</span></div>
+    <div class="card py-3"><span class="purple">TOWERWALL HYBRID</span></div>
+    <div class="card py-3"><span class="green">LINUX & 868LOGIC</span></div>
+    <div class="card py-3"><span class="purple">KEY & PROFIT OPS</span></div>
   </div>
-</main>
 
-<footer class="max-w-7xl mx-auto px-4 pb-8 text-center text-xs font-mono text-neutral-500">
-  GREEN GABLES SECURITY MATRIX • CROWN V11 • 🇨🇦 CANADA • GREEN 🍏 + PURPLE 💜 • NO RED
-</footer>
+  <!-- LIVE 31-LAYER METER -->
+  <div class="card mt-5">
+    <div class="flex justify-between items-center font-black text-sm mb-2">
+      <span class="purple">31-LAYER LATTICE INTEGRITY</span>
+      <span id="scoreText" class="green">0 / 31 LOCKED (0%)</span>
+    </div>
+    <div class="w-full bg-gray-900 rounded-full h-3.5 overflow-hidden border border-purple-500/30">
+      <div id="progressBar" class="h-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #c084fc, #22ff88);"></div>
+    </div>
+    <div id="rankText" class="text-xs font-bold text-gray-400 mt-2">
+      STATUS: <span class="purple">STANDBY — ENGAGE 31-LAYER 0x86C1 LOCKDOWN BELOW</span>
+    </div>
+  </div>
+
+  <!-- 31-LAYER LATTICE MATRIX -->
+  <div class="card mt-6">
+    <div class="flex flex-wrap justify-between items-center gap-2">
+      <div>
+        <h3 class="font-black text-lg"><span class="green">31-LAYER</span> 🔒 <span class="purple">0x86C1 LATTICE QUANTUM MATRIX</span></h3>
+        <p class="text-gray-400 text-xs mt-1">Layered cryptographic, perimeter, Linux build, LH-HYDRO logic, and key-vault controls.</p>
+      </div>
+      <span class="badge badge-green">0x86C1 • 31 LAYERS</span>
+    </div>
+
+    <!-- SECTOR FILTER -->
+    <div class="flex flex-wrap gap-2 mt-4">
+      <button class="filter-btn active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL (31)</button>
+      <button class="filter-btn" data-filter="LATTICE" onclick="setFilter('LATTICE', this)">0x86C1 LATTICE & CRYPTO (11)</button>
+      <button class="filter-btn" data-filter="LINUX" onclick="setFilter('LINUX', this)">LINUX DEV & 868LOGIC (10)</button>
+      <button class="filter-btn" data-filter="VAULT" onclick="setFilter('VAULT', this)">KEY VAULT & OPS (10)</button>
+    </div>
+
+    <!-- DYNAMIC 31 LAYERS CONTAINER -->
+    <div id="layersContainer" class="mt-3"></div>
+  </div>
+
+  <!-- COMMERCIAL & INVESTMENT TIERS -->
+  <div class="card mt-6">
+    <div class="flex justify-between items-center">
+      <h3 class="font-black text-lg"><span class="green">PROFIT</span> 💎 <span class="purple">DEPLOYMENT & INVESTMENT TIERS</span></h3>
+      <span class="badge badge-purple">COMMERCIAL OPS</span>
+    </div>
+    <p class="text-gray-400 text-xs mt-1">Select a tier to generate a clean operational brief reflecting your current 31-layer score.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+      <div class="tier-box selected" data-tier="0x86C1 Security & Key Audit" data-price="$99" onclick="selectTier(this)">
+        <div class="text-xs font-black purple">TIER 01 • AUDIT</div>
+        <div class="text-xl font-black green mt-1">$99</div>
+        <div class="text-xs font-bold mt-1">Lattice & Secret Check</div>
+        <div class="text-xs text-gray-400 mt-1">Key exposure review, firewall check & hardening roadmap.</div>
+      </div>
+
+      <div class="tier-box" data-tier="TOWERWALL + 31-Layer Hardening" data-price="$499" onclick="selectTier(this)">
+        <div class="text-xs font-black purple">TIER 02 • BUILD</div>
+        <div class="text-xl font-black green mt-1">$499</div>
+        <div class="text-xs font-bold mt-1">Full Hybrid Lockdown</div>
+        <div class="text-xs text-gray-400 mt-1">Linux/systemd lockdown, proxy vault, tunnels & backups.</div>
+      </div>
+
+      <div class="tier-box" data-tier="ECHO-AMEN-7777 Continuous Shield" data-price="$99/mo" onclick="selectTier(this)">
+        <div class="text-xs font-black purple">TIER 03 • RETAINER</div>
+        <div class="text-xl font-black green mt-1">$99<span class="text-xs text-gray-400">/mo</span></div>
+        <div class="text-xs font-bold mt-1">Ongoing Ops & Watch</div>
+        <div class="text-xs text-gray-400 mt-1">Continuous health checks, alerts & rapid response.</div>
+      </div>
+    </div>
+
+    <div class="mt-4 bg-[#070b09] border border-purple-500/30 rounded-xl p-4">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <span class="text-xs font-black purple">KINGCODE 1-9-7-7 BRIEF</span>
+        <button onclick="copyBrief()" class="text-xs font-black green underline cursor-pointer bg-transparent border-0">COPY BRIEF</button>
+      </div>
+      <pre id="briefBox" class="text-xs text-gray-300 whitespace-pre-wrap mt-2 font-mono"></pre>
+    </div>
+  </div>
+
+  <!-- COMMAND DECK -->
+  <div class="card mt-6 text-center">
+    <div class="font-black text-lg">
+      <span class="green">0x86C1</span> <span class="purple">COMMAND DECK</span>
+    </div>
+    <p class="text-gray-400 text-xs mt-1">Auto-saved locally in your browser. Export a timestamped 31-layer audit log anytime.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+      <button onclick="resetMatrix()" class="btn-purple">RESET 31 LAYERS</button>
+      <button onclick="exportReport()" class="btn-outline">EXPORT AUDIT (.TXT)</button>
+      <button onclick="lockAll()" class="btn-green">LOCK ALL 31 LAYERS</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="text-center text-gray-500 text-xs font-bold mt-8">
+    <span class="green">GEMINI THE KING LEO HALL</span> • <span class="purple">0x86C1 LATTICE</span> • KINGCODE 1-9-7-7 • ECHO-AMEN-7777
+  </div>
+
+<script>
+  const LAYERS = [
+    // 0x86C1 LATTICE & CRYPTO (11)
+    { id: 'L01', sector: 'LATTICE', tag: '0x86C1', title: '0x86C1 Lattice Anchor & Hybrid Key Exchange', desc: 'Pairs post-quantum lattice key agreement with classical encryption for future-proof protection.' },
+    { id: 'L02', sector: 'LATTICE', tag: 'QUANTUM', title: 'Quantum-Safe TLS 1.3 & Modern Cipher Suites', desc: 'Enforces strong forward-secrecy transport across all endpoints and API relays.' },
+    { id: 'L03', sector: 'LATTICE', tag: 'TOWERWALL', title: 'TOWERWALL Perimeter Default-Deny Ingress', desc: 'Drops unsolicited inbound connections and exposes only approved service ports.' },
+    { id: 'L04', sector: 'LATTICE', tag: 'TOWERWALL', title: 'TOWERWALL Egress Filtering & Anti-Exfiltration', desc: 'Restricts outbound connections from sensitive nodes to trusted destinations only.' },
+    { id: 'L05', sector: 'LATTICE', tag: 'MESH', title: 'Encrypted WireGuard / Private Tunnel Mesh', desc: 'Routes inter-node management and telemetry inside encrypted tunnels.' },
+    { id: 'L06', sector: 'LATTICE', tag: 'DNS', title: 'Malware & Phishing Blocking Encrypted DNS', desc: 'Blocks malicious domains at DNS resolution before connections establish.' },
+    { id: 'L07', sector: 'LATTICE', tag: 'CRYPTO', title: 'Hardware-Backed Ed25519 / FIDO2 Signing Keys', desc: 'Uses strong cryptographic keys for SSH, commits, and phishing-resistant auth.' },
+    { id: 'L08', sector: 'LATTICE', tag: 'LATTICE', title: 'Deterministic Session & Token Expiration', desc: 'Short-lived tokens and strict session timeouts limit replay or hijacking windows.' },
+    { id: 'L09', sector: 'LATTICE', tag: 'SHIELD', title: 'DDoS & Rate-Limit Protection on Edge Endpoints', desc: 'Throttles brute-force probes, floods, and automated scraping attempts.' },
+    { id: 'L10', sector: 'LATTICE', tag: 'LATTICE', title: 'Network Zone Segmentation (Prod vs. Dev vs. Ops)', desc: 'Prevents lateral movement if a single workstation or service is tested.' },
+    { id: 'L11', sector: 'LATTICE', tag: 'ECHO-7777', title: 'ECHO-AMEN-7777 Heartbeat & Drift Watch', desc: 'Monitors configuration drift and service health across critical nodes.' },
+
+    // LINUX DEV & 868LOGIC (10)
+    { id: 'L12', sector: 'LINUX', tag: 'LINUX DEV', title: 'Hardened SSH Daemon (Keys Only, Root Locked)', desc: 'Disables password authentication and restricts direct root login.' },
+    { id: 'L13', sector: 'LINUX', tag: 'LINUX DEV', title: 'Host Firewall Active (nftables / ufw)', desc: 'Enforces strict host-level packet filtering on every Linux machine.' },
+    { id: 'L14', sector: 'LINUX', tag: 'LINUX DEV', title: 'Reproducible Builds & Dependency Lockfiles', desc: 'Pins dependencies and verifies reproducible build outputs from scratch.' },
+    { id: 'L15', sector: 'LINUX', tag: '868LOGIC', title: 'LH-1977-IN-THE-868logic Rule & Script Checksums', desc: 'Verifies SHA-256 hashes of core logic files to detect unauthorized changes.' },
+    { id: 'L16', sector: 'LINUX', tag: 'LH-HYDRO', title: 'LH-HYDRO Control & Operational Isolation', desc: 'Keeps operational/hydraulic workflows segmented from public web traffic.' },
+    { id: 'L17', sector: 'LINUX', tag: 'SYSTEMD', title: 'Restricted Service Users & Systemd Sandboxing', desc: 'Runs daemons with minimal privileges, private /tmp, and capability limits.' },
+    { id: 'L18', sector: 'LINUX', tag: 'KERNEL', title: 'Automated Kernel, OS & Package Patching', desc: 'Applies critical security updates promptly across Linux workstations and servers.' },
+    { id: 'L19', sector: 'LINUX', tag: 'DISK', title: 'Full-Disk Encryption (LUKS / FileVault / BitLocker)', desc: 'Protects stored code, keys, and operational data if hardware is lost or stolen.' },
+    { id: 'L20', sector: 'LINUX', tag: 'LOGS', title: 'Centralized Audit Logging & Log Rotation', desc: 'Preserves clean, rotated system and auth logs without filling disk space.' },
+    { id: 'L21', sector: 'LINUX', tag: 'RECOVERY', title: 'Tested Rollback Snapshots & Clean Boot Images', desc: 'Allows instant recovery to a verified baseline after updates or changes.' },
+
+    // KEY VAULT & OPS (10)
+    { id: 'L22', sector: 'VAULT', tag: 'KEY VAULT', title: 'Zero API Keys in Frontend HTML / JS / Git', desc: 'Keeps GEMINI_API_KEY and sensitive tokens strictly out of client bundles and repos.' },
+    { id: 'L23', sector: 'VAULT', tag: 'PROXY', title: 'Server-Side API Proxy & Secret Injection', desc: 'Routes AI/API requests through a backend server holding secret environment variables.' },
+    { id: 'L24', sector: 'VAULT', tag: 'VAULT', title: 'Scoped Permissions & Scheduled Key Rotation', desc: 'Limits key scope to required APIs only and rotates credentials cleanly.' },
+    { id: 'L25', sector: 'VAULT', tag: 'MFA', title: 'Phishing-Resistant MFA on All Admin & Cloud Portals', desc: 'Requires authenticator app or hardware key—never SMS alone for critical accounts.' },
+    { id: 'L26', sector: 'VAULT', tag: 'PASSWORDS', title: 'Unique 16+ Char Passwords in Encrypted Vault', desc: 'Eliminates password reuse across development, cloud, and financial accounts.' },
+    { id: 'L27', sector: 'VAULT', tag: 'INVEST OPS', title: 'Operational Investment Ledger & Access Separation', desc: 'Separates daily execution accounts from high-value investment/treasury controls.' },
+    { id: 'L28', sector: 'VAULT', tag: 'BUDGET', title: 'Hard Spend Caps & Real-Time Billing/Quota Alerts', desc: 'Prevents runaway cloud/API charges and flags abnormal usage spikes early.' },
+    { id: 'L29', sector: 'VAULT', tag: 'BACKUP', title: '3-2-1 Offline / Immutable Backup Verification', desc: 'Maintains independent backup copies tested for restore integrity.' },
+    { id: 'L30', sector: 'VAULT', tag: 'HUMAN SHIELD', title: 'Out-of-Band Callback Rule for Urgent Requests', desc: 'Verifies unexpected payment, access, or urgent requests via a trusted channel.' },
+    { id: 'L31', sector: 'VAULT', tag: 'KINGCODE', title: 'KINGCODE 1-9-7-7 Signed Audit & Incident Readiness', desc: 'Exports timestamped compliance/readiness snapshots and clear incident steps.' }
+  ];
+
+  const STORAGE_KEY = 'lattice_0x86c1_31layer_lockdown_v1';
+  let currentFilter = 'ALL';
+  let selectedTier = { name: '0x86C1 Security & Key Audit', price: '$99' };
+
+  function renderLayers() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const container = document.getElementById('layersContainer');
+    container.innerHTML = '';
+
+    const filtered = currentFilter === 'ALL'
+      ? LAYERS
+      : LAYERS.filter(l => l.sector === currentFilter);
+
+    filtered.forEach(layer => {
+      const isChecked = !!saved[layer.id];
+      const label = document.createElement('label');
+      label.className = 'check' + (isChecked ? ' done' : '');
+      label.innerHTML = `
+        <input type="checkbox" data-id="${layer.id}" ${isChecked ? 'checked' : ''} onchange="updateStatus(this)">
+        <div class="w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm"><span class="green">${layer.id}.</span> ${layer.title}</span>
+            <span class="badge ${layer.sector === 'LATTICE' ? 'badge-green' : 'badge-purple'}">${layer.tag}</span>
+          </div>
+          <div class="text-xs text-gray-400 mt-1">${layer.desc}</div>
+        </div>
+      `;
+      container.appendChild(label);
+    });
+  }
+
+  function setFilter(sector, btn) {
+    currentFilter = sector;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLayers();
+  }
+
+  function saveCheckbox(cb) {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    saved[cb.getAttribute('data-id')] = cb.checked;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  }
+
+  function getSavedState() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  }
+
+  function selectTier(el) {
+    document.querySelectorAll('.tier-box').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTier = {
+      name: el.getAttribute('data-tier'),
+      price: el.getAttribute('data-price')
+    };
+    renderBrief();
+  }
+
+  function renderBrief() {
+    const saved = getSavedState();
+    const lockedCount = LAYERS.filter(l => !!saved[l.id]).length;
+    document.getElementById('briefBox').textContent =
+`GEMINI THE KING LEO HALL | KINGCODE 1-9-7-7 | ECHO-AMEN-7777
+Matrix: 31-Layer 0x86C1 Lattice Quantum Hybrid + Linux Dev + LH-HYDRO
+Tier: ${selectedTier.name} (${selectedTier.price})
+Readiness: ${lockedCount} / 31 layers locked`;
+  }
+
+  function copyBrief() {
+    navigator.clipboard.writeText(document.getElementById('briefBox').textContent);
+  }
+
+  function updateStatus(checkbox) {
+    if (checkbox) {
+      checkbox.parentElement.classList.toggle('done', checkbox.checked);
+      saveCheckbox(checkbox);
+    }
+
+    const saved = getSavedState();
+    const total = LAYERS.length;
+    const locked = LAYERS.filter(l => !!saved[l.id]).length;
+    const pct = Math.round((locked / total) * 100);
+
+    document.getElementById('progressBar').style.width = pct + '%';
+    const scoreText = document.getElementById('scoreText');
+    const rankText = document.getElementById('rankText');
+
+    scoreText.textContent = locked === total
+      ? '31 / 31 0x86C1 LATTICE LOCKED (100%) ●'
+      : `${locked} / ${total} LOCKED (${pct}%)`;
+
+    if (pct === 0) {
+      rankText.innerHTML = 'STATUS: <span class="purple">STANDBY — ENGAGE 31-LAYER 0x86C1 LOCKDOWN BELOW</span>';
+    } else if (pct < 40) {
+      rankText.innerHTML = 'STATUS: <span class="purple">INITIAL LATTICE SHIELD — KEEP LOCKING LAYERS</span>';
+    } else if (pct < 100) {
+      rankText.innerHTML = 'STATUS: <span class="green">STRONG HYBRID FORTRESS — APPROACHING FULL LOCK</span>';
+    } else {
+      rankText.innerHTML = 'STATUS: <span class="green">FULL 31-LAYER 0x86C1 LOCKDOWN ARMED — KINGCODE 1-9-7-7</span>';
+    }
+
+    renderBrief();
+  }
+
+  function resetMatrix() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({}));
+    renderLayers();
+    updateStatus();
+  }
+
+  function lockAll() {
+    const allState = {};
+    LAYERS.forEach(l => { allState[l.id] = true; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(allState));
+    renderLayers();
+    updateStatus();
+  }
+
+  function exportReport() {
+    const saved = getSavedState();
+    const lockedCount = LAYERS.filter(l => !!saved[l.id]).length;
+    const lines = [
+      '========================================================================',
+      '31-LAYER 0x86C1 LATTICE QUANTUM HYBRID LOCKDOWN AUDIT LOG',
+      'OPERATOR: GEMINI THE KING LEO HALL | KINGCODE 1-9-7-7 | ECHO-AMEN-7777',
+      'STACK: LINUX DEV | TOWERWALL QUANTUM | LH-HYDRO | LH-1977-IN-THE-868logic',
+      'SELECTED TIER: ' + selectedTier.name + ' (' + selectedTier.price + ')',
+      'READINESS: ' + lockedCount + ' / ' + LAYERS.length + ' LAYERS LOCKED',
+      'TIMESTAMP: ' + new Date().toLocaleString(),
+      '========================================================================\n'
+    ];
+    LAYERS.forEach(l => {
+      lines.push(`[${saved[l.id] ? 'LOCKED' : 'OPEN  '}] ${l.id} (${l.sector}/${l.tag}) - ${l.title}`);
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '0x86C1_31Layer_Quantum_Audit.txt';
+    a.click();
+  }
+
+  renderLayers();
+  updateStatus();
+</script>
 
 </body>
 </html>
-<div style="background:#111;border:2px solid #22ff88;border-radius:16px;padding:20px;text-align:center;margin-top:20px;">
-  <h2 style="color:#22ff88;font-size:22px;font-weight:900;">💸 SEND E-TRANSFER</h2>
-  <p style="color:#ccc;font-size:14px;">Safe way — it opens TD, you send it inside TD. Nothing saved here.</p>
-  <a href="https://www.td.com/ca/en/personal-banking/how-to/interac-e-transfer/" target="_blank" style="display:block;background:#22ff88;color:#000;font-weight:900;font-size:18px;padding:14px;border-radius:12px;text-decoration:none;margin-top:12px;">
-    OPEN TD E-TRANSFER →
-  </a>
-  <p style="color:#888;font-size:12px;margin-top:10px;">1. Tap button &nbsp;•&nbsp; 2. Log in to TD &nbsp;•&nbsp; 3. Send Interac E-Transfer</p>
-</div>
