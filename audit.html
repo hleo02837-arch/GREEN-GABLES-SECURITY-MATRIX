@@ -1,34 +1,423 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>GREEN GABLES SECURITY MATRIX</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{margin:0;font-family:Arial;background:#050008;color:#00ff88}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#050008}
-.logo{display:flex;gap:10px;align-items:center;text-align:left}
-.crown{width:42px;height:42px;border:2px solid #c084fc;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.logo b{font-size:15px;line-height:1.2;color:#fff}
-.logo span{color:#c084fc;font-size:11px;letter-spacing:1px}
-.btn-top{background:#00ff88;color:#000;padding:10px 16px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{padding:20px;text-align:left}
-.badge{display:inline-block;background:#2a0055;color:#c084fc;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold}
-h1{font-size:36px;line-height:1.15;margin:16px 0 10px;color:#fff}
-h1 .purple{color:#c084fc}
-.hero p{color:#c084fc;font-size:16px;line-height:1.5}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.btn-green{background:#00ff88;color:#000;padding:13px 20px;border:none;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
-.btn-purple{background:transparent;color:#c084fc;padding:13px 20px;border:2px solid #c084fc;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
-.tags{color:#00ff88;font-weight:bold;font-size:13px;line-height:1.5;letter-spacing:1px}
-.imgbox{margin:20px;border:2px solid #c084fc;border-radius:16px;overflow:hidden}
-.imgbox img{width:100%;display:block;height:320px;object-fit:cover}
-.system{padding:10px 20px 30px}
-.system h2{font-size:28px;color:#fff;line-height:1.2}
-.castle{display:none;padding:10px 20px 30px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GREEN GABLES SECURITY MATRIX — ECHO-AMEN-7777</title>
+  <style>
+    :root {
+      --bg-base: #070d16;
+      --bg-surface: #0d1726;
+      --bg-elevated: #132136;
+      --emerald: #22ff88;
+      --emerald-deep: #00a86b;
+      --purple: #a855f7;
+      --purple-soft: #c084fc;
+      --gold: #ffd700;
+      --text-main: #f3f7fb;
+      --text-muted: #9fb0c7;
+      --border-subtle: rgba(168, 85, 247, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      background: rgba(7, 13, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(34, 255, 136, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 255, 136, 0.2));
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .brand-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #09101a;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.22);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+      color: #05120c;
+      box-shadow: 0 0 20px rgba(34, 255, 136, 0.25);
+    }
+
+    .btn-purple-outline {
+      background: rgba(168, 85, 247, 0.12);
+      color: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .btn-purple-outline:hover {
+      background: rgba(168, 85, 247, 0.22);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .protocol-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: var(--purple-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .protocol-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--emerald);
+    }
+
+    .hero-copy {
+      max-width: 66ch;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .designation-strip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--purple-soft);
+      margin-bottom: 2rem;
+    }
+
+    /* Featured Frame */
+    .visual-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--bg-surface);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 3rem;
+    }
+
+    .visual-placeholder {
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(34, 255, 136, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.28), transparent 50%),
+        linear-gradient(180deg, rgba(13, 23, 38, 0.35) 0%, rgba(7, 13, 22, 0.92) 100%);
+    }
+
+    .visual-caption-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .visual-caption-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Sections */
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .principles-box {
+      background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), rgba(13, 23, 38, 0.95));
+      border: 1px solid rgba(34, 255, 136, 0.28);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .principles-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      color: var(--gold);
+    }
+
+    .principles-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .principles-list li strong {
+      color: var(--emerald);
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(168, 85, 247, 0.22);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer .accent {
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
+  <header class="site-header">
+    <a href="#top" class="brand">
+      <div class="brand-emblem" aria-hidden="true">♛</div>
+      <div>
+        <div class="brand-title">Green Gables Security Matrix</div>
+        <div class="brand-meta">Canada · Echo-Amen-7777</div>
+      </div>
+    </a>
+    <a href="#modules" class="btn btn-gold">Enter the Castle →</a>
+  </header>
 
-<div class="top">
-<div class="logo"><div class="crown">👑</div><div><b>GREEN GABLES<br>SECURITY MATRIX</b><br><span>CANADA • ECHO-AMEN-7777</span></div></div>
-<button class="btn-top" onclick="showCastle()">Enter the Castle
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="protocol-pill">
+        <span class="protocol-dot" aria-hidden="true"></span>
+        <span>Canadian Castle Build · Grace Protocol</span>
+      </div>
+      <h1>Build with purpose.<br /><span>Protect with grace.</span></h1>
+      <p class="hero-copy">
+        A modular digital infrastructure vision grounded in faith, wisdom, integrity,
+        peace, and service. One architecture — multiple layers — one purpose.
+      </p>
+      <div class="hero-actions">
+        <a href="#modules" class="btn btn-emerald">Explore Architecture →</a>
+        <a href="#principles" class="btn btn-purple-outline">Our Principles</a>
+      </div>
+      <div class="designation-strip">
+        Castle Build · Towerwall · Grace Protocol · Echo-Amen-7777
+      </div>
+    </section>
+
+    <div class="visual-frame">
+      <div class="visual-placeholder">
+        <div class="visual-caption-tag">Highland Horizon · ECHO-AMEN-7777</div>
+        <div class="visual-caption-text">
+          Replace this frame with your <code>&lt;img src="..." alt="..."&gt;</code> landscape asset when ready.
+        </div>
+      </div>
+    </div>
+
+    <section id="modules">
+      <div class="section-header">
+        <h2>THE SYSTEM — One Castle. Four Core Modules.</h2>
+        <p>Every layer has a job. Together they form one protected kingdom.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">Module 01 · Perimeter</span>
+          <h3>Castle Build</h3>
+          <p>Structured foundational layout, hardened baselines, and clean boundaries across every environment.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Module 02 · Defense</span>
+          <h3>Towerwall</h3>
+          <p>Strict ingress and egress controls, service visibility, and continuous perimeter posture checks.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Module 03 · Governance</span>
+          <h3>Grace Protocol</h3>
+          <p>Measured, transparent operational standards that prioritize stability, clarity, and restraint.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Module 04 · Telemetry</span>
+          <h3>Echo-Amen-7777</h3>
+          <p>Unified verification and status reporting across active nodes, configurations, and checkpoints.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="principles" class="principles-box">
+      <h2>Core Principles</h2>
+      <ul class="principles-list">
+        <li><strong>Faith &amp; Integrity:</strong> Honest documentation, clear ownership, and no inflated claims.</li>
+        <li><strong>Wisdom &amp; Peace:</strong> Calm, deliberate changes that reduce noise and operational risk.</li>
+        <li><strong>Service:</strong> Practical security and infrastructure built to support real day-to-day work.</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <div>GREEN GABLES SECURITY MATRIX · <span class="accent">ECHO-AMEN-7777</span></div>
+      <div>Canada · Emerald, Purple &amp; Gold Matrix</div>
+    </footer>
+  </main>
+</body>
+</html>
