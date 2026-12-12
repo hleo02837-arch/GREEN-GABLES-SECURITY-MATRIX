@@ -1,434 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>0x86C1 LATTICE MASTER KEY 10#3#10 | KINGCODE 1-9-7-7</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  body { background: #000; color: #fff; font-family: Arial, sans-serif; }
-  .green { color: #22ff88; }
-  .purple { color: #c084fc; }
-  .card { background: #0b0b10; border: 1px solid #22ff8844; border-radius: 16px; padding: 18px; transition: border-color 0.2s, box-shadow 0.2s; }
-  .card:hover { border-color: #c084fc99; box-shadow: 0 0 18px #c084fc18; }
-  .badge { font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.06em; }
-  .badge-green { background: #22ff8822; color: #22ff88; border: 1px solid #22ff8855; }
-  .badge-purple { background: #c084fc22; color: #c084fc; border: 1px solid #c084fc55; }
-  .check { display: flex; gap: 12px; align-items: flex-start; background: #070b09; border: 1px solid #271f33; border-radius: 12px; padding: 11px 12px; margin-top: 8px; cursor: pointer; transition: all 0.2s; }
-  .check:hover { border-color: #c084fc; }
-  .check.done { border-color: #22ff88; background: #091d11; box-shadow: 0 0 14px #22ff8822; }
-  .check input { width: 19px; height: 19px; margin-top: 2px; accent-color: #22ff88; cursor: pointer; flex-shrink: 0; }
-  .btn-green { display: block; background: #22ff88; color: #000; font-weight: 900; font-size: 13px; padding: 13px; border-radius: 12px; text-decoration: none; text-align: center; cursor: pointer; transition: opacity 0.2s; border: none; width: 100%; }
-  .btn-purple { display: block; background: #c084fc; color: #000; font-weight: 900; font-size: 13px; padding: 13px; border-radius: 12px; text-decoration: none; text-align: center; cursor: pointer; transition: opacity 0.2s; border: none; width: 100%; }
-  .btn-outline { display: block; background: transparent; color: #22ff88; border: 1px solid #22ff8877; font-weight: 900; font-size: 13px; padding: 12px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.2s; width: 100%; }
-  .btn-outline:hover { background: #22ff8818; }
-  .btn-green:hover, .btn-purple:hover { opacity: 0.92; }
-  .filter-btn { background: #070b09; color: #c084fc; border: 1px solid #c084fc55; font-weight: 900; font-size: 11px; padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
-  .filter-btn.active { background: #22ff88; color: #000; border-color: #22ff88; }
-  .tier-box { background: #070b09; border: 1px solid #2b2238; border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.2s; }
-  .tier-box.selected { border-color: #22ff88; background: #091d11; box-shadow: 0 0 16px #22ff8822; }
-  .vault-pill { background: #070b09; border: 1px solid #c084fc55; border-radius: 12px; padding: 12px; }
-  .vault-pill.sealed { border-color: #22ff88; background: #091d11; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GREEN GABLES SECURITY MATRIX · CANADA · ECHO-AMEN-7777</title>
+  <style>
+    :root {
+      --bg-deep: #060b14;
+      --bg-card: #0c1424;
+      --bg-pill: #111c30;
+      --border-subtle: rgba(168, 85, 247, 0.25);
+      --emerald: #00A86B;
+      --apple-green: #22ff88;
+      --gold: #FFD700;
+      --purple: #A855F7;
+      --purple-deep: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(6, 11, 20, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .crown-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--purple-deep));
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(34, 255, 136, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+      margin-top: 2px;
+    }
+
+    .btn-castle {
+      background: var(--gold);
+      color: #090d16;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-castle:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    /* Pill Tag */
+    .protocol-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-pill);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #cbd5e1;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--apple-green);
+      box-shadow: 0 0 8px var(--apple-green);
+    }
+
+    /* Hero Heading */
+    h1.hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    h1.hero-title span.gold {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #ffffff;
+      border: 1px solid var(--apple-green);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(0, 168, 107, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 28, 48, 0.9);
+      color: var(--text-main);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Gold Ticker Line */
+    .ticker-line {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    /* Hero Scenic Frame */
+    .hero-media-card {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      background: #0d1626;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-media-card img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* System Section */
+    .section-heading {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Four Core Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .module-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--apple-green);
+      text-transform: uppercase;
+    }
+
+    .module-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .module-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .module-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Principles Anchor Card */
+    .principles-box {
+      margin-top: 26px;
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.12), rgba(0, 168, 107, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .principles-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .principles-box p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+  </style>
 </head>
-<body class="p-4 max-w-4xl mx-auto pb-16">
+<body>
 
-  <!-- HEADER -->
-  <h1 class="text-4xl font-black text-center tracking-tight mt-2">
-    <span class="green">0x86C1 LATTICE MASTER KEY</span><br>
-    <span class="purple">10#3#10 • 1-9-7-7 ARMOR</span>
-  </h1>
-  <p class="text-center text-gray-400 text-xs font-bold tracking-widest mt-2">
-    GEMINI THE KING LEO HALL • KINGCODE 1-9-7-7 • ECHO-AMEN-7777 • LH-HYDRO
-  </p>
-
-  <!-- HERO STATUS -->
-  <div class="text-center my-6">
-    <div class="text-6xl">🍏</div>
-    <div id="masterBanner" class="green font-bold mt-2 tracking-wide text-sm">
-      ● MASTER KEY 10#3#10 ENGAGED • KEYBOARD GREEN ARMOR • LOCKED-BOX READY
-    </div>
-  </div>
-
-  <!-- MASTER KEY PROTOCOL PANEL -->
-  <div class="card mt-4">
-    <div class="flex flex-wrap justify-between items-center gap-2">
-      <div>
-        <h2 class="font-black text-lg"><span class="green">MASTER KEY</span> 🔑 <span class="purple">10#3#10 • 1-9-7-7 PROTOCOL</span></h2>
-        <p class="text-gray-400 text-xs mt-1">Special cybersecurity sequence, Keyboard Green Armor, and Locked-Box master seal controls.</p>
-      </div>
-      <span id="lockboxBadge" class="badge badge-green">LOCKED-BOX: SEALED</span>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-      <div id="boxSequence" class="vault-pill sealed">
-        <div class="text-xs font-black purple">SEQUENCE CODE</div>
-        <div class="text-sm font-black green mt-1">10#3#10 • 1-9-7-7</div>
-        <div class="text-xs text-gray-400 mt-1">10 Perimeter + #3 Bridge + 10 Core + Master 1-9-7-7.</div>
-      </div>
-
-      <div id="boxKeyboard" class="vault-pill sealed">
-        <div class="text-xs font-black purple">KEYBOARD GREEN ARMOR</div>
-        <div id="kbStatusText" class="text-sm font-black green mt-1">SHIELD ENGAGED ●</div>
-        <div class="text-xs text-gray-400 mt-1">Input integrity, anti-spoof & session lock active.</div>
-      </div>
-
-      <div id="boxLockedBox" class="vault-pill sealed">
-        <div class="text-xs font-black purple">MASTER FINAL KEYS</div>
-        <div id="boxStatusText" class="text-sm font-black green mt-1">LOCKED-BOX SECURED 🔐</div>
-        <div class="text-xs text-gray-400 mt-1">Offline/hardware vault rule enforced; zero raw keys in HTML.</div>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="crown-badge" aria-hidden="true">👑</div>
+      <div class="brand-text">
+        <span class="brand-title">GREEN GABLES<br>SECURITY MATRIX</span>
+        <span class="brand-sub">CANADA · ECHO-AMEN-7777</span>
       </div>
     </div>
+    <a href="#system" class="btn-castle">Enter the Castle →</a>
+  </header>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-      <button onclick="toggleKeyboardArmor()" class="btn-outline">TOGGLE KEYBOARD GREEN ARMOR</button>
-      <button onclick="toggleLockedBox()" class="btn-purple">TOGGLE LOCKED-BOX SEAL</button>
-    </div>
-  </div>
-
-  <!-- 4 SYSTEM PILLARS -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-black text-xs mt-4">
-    <div class="card py-3"><span class="green">10#3#10 MASTER KEY</span></div>
-    <div class="card py-3"><span class="purple">0x86C1 LATTICE</span></div>
-    <div class="card py-3"><span class="green">TOWERWALL & LINUX</span></div>
-    <div class="card py-3"><span class="purple">KEY VAULT & PROFIT</span></div>
-  </div>
-
-  <!-- LIVE 31-LAYER METER -->
-  <div class="card mt-5">
-    <div class="flex justify-between items-center font-black text-sm mb-2">
-      <span class="purple">31-LAYER 0x86C1 + MASTER KEY READINESS</span>
-      <span id="scoreText" class="green">0 / 31 LOCKED (0%)</span>
-    </div>
-    <div class="w-full bg-gray-900 rounded-full h-3.5 overflow-hidden border border-purple-500/30">
-      <div id="progressBar" class="h-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #c084fc, #22ff88);"></div>
-    </div>
-    <div id="rankText" class="text-xs font-bold text-gray-400 mt-2">
-      STATUS: <span class="purple">STANDBY — ENGAGE 31-LAYER 0x86C1 LOCKDOWN BELOW</span>
-    </div>
-  </div>
-
-  <!-- 31-LAYER LATTICE MATRIX -->
-  <div class="card mt-6">
-    <div class="flex flex-wrap justify-between items-center gap-2">
-      <div>
-        <h3 class="font-black text-lg"><span class="green">31-LAYER</span> 🔑 <span class="purple">0x86C1 LATTICE QUANTUM MATRIX</span></h3>
-        <p class="text-gray-400 text-xs mt-1">Includes Master Key 10#3#10 • 1-9-7-7 protocols, TOWERWALL hybrid defense, Linux dev, and LH-HYDRO logic.</p>
-      </div>
-      <span class="badge badge-green">10#3#10 • 31 LAYERS</span>
+  <!-- Main Content -->
+  <main class="container">
+    <div class="protocol-pill">
+      <span class="pill-dot"></span>
+      <span>CANADIAN CASTLE BUILD · GRACE PROTOCOL</span>
     </div>
 
-    <!-- SECTOR FILTER -->
-    <div class="flex flex-wrap gap-2 mt-4">
-      <button class="filter-btn active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL (31)</button>
-      <button class="filter-btn" data-filter="LATTICE" onclick="setFilter('LATTICE', this)">0x86C1 LATTICE & 10#3#10 (11)</button>
-      <button class="filter-btn" data-filter="LINUX" onclick="setFilter('LINUX', this)">LINUX DEV & 868LOGIC (10)</button>
-      <button class="filter-btn" data-filter="VAULT" onclick="setFilter('VAULT', this)">LOCKED-BOX & KEY VAULT (10)</button>
+    <h1 class="hero-title">
+      Build with purpose.
+      <span class="gold">Protect with grace.</span>
+    </h1>
+
+    <p class="hero-desc">
+      A modular digital infrastructure vision grounded in faith, wisdom, integrity, peace, and service. One architecture — multiple layers — one purpose.
+    </p>
+
+    <div class="cta-row">
+      <a href="#system" class="btn-primary">Explore Architecture →</a>
+      <a href="#principles" class="btn-secondary">Our Principles</a>
     </div>
 
-    <!-- DYNAMIC 31 LAYERS CONTAINER -->
-    <div id="layersContainer" class="mt-3"></div>
-  </div>
-
-  <!-- COMMERCIAL & INVESTMENT TIERS -->
-  <div class="card mt-6">
-    <div class="flex justify-between items-center">
-      <h3 class="font-black text-lg"><span class="green">PROFIT</span> 💎 <span class="purple">DEPLOYMENT & INVESTMENT TIERS</span></h3>
-      <span class="badge badge-purple">COMMERCIAL OPS</span>
-    </div>
-    <p class="text-gray-400 text-xs mt-1">Select a tier to generate a clean operational brief reflecting your current 31-layer score and lockbox state.</p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-      <div class="tier-box selected" data-tier="0x86C1 Master Key & Secret Audit" data-price="$99" onclick="selectTier(this)">
-        <div class="text-xs font-black purple">TIER 01 • AUDIT</div>
-        <div class="text-xl font-black green mt-1">$99</div>
-        <div class="text-xs font-bold mt-1">10#3#10 & Secret Check</div>
-        <div class="text-xs text-gray-400 mt-1">Key exposure review, lockbox check & hardening roadmap.</div>
-      </div>
-
-      <div class="tier-box" data-tier="TOWERWALL + 31-Layer Hardening" data-price="$499" onclick="selectTier(this)">
-        <div class="text-xs font-black purple">TIER 02 • BUILD</div>
-        <div class="text-xl font-black green mt-1">$499</div>
-        <div class="text-xs font-bold mt-1">Full Hybrid Lockdown</div>
-        <div class="text-xs text-gray-400 mt-1">Linux/systemd lockdown, proxy vault, tunnels & backups.</div>
-      </div>
-
-      <div class="tier-box" data-tier="ECHO-AMEN-7777 Continuous Shield" data-price="$99/mo" onclick="selectTier(this)">
-        <div class="text-xs font-black purple">TIER 03 • RETAINER</div>
-        <div class="text-xl font-black green mt-1">$99<span class="text-xs text-gray-400">/mo</span></div>
-        <div class="text-xs font-bold mt-1">Ongoing Ops & Watch</div>
-        <div class="text-xs text-gray-400 mt-1">Continuous health checks, alerts & rapid response.</div>
-      </div>
+    <div class="ticker-line">
+      CASTLE BUILD · TOWERWALL · GRACE PROTOCOL · ECHO-AMEN-7777
     </div>
 
-    <div class="mt-4 bg-[#070b09] border border-purple-500/30 rounded-xl p-4">
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <span class="text-xs font-black purple">KINGCODE 1-9-7-7 BRIEF</span>
-        <button onclick="copyBrief()" class="text-xs font-black green underline cursor-pointer bg-transparent border-0">COPY BRIEF</button>
-      </div>
-      <pre id="briefBox" class="text-xs text-gray-300 whitespace-pre-wrap mt-2 font-mono"></pre>
+    <!-- Mountain Landscape Image Card -->
+    <div class="hero-media-card">
+      <img
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+        alt="Canadian mountain peaks above cloud valley at sunrise"
+      />
     </div>
-  </div>
 
-  <!-- COMMAND DECK -->
-  <div class="card mt-6 text-center">
-    <div class="font-black text-lg">
-      <span class="green">10#3#10</span> <span class="purple">COMMAND DECK</span>
-    </div>
-    <p class="text-gray-400 text-xs mt-1">Auto-saved locally in your browser. Export a timestamped 31-layer audit log anytime.</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-      <button onclick="resetMatrix()" class="btn-purple">RESET 31 LAYERS</button>
-      <button onclick="exportReport()" class="btn-outline">EXPORT AUDIT (.TXT)</button>
-      <button onclick="lockAll()" class="btn-green">LOCK ALL 31 LAYERS</button>
-    </div>
-  </div>
+    <!-- Four Core Modules Section -->
+    <section id="system">
+      <h2 class="section-heading">THE SYSTEM — One Castle. Four Core Modules.</h2>
+      <p class="section-sub">Every layer has a job. Together they form one protected kingdom.</p>
 
-  <!-- FOOTER -->
-  <div class="text-center text-gray-500 text-xs font-bold mt-8">
-    <span class="green">GEMINI THE KING LEO HALL</span> • <span class="purple">10#3#10 • 1-9-7-7</span> • 0x86C1 LATTICE • ECHO-AMEN-7777
-  </div>
-
-<script>
-  const LAYERS = [
-    // 0x86C1 LATTICE & 10#3#10 PROTOCOLS (11)
-    { id: 'L01', sector: 'LATTICE', tag: '10#3#10', title: 'Master Key 10#3#10 Sequence & 1-9-7-7 Final Lock', desc: 'Engages the 10-layer perimeter, #3 verification bridge, 10-layer core, and 1-9-7-7 master final protocol.' },
-    { id: 'L02', sector: 'LATTICE', tag: '0x86C1', title: '0x86C1 Lattice Anchor & Hybrid Key Exchange', desc: 'Pairs post-quantum lattice key agreement with classical encryption for future-proof protection.' },
-    { id: 'L03', sector: 'LATTICE', tag: 'QUANTUM', title: 'Quantum-Safe TLS 1.3 & Modern Cipher Suites', desc: 'Enforces strong forward-secrecy transport across all endpoints and API relays.' },
-    { id: 'L04', sector: 'LATTICE', tag: 'TOWERWALL', title: 'TOWERWALL Perimeter Default-Deny Ingress', desc: 'Drops unsolicited inbound connections and exposes only approved service ports.' },
-    { id: 'L05', sector: 'LATTICE', tag: 'TOWERWALL', title: 'TOWERWALL Egress Filtering & Anti-Exfiltration', desc: 'Restricts outbound connections from sensitive nodes to trusted destinations only.' },
-    { id: 'L06', sector: 'LATTICE', tag: 'MESH', title: 'Encrypted WireGuard / Private Tunnel Mesh', desc: 'Routes inter-node management and telemetry inside encrypted tunnels.' },
-    { id: 'L07', sector: 'LATTICE', tag: 'DNS', title: 'Malware & Phishing Blocking Encrypted DNS', desc: 'Blocks malicious domains at DNS resolution before connections establish.' },
-    { id: 'L08', sector: 'LATTICE', tag: 'CRYPTO', title: 'Hardware-Backed Ed25519 / FIDO2 Signing Keys', desc: 'Uses strong cryptographic keys for SSH, commits, and phishing-resistant auth.' },
-    { id: 'L09', sector: 'LATTICE', tag: 'SHIELD', title: 'DDoS & Rate-Limit Protection on Edge Endpoints', desc: 'Throttles brute-force probes, floods, and automated scraping attempts.' },
-    { id: 'L10', sector: 'LATTICE', tag: 'LATTICE', title: 'Network Zone Segmentation (Prod vs. Dev vs. Ops)', desc: 'Prevents lateral movement if a single workstation or service is tested.' },
-    { id: 'L11', sector: 'LATTICE', tag: 'ECHO-7777', title: 'ECHO-AMEN-7777 Heartbeat & Drift Watch', desc: 'Monitors configuration drift and service health across critical nodes.' },
-
-    // LINUX DEV & 868LOGIC (10)
-    { id: 'L12', sector: 'LINUX', tag: 'KB ARMOR', title: 'Keyboard Green Armor & Input Integrity Lock', desc: 'Protects keyboard/input channels, session locks, and active operator terminals.' },
-    { id: 'L13', sector: 'LINUX', tag: 'LINUX DEV', title: 'Hardened SSH Daemon (Keys Only, Root Locked)', desc: 'Disables password authentication and restricts direct root login.' },
-    { id: 'L14', sector: 'LINUX', tag: 'LINUX DEV', title: 'Host Firewall Active (nftables / ufw)', desc: 'Enforces strict host-level packet filtering on every Linux machine.' },
-    { id: 'L15', sector: 'LINUX', tag: 'LINUX DEV', title: 'Reproducible Builds & Dependency Lockfiles', desc: 'Pins dependencies and verifies reproducible build outputs from scratch.' },
-    { id: 'L16', sector: 'LINUX', tag: '868LOGIC', title: 'LH-1977-IN-THE-868logic Rule & Script Checksums', desc: 'Verifies SHA-256 hashes of core logic files to detect unauthorized changes.' },
-    { id: 'L17', sector: 'LINUX', tag: 'LH-HYDRO', title: 'LH-HYDRO Control & Operational Isolation', desc: 'Keeps operational/hydraulic workflows segmented from public web traffic.' },
-    { id: 'L18', sector: 'LINUX', tag: 'SYSTEMD', title: 'Restricted Service Users & Systemd Sandboxing', desc: 'Runs daemons with minimal privileges, private /tmp, and capability limits.' },
-    { id: 'L19', sector: 'LINUX', tag: 'KERNEL', title: 'Automated Kernel, OS & Package Patching', desc: 'Applies critical security updates promptly across Linux workstations and servers.' },
-    { id: 'L20', sector: 'LINUX', tag: 'DISK', title: 'Full-Disk Encryption (LUKS / FileVault / BitLocker)', desc: 'Protects stored code, keys, and operational data if hardware is lost or stolen.' },
-    { id: 'L21', sector: 'LINUX', tag: 'RECOVERY', title: 'Tested Rollback Snapshots & Clean Boot Images', desc: 'Allows instant recovery to a verified baseline after updates or changes.' },
-
-    // LOCKED-BOX & KEY VAULT (10)
-    { id: 'L22', sector: 'VAULT', tag: 'LOCKED-BOX', title: 'Locked-Box Master Key Isolation & Seal', desc: 'Keeps master final keys sealed in dedicated hardware/offline storage—never exposed.' },
-    { id: 'L23', sector: 'VAULT', tag: 'KEY VAULT', title: 'Zero API Keys in Frontend HTML / JS / Git', desc: 'Keeps GEMINI_API_KEY and sensitive tokens strictly out of client bundles and repos.' },
-    { id: 'L24', sector: 'VAULT', tag: 'PROXY', title: 'Server-Side API Proxy & Secret Injection', desc: 'Routes AI/API requests through a backend server holding secret environment variables.' },
-    { id: 'L25', sector: 'VAULT', tag: 'VAULT', title: 'Scoped Permissions & Scheduled Key Rotation', desc: 'Limits key scope to required APIs only and rotates credentials cleanly.' },
-    { id: 'L26', sector: 'VAULT', tag: 'MFA', title: 'Phishing-Resistant MFA on All Admin & Cloud Portals', desc: 'Requires authenticator app or hardware key—never SMS alone for critical accounts.' },
-    { id: 'L27', sector: 'VAULT', tag: 'PASSWORDS', title: 'Unique 16+ Char Passwords in Encrypted Vault', desc: 'Eliminates password reuse across development, cloud, and financial accounts.' },
-    { id: 'L28', sector: 'VAULT', tag: 'INVEST OPS', title: 'Operational Investment Ledger & Access Separation', desc: 'Separates daily execution accounts from high-value investment/treasury controls.' },
-    { id: 'L29', sector: 'VAULT', tag: 'BUDGET', title: 'Hard Spend Caps & Real-Time Billing/Quota Alerts', desc: 'Prevents runaway cloud/API charges and flags abnormal usage spikes early.' },
-    { id: 'L30', sector: 'VAULT', tag: 'BACKUP', title: '3-2-1 Offline / Immutable Backup Verification', desc: 'Maintains independent backup copies tested for restore integrity.' },
-    { id: 'L31', sector: 'VAULT', tag: 'KINGCODE', title: 'KINGCODE 1-9-7-7 Signed Audit & Incident Readiness', desc: 'Exports timestamped compliance/readiness snapshots and clear incident steps.' }
-  ];
-
-  const STORAGE_KEY = 'lattice_0x86c1_10_3_10_master_v1';
-  let currentFilter = 'ALL';
-  let selectedTier = { name: '0x86C1 Master Key & Secret Audit', price: '$99' };
-  let kbArmorActive = true;
-  let lockedBoxSealed = true;
-
-  function getSavedState() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  }
-
-  function saveFullState(stateObj) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
-  }
-
-  function loadFlags() {
-    const s = getSavedState();
-    if (typeof s._kbArmorActive === 'boolean') kbArmorActive = s._kbArmorActive;
-    if (typeof s._lockedBoxSealed === 'boolean') lockedBoxSealed = s._lockedBoxSealed;
-    syncProtocolUI();
-  }
-
-  function saveFlags() {
-    const s = getSavedState();
-    s._kbArmorActive = kbArmorActive;
-    s._lockedBoxSealed = lockedBoxSealed;
-    saveFullState(s);
-  }
-
-  function syncProtocolUI() {
-    const kbBox = document.getElementById('boxKeyboard');
-    const kbText = document.getElementById('kbStatusText');
-    const lbBox = document.getElementById('boxLockedBox');
-    const lbText = document.getElementById('boxStatusText');
-    const lbBadge = document.getElementById('lockboxBadge');
-
-    kbBox.classList.toggle('sealed', kbArmorActive);
-    kbText.textContent = kbArmorActive ? 'SHIELD ENGAGED ●' : 'STANDBY ○';
-    kbText.className = 'text-sm font-black mt-1 ' + (kbArmorActive ? 'green' : 'purple');
-
-    lbBox.classList.toggle('sealed', lockedBoxSealed);
-    lbText.textContent = lockedBoxSealed ? 'LOCKED-BOX SECURED 🔐' : 'LOCKED-BOX UNSEALED 🗝';
-    lbText.className = 'text-sm font-black mt-1 ' + (lockedBoxSealed ? 'green' : 'purple');
-
-    lbBadge.textContent = lockedBoxSealed ? 'LOCKED-BOX: SEALED' : 'LOCKED-BOX: OPEN';
-    lbBadge.className = 'badge ' + (lockedBoxSealed ? 'badge-green' : 'badge-purple');
-
-    renderBrief();
-  }
-
-  function toggleKeyboardArmor() {
-    kbArmorActive = !kbArmorActive;
-    saveFlags();
-    syncProtocolUI();
-  }
-
-  function toggleLockedBox() {
-    lockedBoxSealed = !lockedBoxSealed;
-    saveFlags();
-    syncProtocolUI();
-  }
-
-  function renderLayers() {
-    const saved = getSavedState();
-    const container = document.getElementById('layersContainer');
-    container.innerHTML = '';
-
-    const filtered = currentFilter === 'ALL'
-      ? LAYERS
-      : LAYERS.filter(l => l.sector === currentFilter);
-
-    filtered.forEach(layer => {
-      const isChecked = !!saved[layer.id];
-      const label = document.createElement('label');
-      label.className = 'check' + (isChecked ? ' done' : '');
-      label.innerHTML = `
-        <input type="checkbox" data-id="${layer.id}" ${isChecked ? 'checked' : ''} onchange="updateStatus(this)">
-        <div class="w-full">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-sm"><span class="green">${layer.id}.</span> ${layer.title}</span>
-            <span class="badge ${layer.sector === 'LATTICE' ? 'badge-green' : 'badge-purple'}">${layer.tag}</span>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-tag">Layer 01 · Perimeter</span>
+            <span class="module-badge">ACTIVE</span>
           </div>
-          <div class="text-xs text-gray-400 mt-1">${layer.desc}</div>
+          <div class="module-title">Castle Build Foundation</div>
+          <p class="module-desc">Hardened Linux &amp; macOS host architecture, read-only telemetry checks, and zero-trust boundary rules.</p>
         </div>
-      `;
-      container.appendChild(label);
-    });
-  }
 
-  function setFilter(sector, btn) {
-    currentFilter = sector;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderLayers();
-  }
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-tag">Layer 02 · Defense</span>
+            <span class="module-badge">ACTIVE</span>
+          </div>
+          <div class="module-title">TowerWall Packet Shield</div>
+          <p class="module-desc">UFW, nftables, and pfctl packet filtering paired with automated intrusion detection and socket auditing.</p>
+        </div>
 
-  function saveCheckbox(cb) {
-    const saved = getSavedState();
-    saved[cb.getAttribute('data-id')] = cb.checked;
-    saveFullState(saved);
-  }
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-tag">Layer 03 · Governance</span>
+            <span class="module-badge">VERIFIED</span>
+          </div>
+          <div class="module-title">Grace Protocol Integrity</div>
+          <p class="module-desc">Transparent audit logs, non-destructive verification checks, and disciplined operational stewardship.</p>
+        </div>
 
-  function selectTier(el) {
-    document.querySelectorAll('.tier-box').forEach(b => b.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedTier = {
-      name: el.getAttribute('data-tier'),
-      price: el.getAttribute('data-price')
-    };
-    renderBrief();
-  }
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-tag">Layer 04 · Command</span>
+            <span class="module-badge">KING_LEO_HALL</span>
+          </div>
+          <div class="module-title">ECHO-AMEN-7777 Gateway</div>
+          <p class="module-desc">Unified command visibility, service intake, and status verification across every connected node.</p>
+        </div>
+      </div>
+    </section>
 
-  function renderBrief() {
-    const saved = getSavedState();
-    const lockedCount = LAYERS.filter(l => !!saved[l.id]).length;
-    document.getElementById('briefBox').textContent =
-`GEMINI THE KING LEO HALL | KINGCODE 1-9-7-7 | ECHO-AMEN-7777
-Master Key Protocol: 10#3#10 | Keyboard Green Armor: ${kbArmorActive ? 'ARMED' : 'STANDBY'} | Locked-Box: ${lockedBoxSealed ? 'SEALED' : 'UNSEALED'}
-Matrix: 31-Layer 0x86C1 Lattice Quantum Hybrid + Linux Dev + LH-HYDRO
-Tier: ${selectedTier.name} (${selectedTier.price})
-Readiness: ${lockedCount} / 31 layers locked`;
-  }
+    <!-- Our Principles Section -->
+    <section id="principles" class="principles-box">
+      <h3>OUR PRINCIPLES · FAITH, WISDOM &amp; SERVICE</h3>
+      <p>
+        Built in Canada by KING_LEO_HALL under ECHO-AMEN-7777 — every system is engineered to inspect first, protect without harm, and serve with clarity and peace.
+      </p>
+    </section>
 
-  function copyBrief() {
-    navigator.clipboard.writeText(document.getElementById('briefBox').textContent);
-  }
-
-  function updateStatus(checkbox) {
-    if (checkbox) {
-      checkbox.parentElement.classList.toggle('done', checkbox.checked);
-      saveCheckbox(checkbox);
-    }
-
-    const saved = getSavedState();
-    const total = LAYERS.length;
-    const locked = LAYERS.filter(l => !!saved[l.id]).length;
-    const pct = Math.round((locked / total) * 100);
-
-    document.getElementById('progressBar').style.width = pct + '%';
-    const scoreText = document.getElementById('scoreText');
-    const rankText = document.getElementById('rankText');
-
-    scoreText.textContent = locked === total
-      ? '31 / 31 10#3#10 MASTER LOCKED (100%) ●'
-      : `${locked} / ${total} LOCKED (${pct}%)`;
-
-    if (pct === 0) {
-      rankText.innerHTML = 'STATUS: <span class="purple">STANDBY — ENGAGE 31-LAYER 0x86C1 LOCKDOWN BELOW</span>';
-    } else if (pct < 40) {
-      rankText.innerHTML = 'STATUS: <span class="purple">INITIAL LATTICE SHIELD — KEEP LOCKING LAYERS</span>';
-    } else if (pct < 100) {
-      rankText.innerHTML = 'STATUS: <span class="green">STRONG 10#3#10 FORTRESS — APPROACHING FULL LOCK</span>';
-    } else {
-      rankText.innerHTML = 'STATUS: <span class="green">FULL 31-LAYER 0x86C1 MASTER LOCKDOWN ARMED — 1-9-7-7</span>';
-    }
-
-    renderBrief();
-  }
-
-  function resetMatrix() {
-    saveFullState({ _kbArmorActive: kbArmorActive, _lockedBoxSealed: lockedBoxSealed });
-    renderLayers();
-    updateStatus();
-  }
-
-  function lockAll() {
-    const allState = { _kbArmorActive: kbArmorActive, _lockedBoxSealed: lockedBoxSealed };
-    LAYERS.forEach(l => { allState[l.id] = true; });
-    saveFullState(allState);
-    renderLayers();
-    updateStatus();
-  }
-
-  function exportReport() {
-    const saved = getSavedState();
-    const lockedCount = LAYERS.filter(l => !!saved[l.id]).length;
-    const lines = [
-      '========================================================================',
-      '31-LAYER 0x86C1 LATTICE QUANTUM HYBRID LOCKDOWN AUDIT LOG',
-      'OPERATOR: GEMINI THE KING LEO HALL | KINGCODE 1-9-7-7 | ECHO-AMEN-7777',
-      'MASTER KEY PROTOCOL: 10#3#10 | KEYBOARD GREEN ARMOR: ' + (kbArmorActive ? 'ARMED' : 'STANDBY'),
-      'LOCKED-BOX STATUS: ' + (lockedBoxSealed ? 'SEALED' : 'UNSEALED'),
-      'STACK: LINUX DEV | TOWERWALL QUANTUM | LH-HYDRO | LH-1977-IN-THE-868logic',
-      'SELECTED TIER: ' + selectedTier.name + ' (' + selectedTier.price + ')',
-      'READINESS: ' + lockedCount + ' / ' + LAYERS.length + ' LAYERS LOCKED',
-      'TIMESTAMP: ' + new Date().toLocaleString(),
-      '========================================================================\n'
-    ];
-    LAYERS.forEach(l => {
-      lines.push(`[${saved[l.id] ? 'LOCKED' : 'OPEN  '}] ${l.id} (${l.sector}/${l.tag}) - ${l.title}`);
-    });
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '0x86C1_10_3_10_Master_Audit.txt';
-    a.click();
-  }
-
-  loadFlags();
-  renderLayers();
-  updateStatus();
-</script>
+    <footer class="footer">
+      GREEN GABLES SECURITY MATRIX · CANADA · ECHO-AMEN-7777 · KING_LEO_HALL
+    </footer>
+  </main>
 
 </body>
 </html>
