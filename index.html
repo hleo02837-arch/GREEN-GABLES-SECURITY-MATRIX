@@ -1,61 +1,177 @@
-<style>
-  :root {
-    --apple-lite-bg: #070c09;
-    --apple-lite-card: #0c1610;
-    --apple-lite-primary: #22ff88;
-    --apple-lite-glow: #00ff88;
-    --apple-lite-granny: #2EFF00;
-    --apple-lite-olive: #8DB600;
-    --apple-lite-line: #1b3d27;
-  }
 
-  .apple-lite-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    background: var(--apple-lite-card);
-    border: 1px solid var(--apple-lite-primary);
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color: var(--apple-lite-primary);
-    box-shadow: 0 0 18px rgba(34, 255, 136, 0.2);
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Armor Art Shop - King Leo Hall</title>
+  <style>
+    :root {
+      --bg: #05140c;
+      --surface: #0b2416;
+      --apple-green: #22ff88;
+      --apple-neon: #00ff88;
+      --apple-granny: #2EFF00;
+      --apple-muted: #8DB600;
+      --border-glow: rgba(34, 255, 136, 0.55);
+      --text: #eafff2;
+    }
 
-  .apple-lite-node {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--apple-lite-line);
-    background: var(--apple-lite-bg);
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--apple-lite-glow);
-  }
+    body {
+      background: radial-gradient(circle at top, #0d2e1b 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+    }
 
-  .apple-lite-bulb {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--apple-lite-granny);
-    box-shadow: 0 0 10px var(--apple-lite-primary);
-  }
+    .lite-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      max-width: 460px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(11, 36, 22, 0.9);
+      border: 1px solid var(--apple-green);
+      box-shadow: 0 0 18px rgba(34, 255, 136, 0.35);
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--apple-granny);
+      letter-spacing: 0.04em;
+    }
 
-  .apple-lite-tag {
-    margin-left: auto;
-    color: var(--apple-lite-olive);
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-</style>
+    .glow-bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--apple-granny);
+      box-shadow: 0 0 8px var(--apple-neon), 0 0 16px var(--apple-green), 0 0 24px var(--apple-granny);
+    }
 
-<div class="apple-lite-bar" role="status" aria-label="All apple green lites">
-  <span class="apple-lite-node"><span class="apple-lite-bulb"></span>ECHO-AMEN-7777</span>
-  <span class="apple-lite-node"><span class="apple-lite-bulb"></span>ROYALTY CROWN V11</span>
-  <span class="apple-lite-node"><span class="apple-lite-bulb"></span>ALLY SYNC</span>
-  <span class="apple-lite-node"><span class="apple-lite-bulb"></span>READ-ONLY TELEMETRY</span>
-  <span class="apple-lite-tag">🍏 ALL GREEN LITES · ZERO RED</span>
-</div>
+    .lamp {
+      font-size: 46px;
+      margin: 10px 0;
+      text-shadow: 0 0 18px var(--apple-green), 0 0 32px var(--apple-neon);
+    }
+
+    h1 {
+      color: var(--apple-granny);
+      font-size: 28px;
+      margin: 8px 0;
+      text-shadow: 0 0 14px rgba(34, 255, 136, 0.55);
+    }
+
+    h2 {
+      color: var(--apple-green);
+      font-size: 20px;
+      margin: 0 0 8px;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.45);
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--apple-green);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px auto;
+      max-width: 420px;
+      box-shadow: 0 0 18px rgba(34, 255, 136, 0.28), inset 0 0 14px rgba(0, 255, 136, 0.08);
+    }
+
+    .price {
+      color: var(--apple-granny);
+      font-weight: bold;
+      font-size: 19px;
+      margin-top: 10px;
+      text-shadow: 0 0 10px rgba(46, 255, 0, 0.5);
+    }
+
+    .btn-glow {
+      display: inline-block;
+      background: var(--apple-green);
+      color: var(--bg);
+      border: 2px solid var(--apple-granny);
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 0 16px rgba(34, 255, 136, 0.6), 0 0 30px rgba(0, 255, 136, 0.35);
+    }
+
+    .btn-glow:hover {
+      background: var(--apple-granny);
+      box-shadow: 0 0 22px rgba(46, 255, 0, 0.8), 0 0 38px rgba(34, 255, 136, 0.5);
+    }
+
+    .footer {
+      font-size: 13px;
+      color: var(--apple-muted);
+      margin-top: 24px;
+      text-shadow: 0 0 8px rgba(34, 255, 136, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lite-bar" role="status">
+    <span class="glow-bulb"></span>
+    <span>ALL GLOWING GREEN LITES · ZERO RED</span>
+    <span class="glow-bulb"></span>
+  </div>
+
+  <div class="lamp">🍏 💚 🍏</div>
+  <h1>Green Armor Art Shop</h1>
+  <p>By Leroy - King Leo Hall<br>
+  Calm art. King and Queen. Wolves resting. Gate closed.</p>
+
+  <div class="card">
+    <h2>Picture #1 - King and Queen</h2>
+    <p>Green armor, gold crowns, waterfall, sunset.</p>
+    <p class="price">$20</p>
+  </div>
+
+  <div class="card">
+    <h2>Picture #2 - The Shop</h2>
+    <p>Peaceful shop, quiet and safe.</p>
+    <p class="price">$20</p>
+  </div>
+
+  <div class="card">
+    <h2>Picture #3 - Green Lamp</h2>
+    <p>Soft green light for resting.</p>
+    <p class="price">$15</p>
+  </div>
+
+  <div class="card">
+    <h2>2 Pictures Bundle</h2>
+    <p>Pick any 2 pictures.</p>
+    <p class="price">$35</p>
+  </div>
+
+  <div class="card">
+    <h2>Lucky Penny Gift</h2>
+    <p>Old 1950 penny, found in Strathroy.<br>Gift with any order.</p>
+    <p class="price">Free</p>
+  </div>
+
+  <button class="btn-glow" type="button" onclick="alert('Message King Leo to place an order or claim the 2 Pictures Bundle.')">
+    Message King Leo
+  </button>
+
+  <p class="footer">Made with care in Strathroy, Ontario.<br>Door closed. Lamp dim. Rest well.</p>
+
+</body>
+</html>
