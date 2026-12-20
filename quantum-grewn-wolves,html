@@ -1,0 +1,21 @@
+python - <<'PY'
+from pathlib import Path
+
+p = Path("quantum-green-wolves.html")
+s = p.read_text()
+
+checks = {
+    "HTML document": "<!DOCTYPE html>" in s,
+    "Clock": "updateClock" in s,
+    "Guardian controls": "activateGuardians" in s,
+    "Gate controls": "openGate" in s and "closeGate" in s,
+    "Coin simulation": "flipCoin" in s,
+    "Reset": "resetEverything" in s,
+    "No external scripts": "https://" not in s,
+}
+
+for name, passed in checks.items():
+    print(("PASS" if passed else "CHECK"), name)
+
+print("File size:", len(s), "characters")
+PY
