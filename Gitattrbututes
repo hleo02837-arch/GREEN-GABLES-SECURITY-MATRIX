@@ -1,0 +1,5 @@
+# GREEN GABLES - ALL GREEN
+*.html linguist-language=Text
+*.htm linguist-language=Text
+Index.html linguist-language=Text
+index.html linguist-language=Text
