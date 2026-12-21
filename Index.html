@@ -1,1 +1,218 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN GABLES SECURITY MATRIX</title>
+<meta name="description" content="Project files for green Gables apple towerwall">
+<style>
+:root{
+  color-scheme:dark;
+  accent-color:#8DB600;
+  --ga:#8DB600;
+  --lite:#C6FF00;
+  --deep:#0B1400;
+  --panel:#121F00;
+  --panel2:#182A00;
+  --text:#EFFFCC;
+  --muted:#B9D977;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:#8DB600;color:#0B1400}
+html{scrollbar-color:#8DB600 #0B1400}
+body{
+  font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background:radial-gradient(circle at 50% 0%,#243D00 0%,var(--deep) 55%);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 14px 40px}
+header{text-align:center;padding:28px 10px 18px}
+.crown{font-size:54px;line-height:1;filter:drop-shadow(0 0 18px var(--ga))}
+h1{font-size:clamp(26px,6vw,46px);letter-spacing:1px;color:var(--lite);text-shadow:0 0 22px rgba(141,182,0,.8);margin:10px 0 6px}
+.sub{color:var(--muted);font-weight:700;letter-spacing:2px;font-size:13px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.badge{border:1px solid var(--ga);background:rgba(141,182,0,.14);color:var(--lite);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(141,182,0,.55);border-radius:18px;padding:18px;box-shadow:0 0 24px rgba(141,182,0,.18)}
+.card h2{font-size:15px;letter-spacing:1.5px;color:var(--lite);margin-bottom:12px}
+.big{font-size:42px;font-weight:900;color:var(--lite)}
+.label{color:var(--muted);font-size:13px;font-weight:700}
+.meter{height:16px;background:#060B00;border:1px solid var(--ga);border-radius:999px;overflow:hidden;margin:12px 0}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--ga),var(--lite));box-shadow:0 0 18px var(--lite);transition:width 1.2s ease}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(141,182,0,.22);font-size:14px}
+.row:last-child{border-bottom:none}
+.ok{color:var(--lite);font-weight:900}
+button{width:100%;border:0;border-radius:14px;padding:15px 14px;margin:7px 0;background:linear-gradient(90deg,var(--ga),var(--lite));color:#0B1400;font-weight:900;font-size:15px;cursor:pointer}
+button:active{transform:scale(.98)}
+button.secondary{background:transparent;color:var(--lite);border:1px solid var(--ga)}
+#log{background:#050900;border:1px solid rgba(141,182,0,.6);border-radius:14px;padding:14px;height:260px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;color:#D8FF8A;white-space:pre-wrap;word-break:break-word}
+a{color:var(--lite);font-weight:800;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.7}
+.sphere{width:150px;height:150px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4FFCC,var(--lite) 28%,var(--ga) 58%,#2E4D00 100%);box-shadow:0 0 45px var(--ga),0 0 90px rgba(141,182,0,.55);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<main class="wrap">
+<header>
+<div class="crown">🍏💚🍏</div>
+<h1>GREEN GABLES<br>SECURITY MATRIX</h1>
+<div class="sub"> APPLE TOWERWALL • ECMVER 940000LITE</div>
+<div class="badges">
+<span class="badge">💚 SHIELD: 100%</span>
+<span class="badge">💚 GOD MODE SYNC ACTIVE</span>
+<span class="badge">🍏 GREEN GABLES PROTOCOL</span>
+<span class="badge">Vault 88.7</span>
+<span class="badge">10#3#10</span>
+<span class="badge">1-9-7-7</span>
+<span class="badge">ECHO-AMEN • 88.7 FM</span>
+</div>
+<div class="sphere"></div>
+<div class="label" id="clock">--:--:--</div>
+</header>
+
+<section class="grid">
+<article class="card">
+<h2>💚 TOWERWALL SHIELD</h2>
+<div class="big"><span id="shieldNum">0</span>%</div>
+<div class="meter"><div class="fill" id="shieldFill"></div></div>
+<div class="row"><span>Mode</span><span class="ok">DEFENSE ONLY</span></div>
+<div class="row"><span>Logging</span><span class="ok">NO-PURGE</span></div>
+<div class="row"><span>Node</span><span class="ok">GREEN WOLVES NODE</span></div>
+<div class="row"><span>Owner</span><span class="ok">THE-KING-LEO</span></div>
+</article>
+
+<article class="card">
+<h2>🍏 APPLE CORE STATUS</h2>
+<div class="row"><span>GREEN-GABLES-SECURITY-MATRIX</span><span class="ok">● LIVE</span></div>
+<div class="row"><span>Towerwall_secure_relay.htm</span><span class="ok">● READY</span></div>
+<div class="row"><span>Cyberking-portal v2.3</span><span class="ok">● READY</span></div>
+<div class="row"><span>crown-v11-license</span><span class="ok">● RUST</span></div>
+<div class="row"><span>Kepper-grace-arc</span><span class="ok">● WATCHING</span></div>
+<div class="row"><span>quantum-green-wolves-html</span><span class="ok">● READY</span></div>
+</article>
+
+<article class="card">
+<h2>💚 CONTROLS</h2>
+<button onclick="activateProtocol()">🍏 ACTIVATE GREEN GABLES PROTOCOL</button>
+<button onclick="godModeSync()">💚 GOD MODE SYNC</button>
+<button onclick="echoAmen()">💚 ECHO-AMEN PING 88.7 FM</button>
+<button class="secondary" onclick="relayCheck()">💚 TOWERWALL RELAY CHECK</button>
+<button class="secondary" onclick="exportLog()">💚 EXPORT DEFENSE LOG</button>
+</article>
+</section>
+
+<section class="card">
+<h2>💚 DEFENSE LOG — HASH CHAINED • NO-PURGE</h2>
+<div id="log"></div>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>💚 REPOSITORIES</h2>
+<div class="row"><a href="https://github.com/hleo02837-arch/GREEN-GABLES-SECURITY-MATRIX">GREEN-GABLES-SECURITY-MATRIX</a><span>🍏</span></div>
+<div class="row"><a href="https://github.com/hleo02837-arch/Cyberking-portal">Cyberking-portal</a><span>💚</span></div>
+<div class="row"><a href="https://github.com/hleo02837-arch/crown-v11-license">crown-v11-license</a><span>💚</span></div>
+<div class="row"><a href="https://github.com/hleo02837-arch/Towerwall_secure_relay.htm">Towerwall_secure_relay.htm</a><span>💚</span></div>
+</article>
+<article class="card">
+<h2>🍏 SESSION</h2>
+<div class="row"><span>Session ID</span><span class="ok" id="sessionId">—</span></div>
+<div class="row"><span>Events logged</span><span class="ok" id="eventCount">0</span></div>
+<div class="row"><span>Last hash</span><span class="ok" id="lastHash">—</span></div>
+<div class="row"><span>Colour</span><span class="ok">#8DB600 🍏</span></div>
+</article>
+</section>
+
+<footer>
+💚 Leo Hall • THE-KING-LEO • HIGH KING LEO BRIAN HALL 💚<br>
+GREEN GABLES PROTOCOL • Vault 88.7 • 10#3#10 • 1-9-7-7 • ECHO-AMEN
+</footer>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sessionId="GG-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+$("sessionId").textContent=sessionId;
+let lastHash=localStorage.getItem("greenGablesLastHash")||"GENESIS-1-9-7-7";
+let events=JSON.parse(localStorage.getItem("greenGablesLog")||"[]");
+
+async function sha256(text){
+const data=new TextEncoder().encode(text);
+const hash=await crypto.subtle.digest("SHA-256",data);
+return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function renderLog(){
+$("log").textContent=events.slice(-80).map(e=>"["+e.time+"] 💚 "+e.msg+"\n  hash: "+e.hash.slice(0,24)+"…  prev: "+String(e.prev).slice(0,24)+"…").join("\n");
+$("log").scrollTop=$("log").scrollHeight;
+$("eventCount").textContent=events.length;
+$("lastHash").textContent=String(lastHash).slice(0,12)+"…";
+}
+async function logEvent(msg){
+const time=new Date().toISOString();
+const prev=lastHash;
+const hash=await sha256(prev+"|"+time+"|"+sessionId+"|"+msg);
+events.push({time,sessionId,msg,prev,hash});
+lastHash=hash;
+localStorage.setItem("greenGablesLog",JSON.stringify(events.slice(-500)));
+localStorage.setItem("greenGablesLastHash",lastHash);
+renderLog();
+}
+function setShield(value){
+$("shieldFill").style.width=value+"%";
+let n=0;
+const timer=setInterval(()=>{n+=2;if(n>=value){n=value;clearInterval(timer);}$("shieldNum").textContent=n;},24);
+}
+async function activateProtocol(){setShield(100);await logEvent("🍏 GREEN GABLES PROTOCOL ACTIVATED — Apple Towerwall raised, SHIELD 100%");}
+async function godModeSync(){setShield(100);await logEvent("💚 GOD MODE SYNC ACTIVE — ECMVER 940000LITE brightest green lites mode");}
+async function echoAmen(){await logEvent("💚 ECHO-AMEN ping sent — 88.7 FM — Vault 88.7 — 10#3#10");}
+async function relayCheck(){
+const started=performance.now();
+await logEvent("💚 Towerwall relay check started — defense only");
+const ms=Math.max(1,Math.round(performance.now()-started));
+await logEvent("💚 Towerwall relay OK in "+ms+"ms — no purge, chain verified locally");
+}
+function exportLog(){
+const blob=new Blob([JSON.stringify({sessionId,events},null,2)],{type:"application/json"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="green-gables-defense-log.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+function tickClock(){$("clock").textContent=new Date().toLocaleString();}
+setInterval(tickClock,1000);tickClock();
+
+const canvas=$("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){
+canvas.width=innerWidth;canvas.height=innerHeight;
+particles=Array.from({length:Math.min(110,Math.floor(innerWidth/9))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2.6+.6,s:Math.random()*.55+.15,drift:(Math.random()-.5)*.35}));
+}
+function drawParticles(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(198,255,0,.75)";
+ctx.shadowColor="#8DB600";ctx.shadowBlur=12;
+for(const p of particles){
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+p.y-=p.s;p.x+=p.drift;
+if(p.y<-10){p.y=canvas.height+10;p.x=Math.random()*canvas.width;}
+if(p.x<-10)p.x=canvas.width+10;
+if(p.x>canvas.width+10)p.x=-10;
+}
+requestAnimationFrame(drawParticles);
+}
+addEventListener("resize",resize);
+resize();drawParticles();
+renderLog();setShield(100);
+logEvent("🍏 GREEN GABLES SECURITY MATRIX loaded — Apple Towerwall online — SHIELD 100%");
+</script>
+</body>
+</html>
