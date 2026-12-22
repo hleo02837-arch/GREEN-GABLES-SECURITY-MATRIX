@@ -3,54 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ecfdf5">
 <title>💚 Dreamer ✨️ 💚 Green Wolves Shield</title>
 <style>
-:root{--bg:#031503;--card:#0a2a08;--card2:#0f3a0c;--apple:#8db600;--bright:#c8ff00;--pale:#eaffd0;--line:#3f7a1e}
-body.bright{--bg:#1a4d05;--card:#2f6b0a;--card2:#3d850d;--apple:#c8ff00;--bright:#eaff7a;--pale:#f4ffe0;--line:#8db600}
+:root{
+  --bg:#fff7e6;--card:#ffffff;--card2:#ecfdf5;--mint:#a7f3d0;
+  --emerald:#059669;--deep:#064e3b;--text:#134e4a;--gold:#f59e0b;
+  --softgold:#fde68a;--line:#a7f3d0;
+}
+body.bright{--bg:#ecfdf5;--card2:#d1fae5;--emerald:#047857;--gold:#d97706}
 *{box-sizing:border-box}
-body{margin:0;padding:10px;background:var(--bg);color:var(--pale);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body{margin:0;padding:10px;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 main{max-width:560px;margin:0 auto}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;overflow:hidden}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;margin:0 0 14px;overflow:hidden;box-shadow:0 8px 24px rgba(6,78,59,.12)}
 .center{text-align:center}
-h1{color:var(--bright);font-size:clamp(34px,10vw,58px);line-height:1.05;margin:4px 0;overflow-wrap:anywhere}
-h2{margin:4px 0 8px}h3{color:var(--bright);margin:4px 0}
+h1{color:var(--deep);font-size:clamp(36px,11vw,60px);line-height:1.05;margin:4px 0;overflow-wrap:anywhere}
+h2{color:var(--deep);margin:4px 0 8px}
+h3{color:var(--deep);margin:4px 0}
 .bigEmoji{font-size:52px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pill{background:transparent;border:2px solid var(--apple);color:var(--pale);border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer;min-height:44px;max-width:100%;overflow-wrap:anywhere}
-.pill.on,.pill:active{background:var(--apple);color:#062b02}
-.product,.order{background:var(--card2);border:2px solid var(--apple);border-radius:16px;padding:14px;margin:10px 0}
-.payPrice{color:var(--bright);font-size:20px}
-.buyBtn{width:100%;font-size:18px}
+.pill{background:#fff;border:2px solid var(--emerald);color:var(--deep);border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.pill.on,.pill:active{background:var(--emerald);color:#fff}
+.product,.order{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(6,78,59,.08)}
+.payPrice{color:var(--emerald);font-size:20px}
+.buyBtn{width:100%;font-size:18px;background:var(--emerald) !important;color:#fff !important}
 .lites{display:flex;justify-content:center;gap:8px;margin:14px 0}
-.lites i{width:24px;height:24px;border-radius:50%;background:#143d0b;border:2px solid var(--apple)}
-.lites i.on{background:var(--bright);box-shadow:0 0 18px var(--bright)}
+.lites i{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--mint)}
+.lites i.on{background:var(--gold);box-shadow:0 0 18px var(--gold)}
 #lampEmoji{font-size:64px;display:inline-block}
 #lampEmoji.flashLamp{animation:lampFlash .35s 6 alternate}
-@keyframes lampFlash{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.18);filter:brightness(2)}}
-#counter{color:var(--bright);font-size:clamp(48px,14vw,78px);font-weight:900;text-align:center;margin:8px 0}
-.barWrap{height:22px;background:#123d0b;border-radius:999px;overflow:hidden;margin:12px 0}
-#bar{height:100%;width:100%;background:linear-gradient(90deg,var(--apple),var(--bright));transition:width .5s}
-.big{width:100%;background:var(--bright);color:#123d02;border:0;border-radius:18px;padding:18px;font-size:20px;font-weight:900;cursor:pointer;margin:8px 0}
+@keyframes lampFlash{from{transform:scale(1)}to{transform:scale(1.18);filter:brightness(1.4)}}
+#counter{color:var(--emerald);font-size:clamp(48px,14vw,78px);font-weight:900;text-align:center;margin:8px 0}
+.barWrap{height:22px;background:var(--card2);border-radius:999px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:100%;background:linear-gradient(90deg,var(--emerald),#34d399,var(--gold));transition:width .5s}
+.big{width:100%;background:linear-gradient(135deg,var(--emerald),#34d399);color:#fff;border:0;border-radius:18px;padding:18px;font-size:20px;font-weight:900;cursor:pointer;margin:8px 0;box-shadow:0 6px 18px rgba(5,150,105,.28)}
 .keys{font-size:32px;text-align:center;letter-spacing:3px;margin:10px 0}
 .keys.spin span{display:inline-block;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .flash{animation:flash .35s 7 alternate}
-@keyframes flash{from{filter:brightness(1)}to{filter:brightness(1.8)}}
-.check{width:100%;text-align:left;background:var(--apple);color:#062b02;border:2px solid var(--apple);border-radius:12px;padding:14px;font-weight:800;cursor:pointer;margin:6px 0;min-height:48px}
-.check.off{background:#143d0b;color:#b9e68f}
-.panel{background:var(--card2);border:2px solid var(--apple);border-radius:16px;padding:14px;margin:0 0 14px}
+@keyframes flash{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+.check{width:100%;text-align:left;background:var(--emerald);color:#fff;border:2px solid var(--emerald);border-radius:14px;padding:14px;font-weight:800;cursor:pointer;margin:6px 0;min-height:48px}
+.check.off{background:#fff;color:var(--text);border-color:var(--mint)}
+.panel{background:var(--card2);border:2px solid var(--mint);border-radius:20px;padding:14px;margin:0 0 14px}
 .hidden{display:none}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--apple);background:#062b02;color:var(--pale);font-size:16px;margin:6px 0}
-.out{word-break:break-word;white-space:pre-wrap;background:#062b02;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;margin:8px 0}
-.action{background:var(--apple);color:#062b02;border:0;border-radius:12px;padding:13px 16px;font-weight:900;cursor:pointer;margin:5px 4px 5px 0;min-height:46px}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--mint);background:#fff;color:var(--deep);font-size:16px;margin:6px 0}
+.out{word-break:break-word;white-space:pre-wrap;background:#f0fdf4;border:1px solid var(--mint);border-radius:12px;padding:12px;font-family:monospace;color:var(--deep);margin:8px 0}
+.action{background:var(--softgold);color:var(--deep);border:2px solid var(--gold);border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer;margin:5px 4px 5px 0;min-height:46px}
 .bars{display:flex;gap:4px;align-items:flex-end;height:46px;margin:10px 0}
-.bars i{flex:1;background:var(--bright);height:10px;border-radius:4px}
+.bars i{flex:1;background:var(--emerald);height:10px;border-radius:4px}
 .bars.playing i{animation:dance .45s ease-in-out infinite alternate}
-.bars.playing i:nth-child(2n){animation-delay:.15s}
+.bars.playing i:nth-child(2n){animation-delay:.15s;background:var(--gold)}
 .bars.playing i:nth-child(3n){animation-delay:.3s}
 @keyframes dance{from{height:8px}to{height:44px}}
 #log{white-space:pre-wrap;font-family:monospace;font-size:13px;max-height:280px;overflow:auto}
-button:focus-visible{outline:3px solid var(--bright)}
+button:focus-visible{outline:3px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -59,7 +65,6 @@ button:focus-visible{outline:3px solid var(--bright)}
 <section class="card center" id="mainCard">
   <div class="bigEmoji">💚 🏆 💚</div>
   <h1>💚 Dreamer ✨️ 💚</h1>
-  <p><strong>🤴 THE LEO TEC KING 🤴</strong></p>
   <p><strong>🐺💚 GREEN WOLVES SHIELD 💚🐺</strong></p>
   <p><strong>💚 MAKE CAN&#65;DA THE SAFEST PLACE TO LIVE 💚</strong></p>
   <p>Now: <span id="clock">loading</span> · ECHO-AMEN</p>
@@ -135,7 +140,7 @@ button:focus-visible{outline:3px solid var(--bright)}
 </section>
 
 <section class="card" id="shieldCard">
-  <h2 class="center">💚 PUTNAM ONTARIO GREEN WOLVES SHIELD 🐺💚</h2>
+  <h2 class="center">🐺💚 GREEN WOLVES SHIELD 💚🐺</h2>
   <p class="center"><strong>MAXIMUM 1000-LAYER QUANTUM MESH WiFi WITH WPA3 · FULLY ENGAGED · IN FIRST PLACE</strong></p>
   <div id="counter">1000/1000</div>
   <p class="center" id="shieldStatus">LAYER SHIELD · 100% · SHIELD 100% HARDENED 💚</p>
@@ -172,7 +177,6 @@ button:focus-visible{outline:3px solid var(--bright)}
   <div class="out" id="priceOut"></div>
   <button type="button" class="action" id="calcPriceBtn">💚 Calculate 75% OFF</button>
   <button type="button" class="action" id="copyPriceBtn">💚 Copy Offer</button>
-
   <h2>💚 PAY · Interac e-Transfer</h2>
   <label>Buyer name</label>
   <input id="buyerInput" type="text" placeholder="Buyer name">
@@ -183,7 +187,6 @@ button:focus-visible{outline:3px solid var(--bright)}
   <button type="button" class="action" id="copyEmailBtn">💚 Copy Payment Email</button>
   <button type="button" class="action" id="copyProofBtn">💚 I Paid · Copy Proof Message</button>
   <button type="button" class="action" id="emailProofBtn">📧 I Paid · Email Proof</button>
-
   <h2>💚 ORDER TRACKER</h2>
   <p>Orders save on this device only.</p>
   <div id="ordersOut"></div>
@@ -229,6 +232,7 @@ button:focus-visible{outline:3px solid var(--bright)}
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const on=(id,fn)=>$(id).addEventListener('click',fn);
 const PAY_EMAIL='leorooflife8@gmail.com';
 const VERIFY_EMAIL='hleo02837@gmail.com';
 const checks=[...document.querySelectorAll('.check')];
@@ -239,15 +243,14 @@ let lastQuantum='',lastPass='',lastOffer='',lastLampCode='',lastSeal='';
 let lastFullAmount=100,lastPayAmount=25,lastPayment='',lastProof='';
 let orders=[];
 try{orders=JSON.parse(localStorage.getItem('orders887')||'[]');}catch(e){orders=[];}
+try{localStorage.removeItem('seal887');}catch(e){}
 
 function log(msg){
   $('log').textContent+='['+new Date().toLocaleTimeString()+'] '+msg+'\n';
   $('log').scrollTop=$('log').scrollHeight;
 }
 function buzz(){if(navigator.vibrate)navigator.vibrate(35);}
-function esc(s){
-  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function copyText(text,label){
   try{await navigator.clipboard.writeText(text);}
   catch(e){
@@ -276,20 +279,19 @@ function openPanel(id){
   $(id).scrollIntoView({behavior:'smooth',block:'center'});
 }
 function renderCheck(btn){
-  const on=btn.classList.contains('on');
-  btn.classList.toggle('off',!on);
-  btn.textContent=(on?'✓ ':'○ ')+btn.dataset.label;
-  btn.setAttribute('aria-pressed',on);
+  const onState=btn.classList.contains('on');
+  btn.classList.toggle('off',!onState);
+  btn.textContent=(onState?'✓ ':'○ ')+btn.dataset.label;
+  btn.setAttribute('aria-pressed',onState);
 }
 function updateShield(){
-  const n=checks.filter(b=>b.classList.contains('on')).length;
-  const score=n*125;
+  const score=checks.filter(b=>b.classList.contains('on')).length*125;
   $('counter').textContent=score+'/1000';
   $('bar').style.width=(score/10)+'%';
   $('shieldPill').textContent='SHIELD: '+(score/10)+'%';
   $('shieldStatus').textContent=score===1000
     ?'LAYER SHIELD · 100% · SHIELD 100% HARDENED 💚'
-    :'LAYER SHIELD · '+(score/10)+'% · '+(8-n)+' CHECKS LEFT 💚';
+    :'LAYER SHIELD · '+(score/10)+'% · '+(8-score/125)+' CHECKS LEFT 💚';
   return score;
 }
 function randInt(max){return crypto.getRandomValues(new Uint32Array(1))[0]%max;}
@@ -304,7 +306,7 @@ function tickClock(){
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const pad=n=>String(n).padStart(2,'0');
   $('clock').textContent=days[d.getDay()]+', '+pad(d.getDate())+' '+months[d.getMonth()]+' '+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-  if(autoOn&&$('autoStatus')){
+  if(autoOn){
     const s=Math.max(0,Math.ceil((autoNext-Date.now())/1000));
     $('autoStatus').textContent='💚 AUTO GREEN LITES ON · next pulse in '+s+'s · ECHO-AMEN-7777';
   }
@@ -324,8 +326,8 @@ checks.forEach(btn=>{
 updateShield();
 
 function generateLampCode(){
-  const bytes=crypto.getRandomValues(new Uint8Array(4));
-  const hex=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const hex=[...crypto.getRandomValues(new Uint8Array(4))]
+    .map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
   lastLampCode='🔦 LAMP-1-9-7-7-10#3#10-88.7-'+hex+'-ECHO-AMEN-7777';
   $('lampOut').textContent=lastLampCode;
   $('lampEmoji').classList.remove('flashLamp');
@@ -339,7 +341,7 @@ function generateLampCode(){
 async function generateSeal(){
   if(!lastLampCode)generateLampCode();
   const stamp=new Date().toLocaleString();
-  const raw=['Dreamer','THE LEO TEC KING','MASTER FINAL SEAL','GOD MODE 1-9-7-7',
+  const raw=['Dreamer','MASTER FINAL SEAL','GOD MODE 1-9-7-7',
     'Shield '+updateShield()+'/1000',lastLampCode,'CAN'+'ADA MARK LIVE',stamp,'ECHO-AMEN-7777'].join('|');
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
   const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -347,38 +349,33 @@ async function generateSeal(){
   lastSeal='🦭 MASTER FINAL SEAL 💚\nSEAL: '+grouped+'\nShield: '+updateShield()+'/1000\nLamp: '+lastLampCode+
     '\n🇨🇦 '+'CAN'+'ADA MARK LIVE · '+stamp+'\nDreamer ✨️ · GOD MODE 1-9-7-7 · ECHO-AMEN-7777';
   $('sealOut').textContent=lastSeal;
-  try{localStorage.setItem('seal887',lastSeal);}catch(e){}
   pulseLites();log('🦭 MASTER FINAL SEAL LIVE: '+grouped);
   return lastSeal;
 }
-async function checkSocket(source){
-  if(location.hostname.includes('github.io')){
-    $('socketOut').textContent='💚 Page online · green lites working.\n0x86C1 local socket server is not running on this host.';
-    log('💚 Green lites online · page hosted · '+source);
-    return false;
+async function checkStatus(source){
+  if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+    try{
+      const ctrl=new AbortController();
+      const timer=setTimeout(()=>ctrl.abort(),2500);
+      const r=await fetch('status',{cache:'no-store',signal:ctrl.signal});
+      clearTimeout(timer);
+      if(r.ok){
+        const data=await r.json();
+        $('socketOut').textContent='💚 0x86C1 ACTIVE SOCKET LISTENER\nPort: '+data.port+' · '+data.echo+' · '+data.time;
+        log('💚 0x86C1 ACTIVE · port '+data.port+' · '+source);
+        return true;
+      }
+    }catch(e){}
   }
-  $('socketOut').textContent='🔐 Checking 0x86C1 socket...';
-  try{
-    const ctrl=new AbortController();
-    const timer=setTimeout(()=>ctrl.abort(),2500);
-    const r=await fetch('status',{cache:'no-store',signal:ctrl.signal});
-    clearTimeout(timer);
-    if(!r.ok)throw new Error('not ok');
-    const data=await r.json();
-    $('socketOut').textContent='💚 0x86C1 ACTIVE SOCKET LISTENER\nPort: '+data.port+' · Socket: '+data.socket+'\n'+data.echo+' · '+data.time;
-    log('💚 0x86C1 ACTIVE listening socket · port '+data.port+' · '+source);
-    return true;
-  }catch(e){
-    $('socketOut').textContent='💚 Green lites online in this browser.\nLocal socket server is not connected here.';
-    log('💚 Green lites online · local socket not connected · '+source);
-    return false;
-  }
+  $('socketOut').textContent='💚 Page online · green lites working.\n0x86C1 local socket server is not running on this host.';
+  log('💚 Green lites online · page working · '+source);
+  return false;
 }
 async function runAuto(){
   autoNext=Date.now()+60000;
   pulseLites();
   log('💚 AUTO GREEN LITES ONLINE · Shield '+updateShield()+'/1000 · 88.7 FM · ECHO-AMEN-7777');
-  await checkSocket('auto-repeat 1 minute');
+  await checkStatus('auto-repeat 1 minute');
 }
 function startAuto(){
   if(autoTimer)return;
@@ -395,25 +392,25 @@ function stopAuto(){
   try{localStorage.setItem('auto887','0');}catch(e){}
   log('💚 Auto green lites OFF');
 }
-$('autoBtn').addEventListener('click',()=>{buzz();autoOn?stopAuto():startAuto();});
-$('socketBtn').addEventListener('click',()=>{buzz();checkSocket('manual check');});
-$('lampBtn').addEventListener('click',()=>{buzz();generateLampCode();});
-$('copyLampBtn').addEventListener('click',()=>{if(!lastLampCode)generateLampCode();copyText(lastLampCode,'Lamp code');});
-$('sealBtn').addEventListener('click',async()=>{buzz();await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
-$('copySealBtn').addEventListener('click',async()=>{if(!lastSeal)await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
-$('canadaBtn').addEventListener('click',()=>{
+on('autoBtn',()=>{buzz();autoOn?stopAuto():startAuto();});
+on('socketBtn',()=>{buzz();checkStatus('manual check');});
+on('lampBtn',()=>{buzz();generateLampCode();});
+on('copyLampBtn',()=>{if(!lastLampCode)generateLampCode();copyText(lastLampCode,'Lamp code');});
+on('sealBtn',async()=>{buzz();await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
+on('copySealBtn',async()=>{if(!lastSeal)await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
+on('canadaBtn',()=>{
   buzz();pulseLites();tone(659,0,.2);tone(880,.18,.25);
   const mark='🇨🇦 '+'CAN'+'ADA MARK LIVE 💚 Dreamer ✨️ · '+new Date().toLocaleString()+' · Shield '+updateShield()+'/1000 · ECHO-AMEN-7777';
   copyText(mark,'Mark Live');log(mark);
 });
-$('christmasBtn').addEventListener('click',()=>{
+on('christmasBtn',()=>{
   buzz();log('🎄💚 CHRISTMAS PERFORMANCE · 88.7 FM · ECHO-AMEN-7777');
   const notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];
   notes.forEach((f,i)=>setTimeout(()=>{tone(f,0,.24,'triangle',.16);pulseLites();},i*270));
-  setTimeout(()=>log('🎄💚 Christmas Performance complete · LIVE LOVE LAUGH DANCE'),notes.length*270+300);
+  setTimeout(()=>log('🎄💚 Christmas Performance complete'),notes.length*270+300);
 });
-$('godBtn').addEventListener('click',()=>{buzz();$('godCard').scrollIntoView({behavior:'smooth'});pulseLites();log('💚 GOD MODE 1-9-7-7 panel opened');});
-$('godModeBtn').addEventListener('click',async()=>{
+on('godBtn',()=>{buzz();$('godCard').scrollIntoView({behavior:'smooth'});pulseLites();log('💚 GOD MODE 1-9-7-7 panel opened');});
+on('godModeBtn',async()=>{
   buzz();setBright(true);
   checks.forEach(b=>{b.classList.add('on');renderCheck(b);});
   updateShield();
@@ -434,17 +431,16 @@ async function shareShop(){
   }
   copyText(data.text+'\n'+data.url,'Shop link');
 }
-$('shareBtn').addEventListener('click',shareShop);
-$('shareShopBtn').addEventListener('click',shareShop);
-$('ordersBtn').addEventListener('click',()=>{buzz();openPanel('pricePanel');renderOrders();log('💚 Orders opened · '+orders.length+' saved');});
-
-$('putnamBtn').addEventListener('click',()=>{
+on('shareBtn',shareShop);
+on('shareShopBtn',shareShop);
+on('ordersBtn',()=>{buzz();openPanel('pricePanel');renderOrders();log('💚 Orders opened · '+orders.length+' saved');});
+on('putnamBtn',()=>{
   buzz();tone(420,0,.7,'sine',.12);tone(840,.25,.6,'sine',.10);tone(620,.65,.5,'sine',.10);
   $('shieldCard').scrollIntoView({behavior:'smooth'});
-  log('🐺💚 PUTNAM ONTARIO GREEN WOLVES SHIELD activated. Shield '+updateShield()+'/1000');
+  log('🐺💚 GREEN WOLVES SHIELD activated. Shield '+updateShield()+'/1000');
 });
-$('shopBtn').addEventListener('click',()=>{buzz();$('shopCard').scrollIntoView({behavior:'smooth'});log('💚 SHOP opened · 4 products · 75% OFF');});
-$('layerBtn').addEventListener('click',()=>{
+on('shopBtn',()=>{buzz();$('shopCard').scrollIntoView({behavior:'smooth'});log('💚 SHOP opened · 4 products · 75% OFF');});
+on('layerBtn',()=>{
   if(scanning)return;scanning=true;buzz();
   const target=updateShield();let n=0;
   log('💚 Scanning 1000-LAYER QUANTUM MESH WiFi · WPA3...');
@@ -465,9 +461,9 @@ async function generateQuantum(){
   $('quantumOut').textContent=lastQuantum;
   log('💚 QUANTUM HYBRID key generated. SHA-256 '+fp.slice(0,16)+'...');
 }
-$('quantumBtn').addEventListener('click',()=>{buzz();openPanel('quantumPanel');generateQuantum();});
-$('newQuantumBtn').addEventListener('click',generateQuantum);
-$('copyQuantumBtn').addEventListener('click',()=>copyText(lastQuantum,'Quantum key'));
+on('quantumBtn',()=>{buzz();openPanel('quantumPanel');generateQuantum();});
+on('newQuantumBtn',generateQuantum);
+on('copyQuantumBtn',()=>copyText(lastQuantum,'Quantum key'));
 
 function updatePayment(){
   const buyer=$('buyerInput').value.trim()||'Buyer';
@@ -479,7 +475,9 @@ function updatePayment(){
     '\nAfter paying, email proof to: '+VERIFY_EMAIL+'\nECHO-AMEN-7777 💚';
   lastProof='Hi Dreamer ✨️\nI paid $'+lastPayAmount.toFixed(2)+' CAD by Interac e-Transfer.\nName: '+buyer+
     '\nItem: '+item+'\nSent to: '+PAY_EMAIL+'\nDate: '+new Date().toLocaleString()+'\nECHO-AMEN-7777';
-  $('paymentOut').textContent=lastPayment;
+  $('paymentOut').textContent=
+    lastPayment.split(PAY_EMAIL).join('••• hidden').split(VERIFY_EMAIL).join('••• hidden')+
+    '\nPress Copy Payment Instructions to get the full email.';
 }
 function calcPrice(){
   const full=Math.max(0,parseFloat($('priceInput').value)||0);
@@ -488,33 +486,31 @@ function calcPrice(){
   $('priceOut').textContent=lastOffer;updatePayment();
   log('🌍 75% OFF calculated: $'+full.toFixed(2)+' → $'+lastPayAmount.toFixed(2));
 }
-$('priceBtn').addEventListener('click',()=>{buzz();openPanel('pricePanel');calcPrice();$('priceInput').focus();});
-$('payBtn').addEventListener('click',()=>{buzz();openPanel('pricePanel');calcPrice();$('buyerInput').focus();log('💚 PAY opened: $'+lastPayAmount.toFixed(2)+' CAD');});
-$('calcPriceBtn').addEventListener('click',calcPrice);
+on('priceBtn',()=>{buzz();openPanel('pricePanel');calcPrice();$('priceInput').focus();});
+on('payBtn',()=>{buzz();openPanel('pricePanel');calcPrice();$('buyerInput').focus();log('💚 PAY opened: $'+lastPayAmount.toFixed(2)+' CAD');});
+on('calcPriceBtn',calcPrice);
 $('priceInput').addEventListener('input',calcPrice);
 $('buyerInput').addEventListener('input',updatePayment);
 $('itemInput').addEventListener('input',updatePayment);
-$('copyPriceBtn').addEventListener('click',()=>copyText(lastOffer,'75% OFF offer'));
-$('copyPayBtn').addEventListener('click',()=>{updatePayment();copyText(lastPayment,'Interac payment instructions');});
-$('copyEmailBtn').addEventListener('click',()=>copyText(PAY_EMAIL,'Payment email'));
-$('copyProofBtn').addEventListener('click',()=>{updatePayment();copyText(lastProof,'I Paid proof message');});
-$('emailProofBtn').addEventListener('click',()=>{
+on('copyPriceBtn',()=>copyText(lastOffer,'75% OFF offer'));
+on('copyPayBtn',()=>{updatePayment();copyText(lastPayment,'Interac payment instructions');});
+on('copyEmailBtn',()=>copyText(PAY_EMAIL,'Payment email'));
+on('copyProofBtn',()=>{updatePayment();copyText(lastProof,'I Paid proof message');});
+on('emailProofBtn',()=>{
   updatePayment();buzz();log('📧 Opening mail app to email proof');
   window.location.href='mailto:'+VERIFY_EMAIL+'?subject='+encodeURIComponent('💚 I PAID · Dreamer · $'+lastPayAmount.toFixed(2))+'&body='+encodeURIComponent(lastProof);
 });
 
-function saveOrders(){
-  try{localStorage.setItem('orders887',JSON.stringify(orders));}catch(e){}
-}
+function saveOrders(){try{localStorage.setItem('orders887',JSON.stringify(orders));}catch(e){}}
 function renderOrders(){
   if(!orders.length){
     $('ordersOut').innerHTML='<div class="out">💚 No orders saved yet.</div>';
     return;
   }
   $('ordersOut').innerHTML=orders.map((o,i)=>
-    '<article class="order"><strong>'+esc(o.item)+'</strong><br>'+
-    'Buyer: '+esc(o.buyer)+'<br>Amount: $'+Number(o.amount).toFixed(2)+' CAD<br>'+
-    'Date: '+esc(o.date)+'<br>Status: <strong>'+esc(o.status)+'</strong><br>'+
+    '<article class="order"><strong>'+esc(o.item)+'</strong><br>Buyer: '+esc(o.buyer)+
+    '<br>Amount: $'+Number(o.amount).toFixed(2)+' CAD<br>Date: '+esc(o.date)+
+    '<br>Status: <strong>'+esc(o.status)+'</strong><br>'+
     '<button type="button" class="action orderPaid" data-i="'+i+'">💚 Mark Paid / Waiting</button>'+
     '<button type="button" class="action orderDelete" data-i="'+i+'">💚 Delete</button></article>'
   ).join('');
@@ -532,26 +528,19 @@ $('ordersOut').addEventListener('click',e=>{
     saveOrders();renderOrders();log('💚 Order deleted: '+(removed?removed.item:''));
   }
 });
-$('saveOrderBtn').addEventListener('click',()=>{
+on('saveOrderBtn',()=>{
   updatePayment();
-  const order={
-    buyer:$('buyerInput').value.trim()||'Buyer',
+  const order={buyer:$('buyerInput').value.trim()||'Buyer',
     item:$('itemInput').value.trim()||'Custom Order',
-    amount:lastPayAmount,
-    date:new Date().toLocaleString(),
-    status:'Waiting proof'
-  };
+    amount:lastPayAmount,date:new Date().toLocaleString(),status:'Waiting proof'};
   orders.unshift(order);saveOrders();renderOrders();buzz();
   log('💚 Order saved: '+order.item+' · $'+order.amount.toFixed(2)+' · '+order.buyer);
 });
-$('copyOrdersBtn').addEventListener('click',()=>{
+on('copyOrdersBtn',()=>{
   if(!orders.length){log('💚 No orders to copy');return;}
-  const text=orders.map(o=>'💚 '+o.item+' · $'+Number(o.amount).toFixed(2)+' CAD · '+o.buyer+' · '+o.status+' · '+o.date).join('\n');
-  copyText(text,'Orders');
+  copyText(orders.map(o=>'💚 '+o.item+' · $'+Number(o.amount).toFixed(2)+' CAD · '+o.buyer+' · '+o.status+' · '+o.date).join('\n'),'Orders');
 });
-$('clearOrdersBtn').addEventListener('click',()=>{
-  orders=[];saveOrders();renderOrders();log('💚 Orders cleared');
-});
+on('clearOrdersBtn',()=>{orders=[];saveOrders();renderOrders();log('💚 Orders cleared');});
 
 document.querySelectorAll('.buyBtn[data-price]').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -562,13 +551,13 @@ document.querySelectorAll('.buyBtn[data-price]').forEach(btn=>{
     log('💚 BUY selected: '+btn.dataset.item+' · Pay $'+lastPayAmount.toFixed(2)+' CAD');
   });
 });
-$('customBtn').addEventListener('click',()=>{
+on('customBtn',()=>{
   buzz();$('itemInput').value='Custom Order';
   openPanel('pricePanel');calcPrice();$('priceInput').focus();
   log('💚 CUSTOM AMOUNT opened. Type the full price.');
 });
 
-$('echoBtn').addEventListener('click',()=>{
+on('echoBtn',()=>{
   buzz();pulseLites();
   $('mainCard').classList.remove('flash');void $('mainCard').offsetWidth;$('mainCard').classList.add('flash');
   [659,784,988,1318].forEach((f,i)=>tone(f,i*.14,.2));
@@ -580,7 +569,7 @@ $('echoBtn').addEventListener('click',()=>{
   copyText('ECHO-AMEN-7777','ECHO-AMEN-7777');
   log('💚 ECHO-AMEN-7777 spoken, flashed, and copied');
 });
-$('pinBtn').addEventListener('click',()=>{
+on('pinBtn',()=>{
   buzz();[697,852,770,770].forEach((f,i)=>tone(f,i*.18,.16,'square',.06));
   openPanel('vaultPanel');$('pinInput').value='1977';
   log('🔑 1-9-7-7 tones played and PIN filled in Vault 88.7.');
@@ -598,30 +587,31 @@ function toggleKeys(){
     make();keysTimer=setInterval(make,887);
   }else{clearInterval(keysTimer);log('🔐 Keys stopped. Last code: '+$('keyCode').textContent);}
 }
-$('keysBtn').addEventListener('click',()=>{copyText('10#3#10','10#3#10');if(!keysOn)toggleKeys();$('shieldCard').scrollIntoView({behavior:'smooth'});});
-$('startKeysBtn').addEventListener('click',toggleKeys);
-$('shieldPill').addEventListener('click',()=>{
+on('keysBtn',()=>{copyText('10#3#10','10#3#10');if(!keysOn)toggleKeys();$('shieldCard').scrollIntoView({behavior:'smooth'});});
+on('startKeysBtn',toggleKeys);
+on('shieldPill',()=>{
   buzz();$('shieldCard').scrollIntoView({behavior:'smooth'});
   log('💚 '+$('shieldPill').textContent+' · '+updateShield()+'/1000 layers on');
 });
-function setBright(on,save=true){
-  document.body.classList.toggle('bright',on);
-  $('brightBtn').classList.toggle('on',on);
-  $('brightBtn').textContent='ECMVER 940000LITE brightest green lites mode: '+(on?'ON 💚':'OFF');
-  if(save)try{localStorage.setItem('bright887',on?'1':'0');}catch(e){}
+function setBright(onState,save=true){
+  document.body.classList.toggle('bright',onState);
+  $('brightBtn').classList.toggle('on',onState);
+  $('brightBtn').textContent='ECMVER 940000LITE brightest green lites mode: '+(onState?'ON 💚':'OFF');
+  if(save)try{localStorage.setItem('bright887',onState?'1':'0');}catch(e){}
 }
-$('brightBtn').addEventListener('click',()=>{
-  const on=!document.body.classList.contains('bright');setBright(on);buzz();tone(on?1318:659,0,.2);
-  log('💚 ECMVER 940000LITE brightest green lites mode '+(on?'ON':'OFF'));
+on('brightBtn',()=>{
+  const next=!document.body.classList.contains('bright');
+  setBright(next);buzz();tone(next?1318:659,0,.2);pulseLites();
+  log('💚 ECMVER 940000LITE brightest green lites mode '+(next?'ON':'OFF'));
 });
 try{setBright(localStorage.getItem('bright887')==='1',false);}catch(e){setBright(false,false);}
 
-$('vaultBtn').addEventListener('click',()=>{
+on('vaultBtn',()=>{
   buzz();
   if($('vaultPanel').classList.contains('hidden')){openPanel('vaultPanel');log('💚 Vault 88.7 opened. Enter PIN.');}
   else{$('vaultPanel').classList.add('hidden');log('🔐 Vault 88.7 panel closed.');}
 });
-$('unlockBtn').addEventListener('click',()=>{
+on('unlockBtn',()=>{
   const pin=$('pinInput').value.trim();
   if(pin==='1977'||pin==='10#3#10'){
     $('vaultInner').classList.remove('hidden');
@@ -629,11 +619,11 @@ $('unlockBtn').addEventListener('click',()=>{
     tone(880,0,.15);tone(1174,.15,.2);log('💚 Vault 88.7 UNLOCKED');
   }else{tone(220,0,.3,'square',.06);log('🔐 Wrong PIN. Try 1977 or 10#3#10');}
 });
-$('saveNoteBtn').addEventListener('click',()=>{try{localStorage.setItem('vault887note',$('noteInput').value);}catch(e){}log('💾 Vault note saved');});
-$('clearNoteBtn').addEventListener('click',()=>{$('noteInput').value='';try{localStorage.removeItem('vault887note');}catch(e){}log('💚 Vault note cleared');});
-$('lockBtn').addEventListener('click',()=>{$('vaultInner').classList.add('hidden');$('pinInput').value='';log('🔐 Vault 88.7 LOCKED');});
+on('saveNoteBtn',()=>{try{localStorage.setItem('vault887note',$('noteInput').value);}catch(e){}log('💾 Vault note saved');});
+on('clearNoteBtn',()=>{$('noteInput').value='';try{localStorage.removeItem('vault887note');}catch(e){}log('💚 Vault note cleared');});
+on('lockBtn',()=>{$('vaultInner').classList.add('hidden');$('pinInput').value='';log('🔐 Vault 88.7 LOCKED');});
 
-$('radioBtn').addEventListener('click',()=>{
+on('radioBtn',()=>{
   buzz();openPanel('radioPanel');radioOn=!radioOn;
   $('bars').classList.toggle('playing',radioOn);
   $('radioBtn').textContent=radioOn?'📻 88.7 FM PLAYING · PRESS TO STOP':'📻 LIVE LOVE LAUGH DANCE · 88.7 FM';
@@ -651,7 +641,7 @@ $('radioBtn').addEventListener('click',()=>{
     log('📻 88.7 FM dance beat PLAYING');
   }else{clearInterval(radioTimer);log('📻 88.7 FM stopped');}
 });
-$('hardenBtn').addEventListener('click',()=>{
+on('hardenBtn',()=>{
   buzz();log('💚 SHIELD HARDENING started...');let i=0;
   const iv=setInterval(()=>{
     if(i<checks.length){
@@ -665,24 +655,20 @@ $('hardenBtn').addEventListener('click',()=>{
   },180);
 });
 function generatePassphrase(){
-  const words=['Green','Wolf','Crown','Vault','Echo','Maple','Shield','Dance','Love','Laugh','Live','Ontario','Putnam','River','Forest','Apple','Lite','Amen','Dreamer'];
+  const words=['Green','Wolf','Vault','Echo','Maple','Shield','Dance','Love','Laugh','Live','Ontario','Putnam','River','Forest','Apple','Lite','Amen','Dreamer'];
   lastPass=[0,0,0,0].map(()=>words[randInt(words.length)]).join('-')+'-'+(randInt(9000)+1000)+'-88.7!#💚';
   openPanel('passPanel');
   $('passOut').textContent=lastPass+'  ('+lastPass.length+' characters)';
   log('🔑 New long unique WiFi passphrase generated: '+lastPass);
 }
-$('newPassBtn').addEventListener('click',generatePassphrase);
-$('copyPassBtn').addEventListener('click',()=>copyText(lastPass,'WiFi passphrase'));
-$('copyLogBtn').addEventListener('click',()=>copyText($('log').textContent,'Live log'));
-$('clearLogBtn').addEventListener('click',()=>{$('log').textContent='';log('💚 Log cleared. All buttons still wired.');});
+on('newPassBtn',generatePassphrase);
+on('copyPassBtn',()=>copyText(lastPass,'WiFi passphrase'));
+on('copyLogBtn',()=>copyText($('log').textContent,'Live log'));
+on('clearLogBtn',()=>{$('log').textContent='';log('💚 Log cleared. All buttons still wired.');});
 
-try{
-  const savedSeal=localStorage.getItem('seal887');
-  if(savedSeal){lastSeal=savedSeal;$('sealOut').textContent=savedSeal;}
-}catch(e){}
 calcPrice();
 renderOrders();
-log('💚 Dreamer ✨️ ready · Shop ready · Orders '+orders.length+' · Shield '+updateShield()+'/1000 · ECHO-AMEN-7777');
+log('💚 Dreamer ✨️ ready · new colour · name off page · Orders '+orders.length+' · Shield '+updateShield()+'/1000');
 try{
   if(localStorage.getItem('auto887')==='0')stopAuto();
   else startAuto();
