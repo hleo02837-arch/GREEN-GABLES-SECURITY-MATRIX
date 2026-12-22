@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,28 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>💚 【entity-KING LEO¦canonical_name=KING LEO】 💚 Green Wolves Shield</title>
 <style>
-:root{--bg:#031503;--card:#0a2a08;--card2:#0f3a0c;--apple:#8db600;--bright:#c8ff00;--pale:#eaffd0;--line:#3f7a1e}
-body.bright{--bg:#1a4d05;--card:#2f6b0a;--card2:#3d850d;--apple:#c8ff00;--bright:#eaff7a;--pale:#f4ffe0;--line:#8db600}
+:root{
+  --bg:#031503; --card:#0a2a08; --card2:#0f3a0c;
+  --apple:#8db600; --bright:#c8ff00; --pale:#eaffd0; --line:#3f7a1e;
+}
+body.bright{
+  --bg:#1a4d05; --card:#2f6b0a; --card2:#3d850d;
+  --apple:#c8ff00; --bright:#eaff7a; --pale:#f4ffe0; --line:#8db600;
+}
 *{box-sizing:border-box}
 body{margin:0;padding:10px;background:var(--bg);color:var(--pale);font-family:Arial,Helvetica,sans-serif}
 main{max-width:560px;margin:0 auto}
 .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
 .center{text-align:center}
 h1{color:var(--bright);font-size:clamp(38px,11vw,64px);margin:4px 0}
-h2{margin:4px 0 8px} h3{color:var(--bright);margin:4px 0}
+h2{color:var(--pale);margin:4px 0 8px}
 .bigEmoji{font-size:52px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{background:transparent;border:2px solid var(--apple);color:var(--pale);border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer;min-height:44px}
 .pill.on,.pill:active{background:var(--apple);color:#062b02}
-.product{background:var(--card2);border:2px solid var(--apple);border-radius:16px;padding:14px;margin:10px 0}
-.payPrice{color:var(--bright);font-size:20px}
-.buyBtn{width:100%;font-size:18px}
-.lites{display:flex;justify-content:center;gap:8px;margin:14px 0}
-.lites i{width:24px;height:24px;border-radius:50%;background:#143d0b;border:2px solid var(--apple)}
-.lites i.on{background:var(--bright);box-shadow:0 0 18px var(--bright)}
-#lampEmoji{font-size:64px;display:inline-block}
-#lampEmoji.flashLamp{animation:lampFlash .35s 6 alternate}
-@keyframes lampFlash{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.18);filter:brightness(2)}}
 #counter{color:var(--bright);font-size:clamp(48px,14vw,78px);font-weight:900;text-align:center;margin:8px 0}
 .barWrap{height:22px;background:#123d0b;border-radius:999px;overflow:hidden;margin:12px 0}
 #bar{height:100%;width:100%;background:linear-gradient(90deg,var(--apple),var(--bright));transition:width .5s}
@@ -60,13 +58,11 @@ button:focus-visible{outline:3px solid var(--bright)}
   <div class="bigEmoji">💚 🏆 💚</div>
   <h1>💚 【entity-KING LEO¦canonical_name=KING LEO】 💚</h1>
   <p><strong>THE-KING-LEO 💚 Leo Hall 💚 HIGH 【entity-KING LEO¦canonical_name=KING LEO】 BRIAN HALL</strong></p>
-  <p><strong>💚 MAKE CANADA THE SAFEST PLACE TO LIVE 💚</strong></p>
+  <p><strong>💚 MAKE 【entity-CANADA¦canonical_name=Canada】 THE SAFEST PLACE TO LIVE 💚</strong></p>
   <p>Now: <span id="clock">loading</span> · ECHO-AMEN</p>
+
   <div class="pills">
     <button type="button" class="pill on" id="putnamBtn">🐺💚 PUTNAM ONTARIO GREEN WOLVES SHIELD</button>
-    <button type="button" class="pill on" id="godBtn">💚 GOD MODE 1-9-7-7</button>
-    <button type="button" class="pill on" id="shopBtn">💚 SHOP · 75% OFF</button>
-    <button type="button" class="pill" id="shareBtn">💚 SHARE SHOP</button>
     <button type="button" class="pill" id="layerBtn">1000-LAYER QUANTUM MESH WiFi · WPA3</button>
     <button type="button" class="pill" id="quantumBtn">QUANTUM HYBRID TECHNOLOGY</button>
     <button type="button" class="pill on" id="priceBtn">🌍 75% OFF · REPOSITORY OF LIFE WORK</button>
@@ -81,68 +77,20 @@ button:focus-visible{outline:3px solid var(--bright)}
   </div>
 </section>
 
-<section class="card center" id="godCard">
-  <h2>💚 GOD MODE 1-9-7-7 💚</h2>
-  <p><strong>MASTER FINAL SEAL 🦭 · CANADA 🇨🇦 MARK LIVE · 88.7 FM</strong></p>
-  <div id="lampEmoji">🔦</div>
-  <div class="lites" id="lites"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p id="autoStatus">💚 Auto green lites starting...</p>
-  <button type="button" class="big" id="godModeBtn">💚 ACTIVATE GOD MODE 1-9-7-7 💚</button>
-  <div class="out" id="lampOut">🔦 Lamp code ready. Press LAMP CODE.</div>
-  <button type="button" class="action" id="lampBtn">🔦 LAMP CODE · KEYS INTO ONE CODE</button>
-  <button type="button" class="action" id="copyLampBtn">💚 Copy Lamp Code</button>
-  <div class="out" id="sealOut">🦭 MASTER FINAL SEAL ready.</div>
-  <button type="button" class="action" id="sealBtn">🦭 MASTER FINAL SEAL</button>
-  <button type="button" class="action" id="copySealBtn">💚 Copy Seal</button>
-  <button type="button" class="action" id="canadaBtn">🇨🇦 MARK CANADA LIVE</button>
-  <button type="button" class="action" id="christmasBtn">🎄💚 CHRISTMAS PERFORMANCE</button>
-  <div class="out" id="socketOut">0x86C1 socket not checked yet.</div>
-  <button type="button" class="action" id="socketBtn">🔐 CHECK 0x86C1 SOCKET</button>
-  <button type="button" class="action" id="autoBtn">💚 AUTO GREEN LITES EVERY 1 MINUTE: ON</button>
-</section>
-
-<section class="card" id="shopCard">
-  <h2 class="center">💚 SHOP · 75% OFF 💚</h2>
-  <p class="center">Tap BUY. Price and payment fill in automatically.<br>Delivery after proof email is verified.</p>
-  <article class="product">
-    <h3>🐺💚 Green Wolves Shield Setup</h3>
-    <p>WPA3 checklist, passphrase help, and 1000-layer shield setup.</p>
-    <p><s>$100 CAD</s> &nbsp;<strong class="payPrice">Pay $25 CAD</strong></p>
-    <button type="button" class="action buyBtn" data-price="100" data-item="Green Wolves Shield Setup">💚 BUY · $25</button>
-  </article>
-  <article class="product">
-    <h3>🔑 Vault 88.7 License</h3>
-    <p>Vault 88.7 access pack with 10#3#10 key setup.</p>
-    <p><s>$200 CAD</s> &nbsp;<strong class="payPrice">Pay $50 CAD</strong></p>
-    <button type="button" class="action buyBtn" data-price="200" data-item="Vault 88.7 License">💚 BUY · $50</button>
-  </article>
-  <article class="product">
-    <h3>💚 Quantum Hybrid Key Pack</h3>
-    <p>Quantum Hybrid key pack with SHA-256 fingerprint.</p>
-    <p><s>$80 CAD</s> &nbsp;<strong class="payPrice">Pay $20 CAD</strong></p>
-    <button type="button" class="action buyBtn" data-price="80" data-item="Quantum Hybrid Key Pack">💚 BUY · $20</button>
-  </article>
-  <article class="product">
-    <h3>💚 Repository of Life Work</h3>
-    <p>Full Repository of Life Work access at 75% OFF.</p>
-    <p><s>$400 CAD</s> &nbsp;<strong class="payPrice">Pay $100 CAD</strong></p>
-    <button type="button" class="action buyBtn" data-price="400" data-item="Repository of Life Work">💚 BUY · $100</button>
-  </article>
-  <button type="button" class="action buyBtn" id="customBtn">💚 CUSTOM AMOUNT</button>
-  <button type="button" class="action buyBtn" id="shareShopBtn">💚 SHARE SHOP LINK</button>
-</section>
-
 <section class="card" id="shieldCard">
   <h2 class="center">💚 PUTNAM ONTARIO GREEN WOLVES SHIELD 🐺💚</h2>
   <p class="center"><strong>MAXIMUM 1000-LAYER QUANTUM MESH WiFi WITH WPA3 · FULLY ENGAGED · IN FIRST PLACE</strong></p>
   <div id="counter">1000/1000</div>
   <p class="center" id="shieldStatus">LAYER SHIELD · 100% · SHIELD 100% HARDENED 💚</p>
   <div class="barWrap"><div id="bar"></div></div>
-  <button type="button" class="big" id="hardenBtn">💚🐺 SHIELD HARDENED 💚<br>💚 CANADA SAFEST PLACE TO LIVE · ECHO-AMEN-7777</button>
+
+  <button type="button" class="big" id="hardenBtn">💚🐺 SHIELD HARDENED 💚<br>💚 【entity-CANADA¦canonical_name=Canada】 SAFEST PLACE TO LIVE · ECHO-AMEN-7777</button>
+
   <div class="keys" id="keysRow"><span>🔑</span><span>🗝️</span><span>🔐</span><span>🔟</span><span>#️⃣</span><span>3️⃣</span><span>🔑</span><span>🗝️</span><span>🔐</span><span>🔟</span><span>#️⃣</span><span>3️⃣</span></div>
   <p class="center"><strong>QUICKLY START KEYS TURNING</strong> 🔑 🗝️ 🔐 🔟 #️⃣ 3️⃣</p>
   <p class="center out" id="keyCode">KEY CODE READY 💚</p>
   <button type="button" class="action" id="startKeysBtn">🔑 QUICKLY START KEYS</button>
+
   <div id="checklist">
     <button type="button" class="check on" data-label="WPA3 only mode on the router 🔐" data-tip="Router settings: WiFi security = WPA3 only, not WPA2/WPA3 mixed.">✓ WPA3 only mode on the router 🔐</button>
     <button type="button" class="check on" id="checkPass" data-label="Long unique WiFi passphrase 🔑" data-tip="Use the generated passphrase below. Do not reuse it anywhere else.">✓ Long unique WiFi passphrase 🔑</button>
@@ -170,6 +118,7 @@ button:focus-visible{outline:3px solid var(--bright)}
   <div class="out" id="priceOut"></div>
   <button type="button" class="action" id="calcPriceBtn">💚 Calculate 75% OFF</button>
   <button type="button" class="action" id="copyPriceBtn">💚 Copy Offer</button>
+
   <h2>💚 PAY · Interac e-Transfer</h2>
   <label>Buyer name</label>
   <input id="buyerInput" type="text" placeholder="Buyer name">
@@ -222,399 +171,294 @@ const $ = id => document.getElementById(id);
 const PAY_EMAIL = 'leorooflife8@gmail.com';
 const VERIFY_EMAIL = 'hleo02837@gmail.com';
 const checks = [...document.querySelectorAll('.check')];
-let audioCtx=null, radioOn=false, radioTimer=null, radioStep=0;
-let keysOn=false, keysTimer=null, scanning=false;
-let autoOn=false, autoTimer=null, autoNext=0;
-let lastQuantum='', lastPass='', lastOffer='', lastLampCode='', lastSeal='';
-let lastFullAmount=100, lastPayAmount=25, lastPayment='', lastProof='';
+let audioCtx = null, radioOn = false, radioTimer = null, radioStep = 0;
+let keysOn = false, keysTimer = null, scanning = false;
+let lastQuantum = '', lastPass = '', lastOffer = '';
+let lastFullAmount = 100, lastPayAmount = 25, lastPayment = '', lastProof = '';
 
 function log(msg){
-  $('log').textContent += '['+new Date().toLocaleTimeString()+'] '+msg+'\n';
+  const time = new Date().toLocaleTimeString();
+  $('log').textContent += '[' + time + '] ' + msg + '\n';
   $('log').scrollTop = $('log').scrollHeight;
 }
 function buzz(){ if(navigator.vibrate) navigator.vibrate(35); }
-async function copyText(text,label){
+async function copyText(text, label){
   try{ await navigator.clipboard.writeText(text); }
   catch(e){
     const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t);
     t.select(); document.execCommand('copy'); t.remove();
   }
-  log('💚 Copied: '+label);
+  log('💚 Copied: ' + label);
 }
 function audio(){
-  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended') audioCtx.resume();
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
-function tone(freq,delay=0,dur=.18,type='sine',vol=.15){
+function tone(freq, delay=0, dur=.18, type='sine', vol=.15){
   try{
-    const a=audio(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
-    o.type=type;o.frequency.value=freq;
+    const a=audio(), o=a.createOscillator(), g=a.createGain(), t=a.currentTime+delay;
+    o.type=type; o.frequency.value=freq;
     g.gain.setValueAtTime(vol,t);
     g.gain.exponentialRampToValueAtTime(.001,t+dur);
-    o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur);
   }catch(e){}
 }
 function openPanel(id){
-  ['quantumPanel','pricePanel','passPanel','vaultPanel','radioPanel'].forEach(p=>{if(p!==id)$(p).classList.add('hidden');});
+  ['quantumPanel','pricePanel','passPanel','vaultPanel','radioPanel'].forEach(p=>{
+    if(p!==id) $(p).classList.add('hidden');
+  });
   $(id).classList.remove('hidden');
-  $(id).scrollIntoView({behavior:'smooth',block:'center'});
+  $(id).scrollIntoView({behavior:'smooth', block:'center'});
 }
 function renderCheck(btn){
-  const on=btn.classList.contains('on');
-  btn.classList.toggle('off',!on);
-  btn.textContent=(on?'✓ ':'○ ')+btn.dataset.label;
-  btn.setAttribute('aria-pressed',on);
+  const on = btn.classList.contains('on');
+  btn.classList.toggle('off', !on);
+  btn.textContent = (on ? '✓ ' : '○ ') + btn.dataset.label;
+  btn.setAttribute('aria-pressed', on);
 }
 function updateShield(){
-  const n=checks.filter(b=>b.classList.contains('on')).length;
-  const score=n*125;
-  $('counter').textContent=score+'/1000';
-  $('bar').style.width=(score/10)+'%';
-  $('shieldPill').textContent='SHIELD: '+(score/10)+'%';
-  $('shieldStatus').textContent=score===1000
-    ?'LAYER SHIELD · 100% · SHIELD 100% HARDENED 💚'
-    :'LAYER SHIELD · '+(score/10)+'% · '+(8-n)+' CHECKS LEFT 💚';
+  const n = checks.filter(b=>b.classList.contains('on')).length;
+  const score = n * 125;
+  $('counter').textContent = score + '/1000';
+  $('bar').style.width = (score/10) + '%';
+  $('shieldPill').textContent = 'SHIELD: ' + (score/10) + '%';
+  $('shieldStatus').textContent = score===1000
+    ? 'LAYER SHIELD · 100% · SHIELD 100% HARDENED 💚'
+    : 'LAYER SHIELD · ' + (score/10) + '% · ' + (8-n) + ' CHECKS LEFT 💚';
   return score;
 }
-function randInt(max){return crypto.getRandomValues(new Uint32Array(1))[0]%max;}
-function pulseLites(){
-  const dots=[...document.querySelectorAll('#lites i')];
-  dots.forEach((d,i)=>{
-    setTimeout(()=>d.classList.add('on'),i*110);
-    setTimeout(()=>d.classList.remove('on'),900+i*110);
-  });
-}
+function randInt(max){ return crypto.getRandomValues(new Uint32Array(1))[0] % max; }
+
 function tickClock(){
-  const d=new Date(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const d=new Date();
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const pad=n=>String(n).padStart(2,'0');
-  $('clock').textContent=days[d.getDay()]+', '+pad(d.getDate())+' '+months[d.getMonth()]+' '+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-  if(autoOn && $('autoStatus')){
-    const s=Math.max(0,Math.ceil((autoNext-Date.now())/1000));
-    $('autoStatus').textContent='💚 AUTO GREEN LITES ON · next pulse in '+s+'s · ECHO-AMEN-7777';
-  }
+  $('clock').textContent = days[d.getDay()]+', '+pad(d.getDate())+' '+months[d.getMonth()]+' '+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
 }
-setInterval(tickClock,1000);tickClock();
+setInterval(tickClock,1000); tickClock();
 
 checks.forEach(btn=>{
   renderCheck(btn);
-  btn.addEventListener('click',()=>{
-    btn.classList.toggle('on');renderCheck(btn);buzz();tone(btn.classList.contains('on')?880:440,0,.12);
-    log((btn.classList.contains('on')?'✓ ON: ':'○ OFF: ')+btn.dataset.label+' · Shield '+updateShield()+'/1000');
-    log('💚 '+btn.dataset.tip);
-    if(btn.id==='checkPass'&&btn.classList.contains('on'))generatePassphrase();
+  btn.addEventListener('click', ()=>{
+    btn.classList.toggle('on'); renderCheck(btn); buzz(); tone(btn.classList.contains('on')?880:440,0,.12);
+    const score = updateShield();
+    log((btn.classList.contains('on')?'✓ ON: ':'○ OFF: ') + btn.dataset.label + ' · Shield ' + score + '/1000');
+    log('💚 ' + btn.dataset.tip);
+    if(btn.id==='checkPass' && btn.classList.contains('on')) generatePassphrase();
   });
 });
 updateShield();
 
-function generateLampCode(){
-  const bytes=crypto.getRandomValues(new Uint8Array(4));
-  const hex=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-  lastLampCode='🔦 LAMP-1-9-7-7-10#3#10-88.7-'+hex+'-ECHO-AMEN-7777';
-  $('lampOut').textContent=lastLampCode;
-  $('lampEmoji').classList.remove('flashLamp');void $('lampEmoji').offsetWidth;$('lampEmoji').classList.add('flashLamp');
-  pulseLites();[697,852,770,770,1318].forEach((f,i)=>tone(f,i*.13,.16,'square',.05));
-  log('🔦 Lamp keys turned into ONE code: '+lastLampCode);
-  return lastLampCode;
-}
-async function generateSeal(){
-  if(!lastLampCode)generateLampCode();
-  const stamp=new Date().toLocaleString();
-  const raw=['KING LEO','MASTER FINAL SEAL','GOD MODE 1-9-7-7','Shield '+updateShield()+'/1000',lastLampCode,'CANADA MARK LIVE',stamp,'ECHO-AMEN-7777'].join('|');
-  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
-  const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-  const grouped=hex.slice(0,32).match(/.{4}/g).join('-');
-  lastSeal='🦭 MASTER FINAL SEAL 💚\nSEAL: '+grouped+'\nShield: '+updateShield()+'/1000\nLamp: '+lastLampCode+'\n🇨🇦 CANADA MARK LIVE · '+stamp+'\nGOD MODE 1-9-7-7 · ECHO-AMEN-7777';
-  $('sealOut').textContent=lastSeal;
-  try{localStorage.setItem('seal887',lastSeal);}catch(e){}
-  pulseLites();log('🦭 MASTER FINAL SEAL LIVE: '+grouped);
-  return lastSeal;
-}
-async function checkSocket(source){
-  $('socketOut').textContent='🔐 Checking 0x86C1 socket...';
-  try{
-    const ctrl=new AbortController();
-    const timer=setTimeout(()=>ctrl.abort(),2500);
-    const r=await fetch('status',{cache:'no-store',signal:ctrl.signal});
-    clearTimeout(timer);
-    if(!r.ok)throw new Error('not ok');
-    const data=await r.json();
-    $('socketOut').textContent='💚 0x86C1 ACTIVE SOCKET LISTENER\nPort: '+data.port+' · Socket: '+data.socket+'\n'+data.echo+' · '+data.time;
-    log('💚 0x86C1 ACTIVE listening socket · port '+data.port+' · '+source);
-    return true;
-  }catch(e){
-    $('socketOut').textContent='💚 Green lites online in this browser.\nSocket server is not connected here.\nRun: sudo python3 server.py\nThen open: http://localhost:34497';
-    log('💚 Green lites online · 0x86C1 server not connected here · '+source);
-    return false;
-  }
-}
-async function runAuto(){
-  autoNext=Date.now()+60000;
-  pulseLites();
-  log('💚 AUTO GREEN LITES ONLINE · Shield '+updateShield()+'/1000 · 88.7 FM · ECHO-AMEN-7777');
-  const active=await checkSocket('auto-repeat 1 minute');
-  if(active){
-    try{
-      await fetch('log',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({time:new Date().toISOString(),shield:updateShield(),echo:'ECHO-AMEN-7777'})});
-      log('💚 Active data log saved by server.py');
-    }catch(e){}
-  }
-}
-function startAuto(){
-  if(autoTimer)return;
-  autoOn=true;
-  $('autoBtn').textContent='💚 AUTO GREEN LITES EVERY 1 MINUTE: ON';
-  try{localStorage.setItem('auto887','1');}catch(e){}
-  runAuto();
-  autoTimer=setInterval(runAuto,60000);
-}
-function stopAuto(){
-  autoOn=false;clearInterval(autoTimer);autoTimer=null;
-  $('autoBtn').textContent='💚 AUTO GREEN LITES EVERY 1 MINUTE: OFF';
-  $('autoStatus').textContent='💚 Auto green lites OFF. Press the button to turn ON.';
-  try{localStorage.setItem('auto887','0');}catch(e){}
-  log('💚 Auto green lites OFF');
-}
-$('autoBtn').addEventListener('click',()=>{buzz();autoOn?stopAuto():startAuto();});
-$('socketBtn').addEventListener('click',()=>{buzz();checkSocket('manual check');});
-$('lampBtn').addEventListener('click',()=>{buzz();generateLampCode();});
-$('copyLampBtn').addEventListener('click',()=>{if(!lastLampCode)generateLampCode();copyText(lastLampCode,'Lamp code');});
-$('sealBtn').addEventListener('click',async()=>{buzz();await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
-$('copySealBtn').addEventListener('click',async()=>{if(!lastSeal)await generateSeal();copyText(lastSeal,'MASTER FINAL SEAL');});
-$('canadaBtn').addEventListener('click',()=>{
-  buzz();pulseLites();tone(659,0,.2);tone(880,.18,.25);
-  const mark='🇨🇦 CANADA MARK LIVE 💚 KING LEO · '+new Date().toLocaleString()+' · Shield '+updateShield()+'/1000 · ECHO-AMEN-7777';
-  copyText(mark,'Canada Mark');log(mark);
-});
-$('christmasBtn').addEventListener('click',()=>{
-  buzz();log('🎄💚 CHRISTMAS PERFORMANCE · 88.7 FM · ECHO-AMEN-7777');
-  const notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];
-  notes.forEach((f,i)=>setTimeout(()=>{tone(f,0,.24,'triangle',.16);pulseLites();},i*270));
-  setTimeout(()=>log('🎄💚 Christmas Performance complete · LIVE LOVE LAUGH DANCE'),notes.length*270+300);
-});
-$('godBtn').addEventListener('click',()=>{buzz();$('godCard').scrollIntoView({behavior:'smooth'});pulseLites();log('💚 GOD MODE 1-9-7-7 panel opened');});
-$('godModeBtn').addEventListener('click',async()=>{
-  buzz();setBright(true);
-  checks.forEach(b=>{b.classList.add('on');renderCheck(b);});
-  updateShield();
-  if(!keysOn)toggleKeys();
-  generateLampCode();
-  await generateSeal();
-  [697,852,770,770,1046,1318].forEach((f,i)=>tone(f,i*.14,.22));
-  log('💚 GOD MODE 1-9-7-7 ACTIVE · Shield 1000/1000 · MASTER FINAL SEAL LIVE 🦭 · CANADA 🇨🇦');
-});
-
-async function shareShop(){
-  const data={title:'💚 KING LEO 💚 SHOP 75% OFF',
-    text:'💚 KING LEO SHOP · 75% OFF · Green Wolves Shield · Vault 88.7 · ECHO-AMEN-7777',
-    url:location.href};
-  if(navigator.share){
-    try{await navigator.share(data);log('💚 Shop shared');return;}
-    catch(e){log('💚 Share closed');return;}
-  }
-  copyText(data.text+'\n'+data.url,'Shop link');
-}
-$('shareBtn').addEventListener('click',shareShop);
-$('shareShopBtn').addEventListener('click',shareShop);
-
-$('putnamBtn').addEventListener('click',()=>{
-  buzz();tone(420,0,.7,'sine',.12);tone(840,.25,.6,'sine',.10);tone(620,.65,.5,'sine',.10);
+$('putnamBtn').addEventListener('click', ()=>{
+  buzz(); tone(420,0,.7,'sine',.12); tone(840,.25,.6,'sine',.10); tone(620,.65,.5,'sine',.10);
   $('shieldCard').scrollIntoView({behavior:'smooth'});
-  log('🐺💚 PUTNAM ONTARIO GREEN WOLVES SHIELD activated. Shield '+updateShield()+'/1000');
+  log('🐺💚 PUTNAM ONTARIO GREEN WOLVES SHIELD activated. Shield ' + updateShield() + '/1000');
 });
-$('shopBtn').addEventListener('click',()=>{buzz();$('shopCard').scrollIntoView({behavior:'smooth'});log('💚 SHOP opened · 4 products · 75% OFF');});
-$('layerBtn').addEventListener('click',()=>{
-  if(scanning)return;scanning=true;buzz();
-  const target=updateShield();let n=0;
+
+$('layerBtn').addEventListener('click', ()=>{
+  if(scanning) return; scanning=true; buzz();
+  const target = updateShield(); let n=0;
   log('💚 Scanning 1000-LAYER QUANTUM MESH WiFi · WPA3...');
   const iv=setInterval(()=>{
-    n+=25;if(n>target)n=target;
-    $('counter').textContent=n+'/1000';$('bar').style.width=(n/10)+'%';
-    if(n%250===0)log('💚 Layer '+n+' checked');
-    if(n>=target){clearInterval(iv);scanning=false;updateShield();tone(1046,0,.25);log('💚 Scan complete: '+target+'/1000 layers');}
+    n+=25; if(n>target) n=target;
+    $('counter').textContent=n+'/1000'; $('bar').style.width=(n/10)+'%';
+    if(n%250===0) log('💚 Layer ' + n + ' checked');
+    if(n>=target){ clearInterval(iv); scanning=false; updateShield(); tone(1046,0,.25); log('💚 Scan complete: ' + target + '/1000 layers'); }
   },25);
 });
 
 async function generateQuantum(){
-  const bytes=crypto.getRandomValues(new Uint8Array(32));
-  const hex=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
-  const hash=await crypto.subtle.digest('SHA-256',bytes);
-  const fp=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  lastQuantum='KEY: '+hex+'\nSHA-256: '+fp;
-  $('quantumOut').textContent=lastQuantum;
-  log('💚 QUANTUM HYBRID key generated. SHA-256 '+fp.slice(0,16)+'...');
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const hex = [...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  const fp = [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  lastQuantum = 'KEY: ' + hex + '\nSHA-256: ' + fp;
+  $('quantumOut').textContent = lastQuantum;
+  log('💚 QUANTUM HYBRID key generated. SHA-256 ' + fp.slice(0,16) + '...');
 }
-$('quantumBtn').addEventListener('click',()=>{buzz();openPanel('quantumPanel');generateQuantum();});
-$('newQuantumBtn').addEventListener('click',generateQuantum);
-$('copyQuantumBtn').addEventListener('click',()=>copyText(lastQuantum,'Quantum key'));
+$('quantumBtn').addEventListener('click', ()=>{ buzz(); openPanel('quantumPanel'); generateQuantum(); });
+$('newQuantumBtn').addEventListener('click', generateQuantum);
+$('copyQuantumBtn').addEventListener('click', ()=>copyText(lastQuantum,'Quantum key'));
 
 function updatePayment(){
-  const buyer=$('buyerInput').value.trim()||'Buyer';
-  const item=$('itemInput').value.trim()||'Repository of Life Work - 75% OFF';
-  lastPayment='💚 KING LEO 💚 INTERAC PAYMENT\nSend Interac e-Transfer to: '+PAY_EMAIL+
-    '\nAuto-deposit: ON - no security question needed\nAmount: $'+lastPayAmount.toFixed(2)+' CAD'+
-    '\nFull price: $'+lastFullAmount.toFixed(2)+' CAD · 75% OFF'+
-    '\nMessage to include: KING LEO 75% OFF - '+item+' - '+buyer+
-    '\nAfter paying, email proof to: '+VERIFY_EMAIL+'\nECHO-AMEN-7777 💚';
-  lastProof='Hi King Leo 💚\nI paid $'+lastPayAmount.toFixed(2)+' CAD by Interac e-Transfer.\nName: '+buyer+
-    '\nItem: '+item+'\nSent to: '+PAY_EMAIL+'\nDate: '+new Date().toLocaleString()+'\nECHO-AMEN-7777';
-  $('paymentOut').textContent=lastPayment;
+  const buyer = $('buyerInput').value.trim() || 'Buyer';
+  const item = $('itemInput').value.trim() || 'Repository of Life Work - 75% OFF';
+  lastPayment =
+    '💚 KING LEO 💚 INTERAC PAYMENT\n' +
+    'Send Interac e-Transfer to: ' + PAY_EMAIL + '\n' +
+    'Auto-deposit: ON - no security question needed\n' +
+    'Amount: $' + lastPayAmount.toFixed(2) + ' CAD\n' +
+    'Full price: $' + lastFullAmount.toFixed(2) + ' CAD · 75% OFF\n' +
+    'Message to include: KING LEO 75% OFF - ' + item + ' - ' + buyer + '\n' +
+    'After paying, email proof to: ' + VERIFY_EMAIL + '\n' +
+    'ECHO-AMEN-7777 💚';
+  lastProof =
+    'Hi King Leo 💚\n' +
+    'I paid $' + lastPayAmount.toFixed(2) + ' CAD by Interac e-Transfer.\n' +
+    'Name: ' + buyer + '\n' +
+    'Item: ' + item + '\n' +
+    'Sent to: ' + PAY_EMAIL + '\n' +
+    'Date: ' + new Date().toLocaleString() + '\n' +
+    'ECHO-AMEN-7777';
+  $('paymentOut').textContent = lastPayment;
 }
 function calcPrice(){
-  const full=Math.max(0,parseFloat($('priceInput').value)||0);
-  lastFullAmount=full;lastPayAmount=full*.25;
-  lastOffer='💚 75% OFF · REPOSITORY OF LIFE WORK 💚 Full $'+full.toFixed(2)+' · You save $'+(full*.75).toFixed(2)+' · You pay $'+lastPayAmount.toFixed(2)+' · ECHO-AMEN-7777';
-  $('priceOut').textContent=lastOffer;updatePayment();
-  log('🌍 75% OFF calculated: $'+full.toFixed(2)+' → $'+lastPayAmount.toFixed(2));
+  const full = Math.max(0, parseFloat($('priceInput').value)||0);
+  const pay = full * .25, save = full * .75;
+  lastFullAmount = full; lastPayAmount = pay;
+  lastOffer = '💚 75% OFF · REPOSITORY OF LIFE WORK 💚 Full $' + full.toFixed(2) + ' · You save $' + save.toFixed(2) + ' · You pay $' + pay.toFixed(2) + ' · ECHO-AMEN-7777';
+  $('priceOut').textContent = lastOffer;
+  updatePayment();
+  log('🌍 75% OFF calculated: $' + full.toFixed(2) + ' → $' + pay.toFixed(2));
 }
-$('priceBtn').addEventListener('click',()=>{buzz();openPanel('pricePanel');calcPrice();$('priceInput').focus();});
-$('payBtn').addEventListener('click',()=>{buzz();openPanel('pricePanel');calcPrice();$('buyerInput').focus();log('💚 PAY opened: $'+lastPayAmount.toFixed(2)+' CAD');});
-$('calcPriceBtn').addEventListener('click',calcPrice);
-$('priceInput').addEventListener('input',calcPrice);
-$('buyerInput').addEventListener('input',updatePayment);
-$('itemInput').addEventListener('input',updatePayment);
-$('copyPriceBtn').addEventListener('click',()=>copyText(lastOffer,'75% OFF offer'));
-$('copyPayBtn').addEventListener('click',()=>{updatePayment();copyText(lastPayment,'Interac payment instructions');});
-$('copyEmailBtn').addEventListener('click',()=>copyText(PAY_EMAIL,'Payment email'));
-$('copyProofBtn').addEventListener('click',()=>{updatePayment();copyText(lastProof,'I Paid proof message');});
-$('emailProofBtn').addEventListener('click',()=>{
-  updatePayment();buzz();log('📧 Opening mail app to email proof');
-  window.location.href='mailto:'+VERIFY_EMAIL+'?subject='+encodeURIComponent('💚 I PAID · KING LEO · $'+lastPayAmount.toFixed(2))+'&body='+encodeURIComponent(lastProof);
-});
-document.querySelectorAll('.buyBtn[data-price]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    buzz();tone(880,0,.15);tone(1174,.14,.2);
-    $('priceInput').value=btn.dataset.price;
-    $('itemInput').value=btn.dataset.item;
-    openPanel('pricePanel');calcPrice();$('buyerInput').focus();
-    log('💚 BUY selected: '+btn.dataset.item+' · Pay $'+lastPayAmount.toFixed(2)+' CAD');
-  });
-});
-$('customBtn').addEventListener('click',()=>{
-  buzz();$('itemInput').value='Custom Order';openPanel('pricePanel');calcPrice();$('priceInput').focus();
-  log('💚 CUSTOM AMOUNT opened. Type the full price.');
+$('priceBtn').addEventListener('click', ()=>{ buzz(); openPanel('pricePanel'); calcPrice(); $('priceInput').focus(); });
+$('payBtn').addEventListener('click', ()=>{ buzz(); openPanel('pricePanel'); calcPrice(); $('buyerInput').focus(); log('💚 PAY opened: $' + lastPayAmount.toFixed(2) + ' CAD to ' + PAY_EMAIL); });
+$('calcPriceBtn').addEventListener('click', calcPrice);
+$('priceInput').addEventListener('input', calcPrice);
+$('buyerInput').addEventListener('input', updatePayment);
+$('itemInput').addEventListener('input', updatePayment);
+$('copyPriceBtn').addEventListener('click', ()=>copyText(lastOffer,'75% OFF offer'));
+$('copyPayBtn').addEventListener('click', ()=>{ updatePayment(); copyText(lastPayment,'Interac payment instructions'); });
+$('copyEmailBtn').addEventListener('click', ()=>copyText(PAY_EMAIL,'Payment email'));
+$('copyProofBtn').addEventListener('click', ()=>{ updatePayment(); copyText(lastProof,'I Paid proof message'); });
+$('emailProofBtn').addEventListener('click', ()=>{
+  updatePayment(); buzz();
+  log('📧 Opening mail app to email proof to ' + VERIFY_EMAIL);
+  window.location.href = 'mailto:' + VERIFY_EMAIL +
+    '?subject=' + encodeURIComponent('💚 I PAID · KING LEO · $' + lastPayAmount.toFixed(2)) +
+    '&body=' + encodeURIComponent(lastProof);
 });
 
-$('echoBtn').addEventListener('click',()=>{
-  buzz();pulseLites();
-  $('mainCard').classList.remove('flash');void $('mainCard').offsetWidth;$('mainCard').classList.add('flash');
+$('echoBtn').addEventListener('click', ()=>{
+  buzz(); $('mainCard').classList.remove('flash'); void $('mainCard').offsetWidth; $('mainCard').classList.add('flash');
   [659,784,988,1318].forEach((f,i)=>tone(f,i*.14,.2));
   if('speechSynthesis' in window){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance('Echo Amen 7777. Live love laugh dance. Canada safest place to live.');
-    u.rate=.92;speechSynthesis.speak(u);
+    u.rate=.92; speechSynthesis.speak(u);
   }
   copyText('ECHO-AMEN-7777','ECHO-AMEN-7777');
   log('💚 ECHO-AMEN-7777 spoken, flashed, and copied');
 });
-$('pinBtn').addEventListener('click',()=>{
-  buzz();[697,852,770,770].forEach((f,i)=>tone(f,i*.18,.16,'square',.06));
-  openPanel('vaultPanel');$('pinInput').value='1977';
-  log('🔑 1-9-7-7 tones played and PIN filled in Vault 88.7.');
+
+$('pinBtn').addEventListener('click', ()=>{
+  buzz(); [697,852,770,770].forEach((f,i)=>tone(f,i*.18,.16,'square',.06));
+  openPanel('vaultPanel'); $('pinInput').value='1977';
+  log('🔑 1-9-7-7 tones played and PIN filled in Vault 88.7. Press Unlock Vault.');
 });
+
 function toggleKeys(){
-  keysOn=!keysOn;buzz();
+  keysOn=!keysOn; buzz();
   $('keysRow').classList.toggle('spin',keysOn);
-  $('startKeysBtn').textContent=keysOn?'🔐 STOP KEYS':'🔑 QUICKLY START KEYS';
+  $('startKeysBtn').textContent = keysOn ? '🔐 STOP KEYS' : '🔑 QUICKLY START KEYS';
   if(keysOn){
     const make=()=>{
-      const code='KEY-10#3#10-'+String(randInt(9000)+1000)+'-88.7-💚';
-      $('keyCode').textContent=code;tone(1200+randInt(600),0,.06,'square',.04);
-      log('🔑 Keys turning: '+code);
+      const code='KEY-10#3#10-' + String(randInt(9000)+1000) + '-88.7-💚';
+      $('keyCode').textContent=code; tone(1200+randInt(600),0,.06,'square',.04);
+      log('🔑 Keys turning: ' + code);
     };
-    make();keysTimer=setInterval(make,887);
-  }else{clearInterval(keysTimer);log('🔐 Keys stopped. Last code: '+$('keyCode').textContent);}
+    make(); keysTimer=setInterval(make,887);
+  }else{
+    clearInterval(keysTimer); log('🔐 Keys stopped. Last code: ' + $('keyCode').textContent);
+  }
 }
-$('keysBtn').addEventListener('click',()=>{copyText('10#3#10','10#3#10');if(!keysOn)toggleKeys();$('shieldCard').scrollIntoView({behavior:'smooth'});});
-$('startKeysBtn').addEventListener('click',toggleKeys);
-$('shieldPill').addEventListener('click',()=>{
-  buzz();$('shieldCard').scrollIntoView({behavior:'smooth'});
-  log('💚 '+$('shieldPill').textContent+' · '+updateShield()+'/1000 layers on');
+$('keysBtn').addEventListener('click', ()=>{ copyText('10#3#10','10#3#10'); if(!keysOn) toggleKeys(); $('shieldCard').scrollIntoView({behavior:'smooth'}); });
+$('startKeysBtn').addEventListener('click', toggleKeys);
+
+$('shieldPill').addEventListener('click', ()=>{
+  buzz(); $('shieldCard').scrollIntoView({behavior:'smooth'});
+  log('💚 ' + $('shieldPill').textContent + ' · ' + updateShield() + '/1000 layers on');
 });
-function setBright(on,save=true){
+
+function setBright(on, save=true){
   document.body.classList.toggle('bright',on);
   $('brightBtn').classList.toggle('on',on);
   $('brightBtn').textContent='ECMVER 940000LITE brightest green lites mode: '+(on?'ON 💚':'OFF');
-  if(save)try{localStorage.setItem('bright887',on?'1':'0');}catch(e){}
+  if(save) try{ localStorage.setItem('bright887', on?'1':'0'); }catch(e){}
 }
-$('brightBtn').addEventListener('click',()=>{
-  const on=!document.body.classList.contains('bright');setBright(on);buzz();tone(on?1318:659,0,.2);
+$('brightBtn').addEventListener('click', ()=>{
+  const on=!document.body.classList.contains('bright'); setBright(on); buzz(); tone(on?1318:659,0,.2);
   log('💚 ECMVER 940000LITE brightest green lites mode '+(on?'ON':'OFF'));
 });
-try{setBright(localStorage.getItem('bright887')==='1',false);}catch(e){setBright(false,false);}
+try{ setBright(localStorage.getItem('bright887')==='1', false); }catch(e){ setBright(false,false); }
 
-$('vaultBtn').addEventListener('click',()=>{
+$('vaultBtn').addEventListener('click', ()=>{
   buzz();
-  if($('vaultPanel').classList.contains('hidden')){openPanel('vaultPanel');log('💚 Vault 88.7 opened. Enter PIN.');}
-  else{$('vaultPanel').classList.add('hidden');log('🔐 Vault 88.7 panel closed.');}
+  if($('vaultPanel').classList.contains('hidden')){ openPanel('vaultPanel'); log('💚 Vault 88.7 opened. Enter PIN.'); }
+  else{ $('vaultPanel').classList.add('hidden'); log('🔐 Vault 88.7 panel closed.'); }
 });
-$('unlockBtn').addEventListener('click',()=>{
+$('unlockBtn').addEventListener('click', ()=>{
   const pin=$('pinInput').value.trim();
-  if(pin==='1977'||pin==='10#3#10'){
+  if(pin==='1977' || pin==='10#3#10'){
     $('vaultInner').classList.remove('hidden');
-    try{$('noteInput').value=localStorage.getItem('vault887note')||'';}catch(e){}
-    tone(880,0,.15);tone(1174,.15,.2);log('💚 Vault 88.7 UNLOCKED');
-  }else{tone(220,0,.3,'square',.06);log('🔐 Wrong PIN. Try 1977 or 10#3#10');}
+    try{ $('noteInput').value=localStorage.getItem('vault887note')||''; }catch(e){}
+    tone(880,0,.15); tone(1174,.15,.2); log('💚 Vault 88.7 UNLOCKED');
+  }else{ tone(220,0,.3,'square',.06); log('🔐 Wrong PIN. Try 1977 or 10#3#10'); }
 });
-$('saveNoteBtn').addEventListener('click',()=>{try{localStorage.setItem('vault887note',$('noteInput').value);}catch(e){}log('💾 Vault note saved');});
-$('clearNoteBtn').addEventListener('click',()=>{$('noteInput').value='';try{localStorage.removeItem('vault887note');}catch(e){}log('💚 Vault note cleared');});
-$('lockBtn').addEventListener('click',()=>{$('vaultInner').classList.add('hidden');$('pinInput').value='';log('🔐 Vault 88.7 LOCKED');});
+$('saveNoteBtn').addEventListener('click', ()=>{
+  try{ localStorage.setItem('vault887note',$('noteInput').value); }catch(e){}
+  log('💾 Vault note saved on this device');
+});
+$('clearNoteBtn').addEventListener('click', ()=>{
+  $('noteInput').value=''; try{ localStorage.removeItem('vault887note'); }catch(e){}
+  log('💚 Vault note cleared');
+});
+$('lockBtn').addEventListener('click', ()=>{
+  $('vaultInner').classList.add('hidden'); $('pinInput').value=''; log('🔐 Vault 88.7 LOCKED');
+});
 
-$('radioBtn').addEventListener('click',()=>{
-  buzz();openPanel('radioPanel');radioOn=!radioOn;
+$('radioBtn').addEventListener('click', ()=>{
+  buzz(); openPanel('radioPanel'); radioOn=!radioOn;
   $('bars').classList.toggle('playing',radioOn);
-  $('radioBtn').textContent=radioOn?'📻 88.7 FM PLAYING · PRESS TO STOP':'📻 LIVE LOVE LAUGH DANCE · 88.7 FM';
-  $('radioStatus').textContent=radioOn?'💚 88.7 FM PLAYING · LIVE LOVE LAUGH DANCE':'88.7 FM stopped 💚';
+  $('radioBtn').textContent = radioOn ? '📻 88.7 FM PLAYING · PRESS TO STOP' : '📻 LIVE LOVE LAUGH DANCE · 88.7 FM';
+  $('radioStatus').textContent = radioOn ? '💚 88.7 FM PLAYING · LIVE LOVE LAUGH DANCE' : '88.7 FM stopped 💚';
   if(radioOn){
     audio();
     const bass=[55,0,55,0,65.41,0,55,0,49,0,49,0,73.42,0,82.41,0];
     radioTimer=setInterval(()=>{
       const s=radioStep%16;
-      if(s%4===0)tone(90,0,.16,'sine',.28);
-      if(bass[s])tone(bass[s],0,.22,'triangle',.22);
-      if(s%2===1)tone(6500,0,.03,'square',.025);
+      if(s%4===0) tone(90,0,.16,'sine',.28);
+      if(bass[s]) tone(bass[s],0,.22,'triangle',.22);
+      if(s%2===1) tone(6500,0,.03,'square',.025);
       radioStep++;
     },240);
     log('📻 88.7 FM dance beat PLAYING');
-  }else{clearInterval(radioTimer);log('📻 88.7 FM stopped');}
+  }else{ clearInterval(radioTimer); log('📻 88.7 FM stopped'); }
 });
-$('hardenBtn').addEventListener('click',()=>{
-  buzz();log('💚 SHIELD HARDENING started...');let i=0;
+
+$('hardenBtn').addEventListener('click', ()=>{
+  buzz(); log('💚 SHIELD HARDENING started...');
+  let i=0;
   const iv=setInterval(()=>{
     if(i<checks.length){
-      checks[i].classList.add('on');renderCheck(checks[i]);updateShield();
-      log('✓ '+checks[i].dataset.label);tone(700+i*60,0,.1);i++;
+      checks[i].classList.add('on'); renderCheck(checks[i]); updateShield();
+      log('✓ ' + checks[i].dataset.label); tone(700+i*60,0,.1); i++;
     }else{
-      clearInterval(iv);updateShield();pulseLites();
+      clearInterval(iv); updateShield();
       [659,880,1046,1318].forEach((f,j)=>tone(f,j*.13,.25));
       log('💚 SHIELD HARDENED 1000/1000 · CANADA SAFEST PLACE TO LIVE · ECHO-AMEN-7777');
     }
   },180);
 });
+
 function generatePassphrase(){
   const words=['Green','Wolf','Canada','Crown','Vault','Echo','Maple','Shield','Dance','Love','Laugh','Live','King','Ontario','Putnam','River','Forest','Apple','Lite','Amen'];
-  lastPass=[0,0,0,0].map(()=>words[randInt(words.length)]).join('-')+'-'+(randInt(9000)+1000)+'-88.7!#💚';
+  const picked=[0,0,0,0].map(()=>words[randInt(words.length)]);
+  lastPass = picked.join('-') + '-' + (randInt(9000)+1000) + '-88.7!#💚';
   openPanel('passPanel');
-  $('passOut').textContent=lastPass+'  ('+lastPass.length+' characters)';
-  log('🔑 New long unique WiFi passphrase generated: '+lastPass);
+  $('passOut').textContent = lastPass + '  (' + lastPass.length + ' characters)';
+  log('🔑 New long unique WiFi passphrase generated: ' + lastPass);
 }
-$('newPassBtn').addEventListener('click',generatePassphrase);
-$('copyPassBtn').addEventListener('click',()=>copyText(lastPass,'WiFi passphrase'));
-$('copyLogBtn').addEventListener('click',()=>copyText($('log').textContent,'Live log'));
-$('clearLogBtn').addEventListener('click',()=>{$('log').textContent='';log('💚 Log cleared. All buttons still wired.');});
+$('newPassBtn').addEventListener('click', generatePassphrase);
+$('copyPassBtn').addEventListener('click', ()=>copyText(lastPass,'WiFi passphrase'));
 
-try{
-  const savedSeal=localStorage.getItem('seal887');
-  if(savedSeal){lastSeal=savedSeal;$('sealOut').textContent=savedSeal;}
-}catch(e){}
+$('copyLogBtn').addEventListener('click', ()=>copyText($('log').textContent,'Live log'));
+$('clearLogBtn').addEventListener('click', ()=>{ $('log').textContent=''; log('💚 Log cleared. All buttons still wired.'); });
+
 calcPrice();
-log('💚 GOD MODE ready · Shop ready · Shield '+updateShield()+'/1000 · ECHO-AMEN-7777');
-try{
-  if(localStorage.getItem('auto887')==='0'){stopAuto();}
-  else{startAuto();}
-}catch(e){startAuto();}
+log('💚 All buttons wired. Payment ready: $' + lastPayAmount.toFixed(2) + ' CAD · Shield ' + updateShield() + '/1000 · ECHO-AMEN-7777');
 </script>
 </body>
 </html>
