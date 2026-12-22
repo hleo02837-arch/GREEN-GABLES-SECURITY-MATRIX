@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>💚 KING LEO 💚 Green Wolves Shield</title>
+<title>💚 【entity-KING LEO¦canonical_name=KING LEO】 💚 Green Wolves Shield</title>
 <style>
 :root{
   --bg:#031503; --card:#0a2a08; --card2:#0f3a0c;
@@ -38,7 +38,7 @@ h2{color:var(--pale);margin:4px 0 8px}
 .panel{background:var(--card2);border:2px solid var(--apple);border-radius:16px;padding:14px;margin:0 0 14px}
 .hidden{display:none}
 input,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--apple);background:#062b02;color:var(--pale);font-size:16px;margin:6px 0}
-.out{word-break:break-all;background:#062b02;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;margin:8px 0}
+.out{word-break:break-word;white-space:pre-wrap;background:#062b02;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;margin:8px 0}
 .action{background:var(--apple);color:#062b02;border:0;border-radius:12px;padding:13px 16px;font-weight:900;cursor:pointer;margin:5px 4px 5px 0;min-height:46px}
 .bars{display:flex;gap:4px;align-items:flex-end;height:46px;margin:10px 0}
 .bars i{flex:1;background:var(--bright);height:10px;border-radius:4px}
@@ -55,8 +55,8 @@ button:focus-visible{outline:3px solid var(--bright)}
 
 <section class="card center" id="mainCard">
   <div class="bigEmoji">💚 🏆 💚</div>
-  <h1>💚 KING LEO 💚</h1>
-  <p><strong>THE-KING-LEO 💚 Leo Hall 💚 HIGH KING LEO BRIAN HALL</strong></p>
+  <h1>💚 【entity-KING LEO¦canonical_name=KING LEO】 💚</h1>
+  <p><strong>THE-KING-LEO 💚 Leo Hall 💚 HIGH 【entity-KING LEO¦canonical_name=KING LEO】 BRIAN HALL</strong></p>
   <p><strong>💚 MAKE CANADA THE SAFEST PLACE TO LIVE 💚</strong></p>
   <p>Now: <span id="clock">loading</span> · ECHO-AMEN</p>
 
@@ -65,6 +65,7 @@ button:focus-visible{outline:3px solid var(--bright)}
     <button type="button" class="pill" id="layerBtn">1000-LAYER QUANTUM MESH WiFi · WPA3</button>
     <button type="button" class="pill" id="quantumBtn">QUANTUM HYBRID TECHNOLOGY</button>
     <button type="button" class="pill on" id="priceBtn">🌍 75% OFF · REPOSITORY OF LIFE WORK</button>
+    <button type="button" class="pill on" id="payBtn">💚 PAY · Interac e-Transfer</button>
     <button type="button" class="pill" id="echoBtn">ECHO-AMEN-7777</button>
     <button type="button" class="pill" id="pinBtn">1-9-7-7</button>
     <button type="button" class="pill" id="keysBtn">10#3#10</button>
@@ -111,11 +112,22 @@ button:focus-visible{outline:3px solid var(--bright)}
 
 <section class="panel hidden" id="pricePanel">
   <h2>🌍 75% OFF · REPOSITORY OF LIFE WORK</h2>
-  <label>Full price $</label>
+  <label>Full price $ CAD</label>
   <input id="priceInput" type="number" min="0" step="0.01" value="100">
   <div class="out" id="priceOut"></div>
   <button type="button" class="action" id="calcPriceBtn">💚 Calculate 75% OFF</button>
   <button type="button" class="action" id="copyPriceBtn">💚 Copy Offer</button>
+
+  <h2>💚 PAY · Interac e-Transfer</h2>
+  <label>Buyer name</label>
+  <input id="buyerInput" type="text" placeholder="Buyer name">
+  <label>What they are buying</label>
+  <input id="itemInput" type="text" value="Repository of Life Work - 75% OFF">
+  <div class="out" id="paymentOut"></div>
+  <button type="button" class="action" id="copyPayBtn">💚 Copy Payment Instructions</button>
+  <button type="button" class="action" id="copyEmailBtn">💚 Copy Payment Email</button>
+  <button type="button" class="action" id="copyProofBtn">💚 I Paid · Copy Proof Message</button>
+  <button type="button" class="action" id="emailProofBtn">📧 I Paid · Email Proof</button>
 </section>
 
 <section class="panel hidden" id="passPanel">
@@ -128,7 +140,7 @@ button:focus-visible{outline:3px solid var(--bright)}
 <section class="panel hidden" id="vaultPanel">
   <h2>💚 Vault 88.7</h2>
   <label>PIN: 1977 or 10#3#10</label>
-  <input id="pinInput" type="text" inputmode="text" placeholder="Enter PIN">
+  <input id="pinInput" type="text" placeholder="Enter PIN">
   <button type="button" class="action" id="unlockBtn">🔐 Unlock Vault</button>
   <div class="hidden" id="vaultInner">
     <label>Your private vault note, saved on this device:</label>
@@ -155,10 +167,13 @@ button:focus-visible{outline:3px solid var(--bright)}
 </main>
 <script>
 const $ = id => document.getElementById(id);
+const PAY_EMAIL = 'leorooflife8@gmail.com';
+const VERIFY_EMAIL = 'hleo02837@gmail.com';
 const checks = [...document.querySelectorAll('.check')];
 let audioCtx = null, radioOn = false, radioTimer = null, radioStep = 0;
 let keysOn = false, keysTimer = null, scanning = false;
 let lastQuantum = '', lastPass = '', lastOffer = '';
+let lastFullAmount = 100, lastPayAmount = 25, lastPayment = '', lastProof = '';
 
 function log(msg){
   const time = new Date().toLocaleTimeString();
@@ -257,4 +272,137 @@ async function generateQuantum(){
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const hex = [...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
   const hash = await crypto.subtle.digest('SHA-256', bytes);
-  const fp = [...new Uint8Array(hash)].map(b=>b.toString(
+  const fp = [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  lastQuantum = 'KEY: ' + hex + '\nSHA-256: ' + fp;
+  $('quantumOut').textContent = lastQuantum;
+  log('💚 QUANTUM HYBRID key generated. SHA-256 ' + fp.slice(0,16) + '...');
+}
+$('quantumBtn').addEventListener('click', ()=>{ buzz(); openPanel('quantumPanel'); generateQuantum(); });
+$('newQuantumBtn').addEventListener('click', generateQuantum);
+$('copyQuantumBtn').addEventListener('click', ()=>copyText(lastQuantum,'Quantum key'));
+
+function updatePayment(){
+  const buyer = $('buyerInput').value.trim() || 'Buyer';
+  const item = $('itemInput').value.trim() || 'Repository of Life Work - 75% OFF';
+  lastPayment =
+    '💚 KING LEO 💚 INTERAC PAYMENT\n' +
+    'Send Interac e-Transfer to: ' + PAY_EMAIL + '\n' +
+    'Auto-deposit: ON - no security question needed\n' +
+    'Amount: $' + lastPayAmount.toFixed(2) + ' CAD\n' +
+    'Full price: $' + lastFullAmount.toFixed(2) + ' CAD · 75% OFF\n' +
+    'Message to include: KING LEO 75% OFF - ' + item + ' - ' + buyer + '\n' +
+    'After paying, email proof to: ' + VERIFY_EMAIL + '\n' +
+    'ECHO-AMEN-7777 💚';
+  lastProof =
+    'Hi King Leo 💚\n' +
+    'I paid $' + lastPayAmount.toFixed(2) + ' CAD by Interac e-Transfer.\n' +
+    'Name: ' + buyer + '\n' +
+    'Item: ' + item + '\n' +
+    'Sent to: ' + PAY_EMAIL + '\n' +
+    'Date: ' + new Date().toLocaleString() + '\n' +
+    'ECHO-AMEN-7777';
+  $('paymentOut').textContent = lastPayment;
+}
+function calcPrice(){
+  const full = Math.max(0, parseFloat($('priceInput').value)||0);
+  const pay = full * .25, save = full * .75;
+  lastFullAmount = full; lastPayAmount = pay;
+  lastOffer = '💚 75% OFF · REPOSITORY OF LIFE WORK 💚 Full $' + full.toFixed(2) + ' · You save $' + save.toFixed(2) + ' · You pay $' + pay.toFixed(2) + ' · ECHO-AMEN-7777';
+  $('priceOut').textContent = lastOffer;
+  updatePayment();
+  log('🌍 75% OFF calculated: $' + full.toFixed(2) + ' → $' + pay.toFixed(2));
+}
+$('priceBtn').addEventListener('click', ()=>{ buzz(); openPanel('pricePanel'); calcPrice(); $('priceInput').focus(); });
+$('payBtn').addEventListener('click', ()=>{ buzz(); openPanel('pricePanel'); calcPrice(); $('buyerInput').focus(); log('💚 PAY opened: $' + lastPayAmount.toFixed(2) + ' CAD to ' + PAY_EMAIL); });
+$('calcPriceBtn').addEventListener('click', calcPrice);
+$('priceInput').addEventListener('input', calcPrice);
+$('buyerInput').addEventListener('input', updatePayment);
+$('itemInput').addEventListener('input', updatePayment);
+$('copyPriceBtn').addEventListener('click', ()=>copyText(lastOffer,'75% OFF offer'));
+$('copyPayBtn').addEventListener('click', ()=>{ updatePayment(); copyText(lastPayment,'Interac payment instructions'); });
+$('copyEmailBtn').addEventListener('click', ()=>copyText(PAY_EMAIL,'Payment email'));
+$('copyProofBtn').addEventListener('click', ()=>{ updatePayment(); copyText(lastProof,'I Paid proof message'); });
+$('emailProofBtn').addEventListener('click', ()=>{
+  updatePayment(); buzz();
+  log('📧 Opening mail app to email proof to ' + VERIFY_EMAIL);
+  window.location.href = 'mailto:' + VERIFY_EMAIL +
+    '?subject=' + encodeURIComponent('💚 I PAID · KING LEO · $' + lastPayAmount.toFixed(2)) +
+    '&body=' + encodeURIComponent(lastProof);
+});
+
+$('echoBtn').addEventListener('click', ()=>{
+  buzz(); $('mainCard').classList.remove('flash'); void $('mainCard').offsetWidth; $('mainCard').classList.add('flash');
+  [659,784,988,1318].forEach((f,i)=>tone(f,i*.14,.2));
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance('Echo Amen 7777. Live love laugh dance. Canada safest place to live.');
+    u.rate=.92; speechSynthesis.speak(u);
+  }
+  copyText('ECHO-AMEN-7777','ECHO-AMEN-7777');
+  log('💚 ECHO-AMEN-7777 spoken, flashed, and copied');
+});
+
+$('pinBtn').addEventListener('click', ()=>{
+  buzz(); [697,852,770,770].forEach((f,i)=>tone(f,i*.18,.16,'square',.06));
+  openPanel('vaultPanel'); $('pinInput').value='1977';
+  log('🔑 1-9-7-7 tones played and PIN filled in Vault 88.7. Press Unlock Vault.');
+});
+
+function toggleKeys(){
+  keysOn=!keysOn; buzz();
+  $('keysRow').classList.toggle('spin',keysOn);
+  $('startKeysBtn').textContent = keysOn ? '🔐 STOP KEYS' : '🔑 QUICKLY START KEYS';
+  if(keysOn){
+    const make=()=>{
+      const code='KEY-10#3#10-' + String(randInt(9000)+1000) + '-88.7-💚';
+      $('keyCode').textContent=code; tone(1200+randInt(600),0,.06,'square',.04);
+      log('🔑 Keys turning: ' + code);
+    };
+    make(); keysTimer=setInterval(make,887);
+  }else{
+    clearInterval(keysTimer); log('🔐 Keys stopped. Last code: ' + $('keyCode').textContent);
+  }
+}
+$('keysBtn').addEventListener('click', ()=>{ copyText('10#3#10','10#3#10'); if(!keysOn) toggleKeys(); $('shieldCard').scrollIntoView({behavior:'smooth'}); });
+$('startKeysBtn').addEventListener('click', toggleKeys);
+
+$('shieldPill').addEventListener('click', ()=>{
+  buzz(); $('shieldCard').scrollIntoView({behavior:'smooth'});
+  log('💚 ' + $('shieldPill').textContent + ' · ' + updateShield() + '/1000 layers on');
+});
+
+function setBright(on, save=true){
+  document.body.classList.toggle('bright',on);
+  $('brightBtn').classList.toggle('on',on);
+  $('brightBtn').textContent='ECMVER 940000LITE brightest green lites mode: '+(on?'ON 💚':'OFF');
+  if(save) try{ localStorage.setItem('bright887', on?'1':'0'); }catch(e){}
+}
+$('brightBtn').addEventListener('click', ()=>{
+  const on=!document.body.classList.contains('bright'); setBright(on); buzz(); tone(on?1318:659,0,.2);
+  log('💚 ECMVER 940000LITE brightest green lites mode '+(on?'ON':'OFF'));
+});
+try{ setBright(localStorage.getItem('bright887')==='1', false); }catch(e){ setBright(false,false); }
+
+$('vaultBtn').addEventListener('click', ()=>{
+  buzz();
+  if($('vaultPanel').classList.contains('hidden')){ openPanel('vaultPanel'); log('💚 Vault 88.7 opened. Enter PIN.'); }
+  else{ $('vaultPanel').classList.add('hidden'); log('🔐 Vault 88.7 panel closed.'); }
+});
+$('unlockBtn').addEventListener('click', ()=>{
+  const pin=$('pinInput').value.trim();
+  if(pin==='1977' || pin==='10#3#10'){
+    $('vaultInner').classList.remove('hidden');
+    try{ $('noteInput').value=localStorage.getItem('vault887note')||''; }catch(e){}
+    tone(880,0,.15); tone(1174,.15,.2); log('💚 Vault 88.7 UNLOCKED');
+  }else{ tone(220,0,.3,'square',.06); log('🔐 Wrong PIN. Try 1977 or 10#3#10'); }
+});
+$('saveNoteBtn').addEventListener('click', ()=>{
+  try{ localStorage.setItem('vault887note',$('noteInput').value); }catch(e){}
+  log('💾 Vault note saved on this device');
+});
+$('clearNoteBtn').addEventListener('click', ()=>{
+  $('noteInput').value=''; try{ localStorage.removeItem('vault887note'); }catch(e){}
+  log('💚 Vault note cleared');
+});
+$('lockBtn').addEventListener('click', ()=>{
+  $('vaultInner').classList.add('hidden'); $('
