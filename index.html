@@ -2,415 +2,439 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREEN GABLES MATRIX - CROWN V11</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 【entity-KING LEO¦canonical_name=KING LEO】 👑 CANADA SAFEST 🛡️ PUTNAM GREEN WOLVES 💚</title>
 <style>
-    * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #050A05;
-    color: #EAF6D8;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    overflow-x: hidden;
-  }
-  #matrix {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    opacity: 0.18;
-  }
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 18px 14px 28px;
-  }
-  .apple-wrap { text-align: center; margin-top: 8px; }
-  .apple {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #E8FF9A, #B8FF2E 45%, #8DB600 100%);
-    box-shadow: 0 0 45px #8DB600, 0 0 90px rgba(141, 182, 0, 0.55);
-    font-size: 78px;
-  }
-  .title {
-    text-align: center;
-    color: #B8FF2E;
-    font-size: 42px;
-    line-height: 1.05;
-    margin: 18px 0 10px;
-    letter-spacing: 1px;
-    text-shadow: 0 0 18px #8DB600;
-  }
-  .perf {
-    text-align: center;
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: 1px;
-    font-size: 13px;
-  }
-  .perf2 {
-    text-align: center;
-    margin: 6px 0 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    font-size: 12px;
-    color: #D8FF8A;
-  }
-  .pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin: 12px 0 18px;
-  }
-  .pills span {
-    border: 1px solid #8DB600;
-    background: rgba(20, 40, 10, 0.85);
-    color: #B8FF2E;
-    border-radius: 999px;
-    padding: 7px 11px;
-    font-size: 12px;
-    font-weight: 800;
-  }
-  .combined {
-    background: linear-gradient(135deg, rgba(155, 48, 255, 0.35), rgba(20, 40, 10, 0.95) 55%, rgba(141, 182, 0, 0.35));
-    border: 2px solid #9B30FF;
-    border-radius: 22px;
-    padding: 18px 14px;
-    margin: 16px 0;
-  }
-  .combined h2 {
-    text-align: center;
-    color: #B8FF2E;
-    margin: 0 0 8px;
-    text-shadow: 0 0 14px #8DB600;
-  }
-  .both {
-    text-align: center;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin: 0 0 14px;
-  }
-  .duo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .duo-card {
-    background: rgba(26, 11, 46, 0.72);
-    border: 1px solid #9B30FF;
-    border-radius: 16px;
-    padding: 14px 8px;
-    text-align: center;
-  }
-  .duo-card h3 {
-    margin: 0 0 8px;
-    color: #B8FF2E;
-    font-size: 24px;
-    text-shadow: 0 0 12px #8DB600;
-  }
-  .duo-card p { margin: 0; font-size: 13px; line-height: 1.5; }
-  .canada { text-align: center; margin-top: 18px; }
-  .canada h2 { font-size: 34px; margin: 4px 0; }
-  .canada p { font-size: 12px; font-weight: 800; letter-spacing: 1px; }
-  .glowline { color: #B8FF2E; font-size: 15px !important; }
-  .panel {
-    background: #0E1A0E;
-    border: 2px solid #8DB600;
-    border-radius: 20px;
-    padding: 16px;
-    margin: 16px 0;
-  }
-  .panel h2 { margin: 0 0 4px; color: #B8FF2E; }
-  .panel p { margin: 0 0 12px; color: #D8C6FF; }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    margin: 14px 0;
-  }
-  .card {
-    background: #141F14;
-    border: 2px solid #9B30FF;
-    border-radius: 16px;
-    padding: 14px 8px;
-    text-align: center;
-    cursor: pointer;
-  }
-  .card b { display: block; color: #B8FF2E; font-size: 17px; }
-  .card span { font-size: 12px; }
-  .progress {
-    background: #050A05;
-    border: 1px solid #9B30FF;
-    border-radius: 999px;
-    overflow: hidden;
-    height: 18px;
-  }
-  .progress-fill {
-    background: #8DB600;
-    height: 100%;
-    width: 0%;
-    transition: width 0.3s;
-  }
-  .progress-text {
-    font-size: 13px;
-    margin-top: 6px;
-    text-align: center;
-    color: #D8C6FF;
-    font-weight: 700;
-  }
-  .step {
-    background: #050A05;
-    border: 2px solid #9B30FF;
-    border-radius: 16px;
-    padding: 14px;
-    margin: 12px 0;
-  }
-  .step h3 { margin: 0 0 10px; color: #B8FF2E; }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #141F14;
-    border: 1px solid #9B30FF;
-    border-radius: 12px;
-    padding: 12px;
-    margin: 8px 0;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  .check-item input { width: 22px; height: 22px; accent-color: #8DB600; }
-  .check-item.done { background: #8DB600; color: #050A05; border-color: #8DB600; }
-  .check-item small { display: block; font-weight: 400; font-size: 12px; color: #D8C6FF; }
-  .check-item.done small { color: #050A05; }
-  label.field { display: block; font-size: 13px; margin: 10px 0 4px; color: #D8C6FF; }
-  input[type="text"], input[type="number"] {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid #9B30FF;
-    background: #050A05;
-    color: #ffffff;
-    font-size: 16px;
-  }
-  .td-btn {
-    width: 100%;
-    margin-top: 14px;
-    padding: 16px;
-    border: 0;
-    border-radius: 14px;
-    background: #8DB600;
-    color: #050A05;
-    font-size: 18px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 0 22px rgba(141, 182, 0, 0.65);
-  }
-  .dreamer {
-    background: #1A0B2E;
-    border: 2px solid #9B30FF;
-    border-radius: 20px;
-    padding: 16px;
-    margin: 16px 0;
-    text-align: center;
-  }
-  .dreamer h2 { color: #B8FF2E; margin: 0 0 8px; }
-  footer {
-    text-align: center;
-    padding: 14px 0 8px;
-    color: #B8FF2E;
-    font-weight: 900;
-    line-height: 1.6;
-  }
-  footer span { color: #C9A8FF; }
-  @media (max-width: 480px) {
-    .title { font-size: 34px; }
-    .canada h2 { font-size: 27px; }
-    .grid { grid-template-columns: 1fr; }
-    .apple { width: 132px; height: 132px; font-size: 68px; }
-  }
+:root{--bg:#071a07;--panel:#0f2e0f;--panel2:#143d14;--apple:#8DB600;--lime:#BFFF00;--light:#D0F0C0;--text:#E8FFD0;--border:#2f6b1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Trebuchet MS",Verdana,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:14px 10px 40px}
+.card{background:var(--panel);border:2px solid var(--border);border-radius:24px;padding:16px;margin-top:16px;box-shadow:0 0 32px rgba(141,182,0,.35)}
+.crown{text-align:center;font-size:clamp(3.2rem,14vw,6.5rem);line-height:1}
+h1{margin:8px 0;text-align:center;color:var(--lime);font-size:clamp(2.4rem,11vw,5rem);line-height:1}
+h2{margin:0 0 12px}
+.center{text-align:center}
+.small{font-size:14px;color:var(--light);font-weight:700}
+.mono{font-family:monospace}
+.chip{display:inline-block;margin:4px;padding:6px 12px;border:1px solid var(--apple);border-radius:999px;background:var(--panel2);color:var(--light);font-weight:700;font-size:14px}
+.chip.live{background:var(--apple);color:#071a07;border-color:var(--lime)}
+button{cursor:pointer;font-family:inherit;font-weight:800;border-radius:16px;min-height:60px;padding:12px;font-size:17px}
+button:active{transform:scale(.98)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:640px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.btn-apple{background:var(--apple);color:#071a07;border:2px solid var(--lime)}
+.btn-lime{background:var(--lime);color:#071a07;border:2px solid var(--lime);box-shadow:0 0 24px rgba(191,255,0,.55)}
+.btn-dark{background:var(--panel2);color:var(--lime);border:2px solid var(--lime)}
+.btn-on{background:var(--lime);color:#071a07;border:2px solid var(--lime)}
+.big{font-size:clamp(2.3rem,11vw,4.3rem);color:var(--lime);font-weight:900;text-align:center;line-height:1}
+.barwrap{height:26px;background:#071a07;border:1px solid var(--apple);border-radius:999px;overflow:hidden}
+.bar{height:100%;width:0%;background:linear-gradient(to right,var(--apple),var(--lime));transition:width .2s}
+.win{display:none;text-align:center;background:var(--lime);color:#071a07;border-radius:20px;padding:16px;margin-top:14px;font-weight:900;font-size:1.35rem}
+@keyframes keyturn{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.22)}100%{transform:rotate(360deg) scale(1)}}
+.turning{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0;font-size:30px}
+.turning span{display:inline-block;animation:keyturn 2.4s linear infinite}
+.turning span:nth-child(2n){animation-direction:reverse}
+.turning.fast span{animation-duration:.7s}
+.checks{list-style:none;padding:0;margin:14px 0}
+.checks li{background:#071a07;border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:8px;font-weight:700;color:var(--light)}
+.checks li.on{background:var(--apple);color:#071a07;border-color:var(--lime)}
+.priceinput{width:100%;min-height:64px;background:#071a07;color:var(--lime);border:2px solid var(--apple);border-radius:16px;padding:12px 16px;font-size:26px;font-weight:900;font-family:inherit}
+.stream{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.stream span{width:44px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--border);border-radius:12px;font-size:24px;opacity:.7}
+.stream span.on{background:var(--lime);opacity:1;transform:scale(1.22);box-shadow:0 0 26px rgba(191,255,0,.95)}
+.display{min-height:60px;display:flex;align-items:center;background:#071a07;border:2px solid var(--apple);border-radius:16px;padding:12px 16px;color:var(--lime);font-family:monospace;font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.key{flex:1;min-width:52px;max-width:110px;min-height:58px;background:var(--panel2);color:var(--text);border:2px solid var(--apple);font-size:25px}
+.log{max-height:240px;overflow-y:auto;background:#041004;border:1px solid var(--apple);border-radius:16px;padding:12px;color:var(--lime);font-family:monospace;font-size:13px;line-height:1.6}
+.saved{list-style:none;padding:0;margin:0}
+.saved li{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:8px 12px;margin-top:8px}
+.del{min-height:44px;width:44px;background:#071a07;color:var(--light);border:1px solid var(--border)}
 </style>
 </head>
 <body>
-<canvas id="matrix"></canvas>
-<div class="wrap">
-
-  <div class="apple-wrap"><div class="apple">🍏</div></div>
-  <h1 class="title">GREEN GABLES<br>MATRIX</h1>
-  <p class="perf">🍏 MAXIMUM HALL PERFORMANCE 🍏</p>
-  <p class="perf2">APPLE TOWERWALL • ECMVER 940000LITE</p>
-
-  <div class="pills">
-    <span>💚 SHIELD 100%</span>
-    <span>💚 GOD MODE SYNC ACTIVE</span>
-    <span>🍏 GREEN GABLES PROTOCOL</span>
-    <span>Vault 88.7</span>
-    <span>10#3#10</span>
-    <span>1-9-7-7</span>
-    <span>💚 CANADA EDGE</span>
-    <span>🍏 MISSION CONTROL</span>
-    <span>💚 HEALTHY HOMES</span>
-    <span>🍏 QUANTUM MESH</span>
-    <span>💚 88.7 FM</span>
-    <span>🍏 0x86C1</span>
-    <span>💚 0x777</span>
-    <span>🍏 0x8E38</span>
-    <span>💚 COMBINE EVERYTHING</span>
-  </div>
-
-  <section class="combined">
-    <h2>🍏 COMBINED x2 - CANADA EDGE</h2>
-    <p class="both">BOTH BANNERS AS ONE • THE-KING-LEO • GREEN GABLES • CANADA</p>
-    <div class="duo">
-      <div class="duo-card">
-        <h3>💚 Love</h3>
-        <p>can't be bought<br>It's priceless...<br>Green Sky Holidays</p>
-      </div>
-      <div class="duo-card">
-        <h3>Stronger 🍏</h3>
-        <p>What doesn't kill you<br>makes you Stronger<br>Healthy Homes</p>
-      </div>
-    </div>
-    <div class="canada">
-      <h2>💚 CANADA 💚</h2>
-      <h2>THE EDGE TO WINNER</h2>
-      <h2>🍏 88.7 FM 🍏</h2>
-      <p>LIVE • LOVE • LAUGH • DANCE • ECHO-AMEN</p>
-      <p class="glowline">💚 LIVE • LOVE • LAUGH • DANCE 💚</p>
-      <p class="glowline">🍏 CANADA WINNER - 88.7 FM 🍏</p>
+<main>
+  <!-- 💚 KING LEO HEADER 💚 -->
+  <section class="card" style="margin-top:0">
+    <div class="crown">👑💚🏆</div>
+    <h1>👑 KING LEO 👑</h1>
+    <p class="center"><strong>THE-KING-LEO 💚 Leo Hall 💚 HIGH KING LEO BRIAN HALL</strong></p>
+    <p class="center"><strong>🇨🇦 MAKE CANADA THE SAFEST PLACE TO LIVE 🛡️💚</strong></p>
+    <p class="mono small">Now: <span id="now"></span> · ECHO-AMEN</p>
+    <div>
+      <span class="chip live">🐺💚 PUTNAM ONTARIO GREEN WOLVES SHIELD</span>
+      <span class="chip">1000-LAYER QUANTUM MESH WiFi · WPA3</span>
+      <span class="chip">QUANTUM HYBRID TECHNOLOGY</span>
+      <span class="chip live">🌍 75% OFF · REPOSITORY OF LIFE WORK</span>
+      <span class="chip">ECHO-AMEN-7777</span>
+      <span class="chip">1-9-7-7</span>
+      <span class="chip">10#3#10</span>
+      <span class="chip">SHIELD: 100%</span>
+      <span class="chip">ECMVER 940000LITE brightest green lites mode</span>
+      <span class="chip">Vault 88.7</span>
+      <span class="chip live">📻 LIVE LOVE LAUGH DANCE · 88.7 FM</span>
     </div>
   </section>
 
-  <div class="panel">
-    <h2>CROWN V11 / ECHO-AMEN-7777 💚</h2>
-    <p>Real Protection, 3 Steps. Tap each checklist, it turns green when done.</p>
-    <div class="grid">
-      <div class="card" onclick="goTo('step1')"><b>AUDIT</b><span>Check it all</span></div>
-      <div class="card" onclick="goTo('step2')"><b>LOCK</b><span>Secure it all</span></div>
-      <div class="card" onclick="goTo('step3')"><b>DASHBOARD</b><span>Verify it all</span></div>
+  <!-- 💚 PUTNAM SHIELD 💚 -->
+  <section class="card">
+    <h2 class="center">🛡️ PUTNAM ONTARIO GREEN WOLVES SHIELD 🐺💚</h2>
+    <p class="center small">MAXIMUM 1000-LAYER QUANTUM MESH WiFi WITH WPA3 · FULLY ENGAGED · IN FIRST PLACE</p>
+    <div class="big"><span id="layer1000">0</span>/1000</div>
+    <p class="mono center small">LAYER SHIELD · <span id="shieldPct">0</span>% · <span id="shieldState">READY TO HARDEN</span></p>
+    <div class="barwrap"><div class="bar" id="shieldBar"></div></div>
+    <div class="win" id="shieldWin">🛡️🐺 SHIELD HARDENED 💚<br>🇨🇦 CANADA SAFEST PLACE TO LIVE · ECHO-AMEN-7777</div>
+    <div class="turning" id="turningKeys"></div>
+    <p class="mono center small">QUICKLY START KEYS TURNING 🔑 🗝 🔐 🔟 #️⃣ 3️⃣</p>
+    <ul class="checks" id="shieldChecks">
+      <li>○ WPA3 only mode on the router 🔐</li>
+      <li>○ Long unique WiFi passphrase 🔑</li>
+      <li>○ WPS off 🛡️</li>
+      <li>○ Router firmware updated 💚</li>
+      <li>○ Guest network separate from home network 🐺</li>
+      <li>○ Remote admin off 🔐</li>
+      <li>○ Quantum Hybrid Technology fully engaged 💚</li>
+      <li>○ Software Engineering and Marketing data in first place 🏆</li>
+    </ul>
+    <p class="small center">Real router shield: set the WPA3 items in your router app. This page runs the mission, count, and checklist.</p>
+    <div class="grid3">
+      <button class="btn-lime" id="hardenBtn">🛡️ HARDEN SHIELD NOW</button>
+      <button class="btn-apple" id="turnKeysBtn">🔑 QUICKLY START KEYS TURNING</button>
+      <button class="btn-dark" id="resetShieldBtn">💚 RESET LAYERS</button>
     </div>
-    <div class="progress"><div class="progress-fill" id="fill"></div></div>
-    <div class="progress-text" id="progressText">0 of 9 done</div>
+  </section>
 
-    <div class="step" id="step1">
-      <h3>STEP 1 - AUDIT</h3>
-      <label class="check-item"><input type="checkbox"><span>Check all devices for updates<small>Phone, laptop, hotspot, nodes</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Review passwords and 2FA<small>Strong, unique, 2FA on</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Scan for unknown logins<small>No strangers in your accounts</small></span></label>
+  <!-- 💚 75% OFF 💚 -->
+  <section class="card">
+    <h2 class="center">🌍 75% OFF 💚 REPOSITORY OF LIFE WORK</h2>
+    <p class="center"><strong>The world has come to your repository of life work.</strong></p>
+    <p class="center small">SOFTWARE ENGINEERING · MARKETING SERVICES · FULLY ENGAGED · IN FIRST PLACE 🏆</p>
+    <p class="small">Regular price CAD</p>
+    <input class="priceinput" id="priceInput" type="number" inputmode="decimal" min="0" value="1000">
+    <div class="grid3">
+      <div class="card" style="margin-top:0"><p class="small center">YOU PAY · 75% OFF</p><div class="center" id="payPrice" style="font-size:2rem;color:var(--lime);font-weight:900">$250.00</div></div>
+      <div class="card" style="margin-top:0"><p class="small center">YOU SAVE</p><div class="center" id="savePrice" style="font-size:2rem;color:var(--lime);font-weight:900">$750.00</div></div>
+      <button class="btn-lime" id="claimBtn">🔑 CLAIM 75% OFF</button>
     </div>
+    <p class="mono center" id="claimCode" style="color:var(--lime);font-weight:900"></p>
+    <p class="small center" id="claimMsg"></p>
+  </section>
 
-    <div class="step" id="step2">
-      <h3>STEP 2 - LOCK</h3>
-      <label class="check-item"><input type="checkbox"><span>Lock screens and WiFi<small>Auto-lock on, WiFi secured</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Turn on firewall and shield<small>Defense only, logging on</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Secure hotspot and nodes<small>Max security, no open doors</small></span></label>
+  <!-- 💚 CANADA EDGE 💚 -->
+  <section class="card">
+    <h2 class="center">🇨🇦 CANADA EDGE TO WIN 🏆💚</h2>
+    <p class="center"><strong>🐺🍁 ONTARIO WOLVES · 📻 88.7 FM</strong></p>
+    <div class="big"><span id="edge">88.7</span>%</div>
+    <p class="center small" id="edgeText">EDGE RISING 💚 CANADA TO WIN 🏆</p>
+    <div class="barwrap"><div class="bar" id="edgeBar"></div></div>
+    <div class="win" id="winner">🏆🇨🇦 CANADA WINNER 💚👑<br>ECHO-AMEN-7777</div>
+    <div class="grid2">
+      <button class="btn-dark" data-life="LIVE">💚 LIVE</button>
+      <button class="btn-dark" data-life="LOVE">💚 LOVE</button>
+      <button class="btn-dark" data-life="LAUGH">😀 LAUGH</button>
+      <button class="btn-dark" data-life="DANCE">💃 DANCE</button>
     </div>
-
-    <div class="step" id="step3">
-      <h3>STEP 3 - DASHBOARD</h3>
-      <label class="check-item"><input type="checkbox"><span>Review alerts and logs<small>Nothing missed, all green</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Verify SHIELD: 100%<small>Green lites on, all systems go</small></span></label>
-      <label class="check-item"><input type="checkbox"><span>Confirm backup is green<small>Backup done and verified</small></span></label>
+    <div class="grid3">
+      <button class="btn-lime" id="boostBtn">🏆 BOOST CANADA 🇨🇦</button>
+      <button class="btn-apple" id="howlBtn">🐺 ONTARIO WOLVES HOWL 🍁</button>
+      <button class="btn-dark" id="radioBtn">📻 88.7 FM PLAY</button>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>💸 SEND E-TRANSFER 💚</h2>
-    <p>Fill it in, then tap the green TD button inside the page.</p>
-    <label class="field">Amount</label>
-    <input type="number" id="amount" placeholder="0.00">
-    <label class="field">Note / Message</label>
-    <input type="text" id="note" placeholder="GREEN GABLES - CROWN V11">
-    <label class="field">Your Interac E-Transfer Email</label>
-    <input type="text" id="etransferEmail" placeholder="your email for e-transfer">
-    <button class="td-btn" onclick="sendTD()">💚 SEND VIA TD 💚</button>
-  </div>
+  <!-- 💚 KEYS 💚 -->
+  <section class="card">
+    <h2>🔑 KEY STREAM 💚 <span class="small" id="streamState">paused</span></h2>
+    <div class="stream" id="stream"></div>
+    <div class="grid3">
+      <button class="btn-apple" id="restartBtn">🔄 SYSTEM RESTART</button>
+      <button class="btn-lime" id="startBtn">🔑 QUICKLY START KEYS</button>
+      <button class="btn-dark" id="stopBtn">⏸ STOP KEYS</button>
+    </div>
+    <h2 style="margin-top:18px">⌨️ KEYBOARD 💚 10#3#10 · 1-9-7-7</h2>
+    <div class="display"><span id="display">10#3#10 … tap keys 🔑</span></div>
+    <div id="keyboard"></div>
+    <div class="grid3">
+      <button class="btn-dark" id="backBtn">⌫ Backspace</button>
+      <button class="btn-dark" id="clearBtn">🧹 Clear</button>
+      <button class="btn-apple" id="saveBtn">💚 SAVE RUN</button>
+    </div>
+    <p class="small" id="saveMsg"></p>
+  </section>
 
-  <div class="dreamer">
-    <h2>DREAMER 2.0 💚</h2>
-    <p>Stay green. Stay covered. Stay crowned.</p>
-    <p>Dream big, protect bigger. Your matrix is live.</p>
-  </div>
+  <section class="card">
+    <h2>💚 SYSTEM LOG</h2>
+    <div class="log" id="log"></div>
+  </section>
 
-  <footer>
-    GREEN GABLES MATRIX - CROWN V11<br>
-    <span>ECHO-AMEN-7777</span> 💚👑🍏
+  <section class="card">
+    <h2>💚 SAVED RUNS 🔑🏆</h2>
+    <ul class="saved" id="saved"></ul>
+    <p class="small" id="savedEmpty">No saved runs yet, tap keys, then 💚 SAVE RUN.</p>
+  </section>
+
+  <footer class="mono center small" style="margin-top:20px">
+    <p>👑 THE-KING-LEO / Leo Hall · GREEN GABLES V11 · CANADA EDGE TO WIN 🏆💚</p>
+    <p>🛡️ PUTNAM ONTARIO GREEN WOLVES SHIELD · 1000-LAYER WPA3 · 88.7 FM</p>
   </footer>
-
-</div>
+</main>
 
 <script>
-  function goTo(id) {
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+// 💚 KING LEO CODE 💚
+const $ = id => document.getElementById(id);
+const streamIcons = ["🔑","🗝","🔐","🔟","#️⃣","3️⃣","🔑","🗝","🔐","🔟","#️⃣","3️⃣"];
+const rows = [["1","9","7","7"],["10","#","3","10"],["Q","W","E","R","T","Y"],["A","S","D","F"],["🔑","🗝","🔐","💚"]];
+let edge = Number(localStorage.getItem("canada_edge") || 88.7);
+let layers = Number(localStorage.getItem("shield_layers") || 0);
+let typed = "", running = false, streamIndex = 0;
+let audioCtx = null, radioTimer = null, radioStep = 0, hardening = null;
+
+function stamp(){
+  return new Date().toLocaleString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit",weekday:"short",month:"short",day:"numeric",year:"numeric"});
+}
+function log(msg){
+  const p = document.createElement("p");
+  p.textContent = msg;
+  $("log").appendChild(p);
+  while($("log").children.length > 70) $("log").firstChild.remove();
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function tone(freq, sec){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + sec);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + sec);
+  }catch(e){}
+}
+// 💚 CANADA EDGE 💚
+function renderEdge(){
+  edge = Math.max(0, Math.min(100, edge));
+  localStorage.setItem("canada_edge", String(edge));
+  $("edge").textContent = edge.toFixed(1);
+  $("edgeBar").style.width = edge + "%";
+  $("winner").style.display = edge >= 100 ? "block" : "none";
+  $("edgeText").textContent = edge >= 100 ? "🏆 CANADA WINNER 🇨🇦💚" : "EDGE RISING 💚 CANADA TO WIN 🏆";
+}
+function addEdge(amount, why){
+  const before = edge;
+  edge = Math.min(100, edge + amount);
+  renderEdge();
+  if(before < 100 && edge >= 100){
+    log("[" + stamp() + "] 🏆🇨🇦 CANADA WINNER 💚 ECHO-AMEN-7777");
+    tone(660,.18); setTimeout(() => tone(880,.22),180); setTimeout(() => tone(1100,.3),400);
+  }else if(why){
+    log("[" + stamp() + "] " + why + " · Canada edge " + edge.toFixed(1) + "% 🏆💚");
   }
-
-  const boxes = document.querySelectorAll('.check-item input');
-  const fill = document.getElementById('fill');
-  const progressText = document.getElementById('progressText');
-
-  function updateProgress() {
-    let done = 0;
-    boxes.forEach(function(box) {
-      const item = box.closest('.check-item');
-      if (box.checked) {
-        item.classList.add('done');
-        done = done + 1;
-      } else {
-        item.classList.remove('done');
-      }
-    });
-    const pct = Math.round((done / boxes.length) * 100);
-    fill.style.width = pct + '%';
-    progressText.textContent = done + ' of ' + boxes.length + ' done - ' + pct + '% GREEN';
-    localStorage.setItem('crown-v11-checks-v2', JSON.stringify(Array.from(boxes).map(function(b) { return b.checked; })));
+}
+// 💚 1000 LAYER SHIELD 💚
+function renderShield(){
+  layers = Math.max(0, Math.min(1000, Math.round(layers)));
+  $("layer1000").textContent = layers;
+  $("shieldPct").textContent = Math.round(layers / 10);
+  $("shieldBar").style.width = (layers / 10) + "%";
+  const items = $("shieldChecks").children;
+  const lit = Math.floor(layers / 1000 * items.length);
+  for(let i = 0; i < items.length; i++){
+    const on = layers >= 1000 || i < lit;
+    items[i].classList.toggle("on", on);
+    items[i].textContent = (on ? "✓ " : "○ ") + items[i].textContent.slice(2);
   }
-
-  const saved = JSON.parse(localStorage.getItem('crown-v11-checks-v2') || 'null');
-  if (saved && saved.length === boxes.length) {
-    boxes.forEach(function(box, i) { box.checked = saved[i]; });
-  }
-  boxes.forEach(function(box) { box.addEventListener('change', updateProgress); });
-  updateProgress();
-
-  function sendTD() {
-    const amount = document.getElementById('amount').value;
-    if (!amount) {
-      alert('Add an amount first, King 💚');
-      return;
+  $("shieldWin").style.display = layers >= 1000 ? "block" : "none";
+  $("shieldState").textContent = layers >= 1000 ? "SHIELD 100% HARDENED 🛡️💚" : layers > 0 ? "HARDENING 🐺💚" : "READY TO HARDEN";
+}
+$("hardenBtn").onclick = () => {
+  if(hardening) return;
+  $("turningKeys").classList.add("fast");
+  log("[" + stamp() + "] 🛡️ HARDEN PUTNAM ONTARIO GREEN WOLVES SHIELD · WPA3 🐺💚");
+  hardening = setInterval(() => {
+    layers += 13;
+    if(layers >= 1000){
+      layers = 1000;
+      clearInterval(hardening); hardening = null;
+      localStorage.setItem("shield_layers", "1000");
+      log("[" + stamp() + "] 🏆🛡️ 1000/1000 LAYER · 🇨🇦 CANADA SAFEST PLACE TO LIVE");
+      tone(770,.2); setTimeout(() => tone(990,.3),200);
     }
-    window.open('https://www.td.com', '_blank');
-  }
-
-  const canvas = document.getElementById('matrix');
-  const ctx = canvas.getContext('2d');
-  let cols = [];
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const count = Math.floor(canvas.width / 22);
-    cols = Array.from({ length: count }, function() { return Math.random() * canvas.height; });
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  const chars = '10#3#10 GREEN GABLES 88.7 ECHO-AMEN 1977';
-  setInterval(function() {
-    ctx.fillStyle = 'rgba(5, 10, 5, 0.12)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#8DB600';
-    ctx.font = '14px monospace';
-    cols.forEach(function(y, i) {
-      const ch = chars[Math.floor(Math.random() * chars.length)];
-      ctx.fillText(ch, i * 22, y);
-      cols[i] = y > canvas.height ? 0 : y + 18;
+    renderShield();
+  }, 36);
+};
+$("resetShieldBtn").onclick = () => {
+  if(hardening){ clearInterval(hardening); hardening = null; }
+  layers = 0;
+  localStorage.setItem("shield_layers", "0");
+  $("turningKeys").classList.remove("fast");
+  renderShield();
+};
+// 💚 TURNING KEYS AND STREAM 💚
+function renderTurning(){
+  $("turningKeys").innerHTML = "";
+  for(let r = 0; r < 4; r++){
+    ["🔑","🗝","🔐","🔟","#️⃣","3️⃣"].forEach(icon => {
+      const s = document.createElement("span");
+      s.textContent = icon;
+      $("turningKeys").appendChild(s);
     });
-  }, 90);
+  }
+}
+function renderStream(){
+  $("stream").innerHTML = "";
+  streamIcons.forEach((icon, i) => {
+    const s = document.createElement("span");
+    s.textContent = icon;
+    if(running && i === streamIndex) s.className = "on";
+    $("stream").appendChild(s);
+  });
+  $("streamState").textContent = running ? "running 💚" : "paused";
+}
+function startKeys(){
+  running = true;
+  $("turningKeys").classList.add("fast");
+  log("[" + stamp() + "] 🔑 QUICKLY START KEYS TURNING · 10#3#10 · 1-9-7-7 💚");
+  addEdge(.7, "🔑 Keys started");
+  renderStream();
+}
+$("startBtn").onclick = startKeys;
+$("turnKeysBtn").onclick = startKeys;
+$("stopBtn").onclick = () => { running = false; renderStream(); };
+$("restartBtn").onclick = () => {
+  if(edge < 88.7) edge = 88.7;
+  renderEdge(); renderShield();
+  log("[" + stamp() + "] 🔄 SYSTEM RESTART · GREEN GABLES V11 💚");
+  log("[" + stamp() + "] 🛡️ PUTNAM SHIELD READY · ECHO-AMEN-7777");
+  startKeys();
+};
+setInterval(() => {
+  if(!running) return;
+  streamIndex = (streamIndex + 1) % streamIcons.length;
+  renderStream();
+}, 520);
+// 💚 75% OFF 💚
+function money(n){
+  return "$" + n.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function calc(){
+  const price = Math.max(0, Number($("priceInput").value) || 0);
+  $("payPrice").textContent = money(price * .25);
+  $("savePrice").textContent = money(price * .75);
+}
+$("priceInput").addEventListener("input", calc);
+$("claimBtn").onclick = async () => {
+  calc();
+  const code = "KING-LEO-75-88.7-10#3#10";
+  $("claimCode").textContent = "🔑 " + code + " 💚";
+  try{
+    await navigator.clipboard.writeText(code);
+    $("claimMsg").textContent = "Code copied 💚 75% OFF, fully engaged, in first place 🏆";
+  }catch(e){
+    $("claimMsg").textContent = "Code ready above 💚 75% OFF, fully engaged, in first place 🏆";
+  }
+  log("[" + stamp() + "] 🌍 75% OFF claimed · " + code);
+};
+// 💚 CANADA BUTTONS 💚
+document.querySelectorAll("[data-life]").forEach(btn => {
+  btn.onclick = () => {
+    btn.classList.add("btn-on");
+    addEdge(.7, "💚 " + btn.dataset.life + " ON · 88.7 FM");
+    tone(880,.15);
+  };
+});
+$("boostBtn").onclick = () => { addEdge(1.13, "🏆 BOOST CANADA 🇨🇦"); tone(770,.16); };
+$("howlBtn").onclick = () => {
+  addEdge(.87, "🐺🍁 ONTARIO WOLVES HOWL");
+  tone(523,.25); setTimeout(() => tone(784,.35),220); setTimeout(() => tone(659,.3),600);
+};
+$("radioBtn").onclick = () => {
+  if(radioTimer){
+    clearInterval(radioTimer); radioTimer = null;
+    $("radioBtn").textContent = "📻 88.7 FM PLAY";
+    return;
+  }
+  $("radioBtn").textContent = "📻 88.7 FM STOP";
+  addEdge(.7, "📻 88.7 FM LIVE LOVE LAUGH DANCE");
+  const notes = [523,659,784,659,587,784,880,784];
+  radioTimer = setInterval(() => { tone(notes[radioStep % notes.length], .22); radioStep++; }, 260);
+};
+// 💚 KEYBOARD AND SAVE 💚
+function renderKeyboard(){
+  $("keyboard").innerHTML = "";
+  rows.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "keys";
+    row.forEach(label => {
+      const b = document.createElement("button");
+      b.className = "key";
+      b.textContent = label;
+      b.onclick = () => {
+        typed = (typed + label).slice(0,120);
+        $("display").textContent = typed;
+        addEdge(.35, "Key " + label + " 🔑");
+      };
+      div.appendChild(b);
+    });
+    $("keyboard").appendChild(div);
+  });
+}
+$("backBtn").onclick = () => {
+  typed = typed.slice(0,-1);
+  $("display").textContent = typed || "10#3#10 … tap keys 🔑";
+};
+$("clearBtn").onclick = () => {
+  typed = "";
+  $("display").textContent = "10#3#10 … tap keys 🔑";
+};
+function loadSaved(){
+  try{ return JSON.parse(localStorage.getItem("key_runs") || "[]"); }
+  catch(e){ return []; }
+}
+function renderSaved(){
+  const items = loadSaved();
+  $("saved").innerHTML = "";
+  $("savedEmpty").style.display = items.length ? "none" : "block";
+  items.forEach(item => {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.className = "mono";
+    span.style.flex = "1";
+    span.style.color = "var(--lime)";
+    span.textContent = item.text;
+    const del = document.createElement("button");
+    del.className = "del";
+    del.textContent = "🗑️";
+    del.onclick = () => {
+      localStorage.setItem("key_runs", JSON.stringify(loadSaved().filter(x => x.id !== item.id)));
+      renderSaved();
+    };
+    li.appendChild(span);
+    li.appendChild(del);
+    $("saved").appendChild(li);
+  });
+}
+$("saveBtn").onclick = () => {
+  const text = (typed.trim() || "10#3#10 1-9-7-7 🔑🗝🔐") + " · 🇨🇦 " + edge.toFixed(1) + "% · 🛡️ " + layers + "/1000";
+  const items = loadSaved();
+  items.unshift({id:Date.now(), text:text});
+  localStorage.setItem("key_runs", JSON.stringify(items));
+  renderSaved();
+  $("saveMsg").textContent = "Saved run 💚 " + text;
+  log("[" + stamp() + "] 💚 Saved run: " + text);
+};
+// 💚 START 💚
+setInterval(() => { $("now").textContent = stamp(); }, 1000);
+$("now").textContent = stamp();
+renderTurning();
+renderEdge();
+renderShield();
+renderStream();
+renderKeyboard();
+renderSaved();
+calc();
+log("[" + stamp() + "] 👑 KING LEO ONLY MODE ACTIVE 💚 ECHO-AMEN-7777");
+log("[" + stamp() + "] 🛡️ PUTNAM ONTARIO GREEN WOLVES SHIELD READY 🐺💚");
+startKeys();
 </script>
 </body>
 </html>
