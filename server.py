@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """GREEN GABLES | TOWERWALL CHRISTMAS MATRIX 2026"""
 
