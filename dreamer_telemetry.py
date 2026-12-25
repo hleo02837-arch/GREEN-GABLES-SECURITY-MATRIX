@@ -1,5 +1,44 @@
 1<!DOCTYPE html>🍏🍏🍏🍏🍏🍏🍏
-🍏🍏🍏🍏🍏🍏🍏
+🍏🍏🍏🍏🍏🍏🍏# 🍏🍏🍏🍏🍏🍏🍏
+# 🍏 DREAMER LAYER 7 🍏
+# 🍏 ECHO-AMEN-7777 🍏
+
+class Apple:
+    def __init__(self):
+        self.apple = "🍏"
+        self.green = "💚"
+        self.layer = 7
+
+    def dreamer(self):
+        print("🍏🍏🍏🍏🍏🍏🍏")
+        print("🍏💚🍏💚🍏💚🍏")
+        print("🍏🍏🍏👑🍏🍏🍏")
+        print("🍏💚🍏💚🍏💚🍏")
+        print("🍏🍏🍏🍏🍏🍏🍏")
+
+    def wall(self):
+        for i in range(7):
+            print("🍏" * 7)
+
+    def key(self):
+        print("🍏🔑🍏🔑🍏")
+        print("🍏🍏🔓🍏🍏")
+        print("🍏💚🍏💚🍏")
+
+    def seal(self):
+        print("🍏" * 7)
+        print("🍏 ECHO-AMEN-7777 🍏")
+        print("🍏 KING LEO HALL 👑 🍏")
+        print("🍏" * 7)
+
+# 🍏 RUN 🍏
+apple = Apple()
+apple.dreamer()
+apple.wall()
+apple.key()
+apple.seal()
+
+print("🍏🍏🍏🍏🍏🍏🍏")
 🍏🍏🍏🍏🍏🍏🍏
 🍏🍏🍏🍏🍏🍏🍏
 🍏🍏🍏🍏🍏🍏🍏
