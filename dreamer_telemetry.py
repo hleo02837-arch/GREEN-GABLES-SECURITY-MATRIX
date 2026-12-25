@@ -1,4 +1,12 @@
-1<!DOCTYPE html>🍏🍏🍏🍏🍏🍏🍏
+1<!DOCTYPE html>🍏🍏🍏🍏🍏🍏🍏🍏 = "🍏"
+
+for 🍏🍏 in range(8):
+    print(🍏 * 8)
+
+for 🍏🍏 in range(8):
+    print(🍏 * 8)
+
+print(🍏 * 64)
 🍏🍏🍏🍏🍏🍏🍏# 🍏🍏🍏🍏🍏🍏🍏
 # 🍏 DREAMER LAYER 7 🍏
 # 🍏 ECHO-AMEN-7777 🍏
