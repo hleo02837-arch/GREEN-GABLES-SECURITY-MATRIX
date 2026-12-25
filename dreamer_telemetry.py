@@ -1,5 +1,221 @@
 1<!DOCTYPE html>
-<html lang="en">
+<html lang="en"># 💚🍏 GREEN GABLES SECURITY MATRIX 🍏💚
+# 👑 HIGHKING 👑 10#3#10 💚 ECHO-AMEN-7777 💚
+# 💚 LAYER 3 : LIVE LOCAL TELEMETRY, APPEND ONLY LOG 💚
+
+import hashlib
+import json
+import os
+import platform
+import random
+import socket
+import time
+from datetime import datetime
+
+GREEN = "\033[92m"
+APPLE = "\033[38;5;154m"
+LITE = "\033[38;5;82m"
+DEEP = "\033[32m"
+RESET = "\033[0m"
+
+highking = "👑 HIGHKING 🍏"
+vault = "VAULT 88.7"
+GENESIS = "GREEN-GABLES-GENESIS-10#3#10"
+LOG_FILE = "green_gables_audit.log"
+START_TIME = time.monotonic()
+
+nodes = [
+    "VAULT 88.7",
+    "ECHO-AMEN-7777",
+    "GREEN WOLVES SHIELD",
+    "PUTNAM ONTARIO",
+    "88.7 FM",
+    "GREEN GABLES PROTOCOL",
+]
+
+def green(text, color=GREEN):
+    return f"{color}{text}{RESET}"
+
+def banner():
+    system = f"{platform.system()} {platform.machine()}".strip()
+    print(green("💚🍏💚🍏💚🍏💚🍏💚🍏💚", APPLE))
+    print(green("🍏 GREEN GABLES SECURITY MATRIX 🍏", LITE))
+    print(green("✨ 10#3#10 crackel 💰", APPLE))
+    print(green("pulse", LITE))
+    print(green(highking, APPLE))
+    print(green("💚 ECMVER 940000LITE 💚", LITE))
+    print(green("🍏 BRIGHTEST GREEN LITES MODE 🍏", APPLE))
+    print(green("💚 SHIELD: 100% 💚 GOD MODE SYNC ACTIVE 💚", LITE))
+    print(green("🍏 CANADA SHIELD ACTIVE 🍏", APPLE))
+    print(green("💚 AUDIT LOG : APPEND ONLY, NEVER PURGE 💚", LITE))
+    print(green(f"🍏 {system} 🍏 LOCAL TELEMETRY ONLY 💚", APPLE))
+    print(green("💚🍏💚🍏💚🍏💚🍏💚🍏💚", APPLE))
+    print()
+
+def matrix_row():
+    symbols = ["🍏", "💚", "0", "1", "8", "8", "7", "👑", "#", "3"]
+    return " ".join(random.choice(symbols) for _ in range(10))
+
+def format_bytes(size):
+    value = float(size)
+    for unit in ["B", "KB", "MB", "GB"]:
+        if value < 1024 or unit == "GB":
+            if unit == "B":
+                return f"{value:.0f} {unit}"
+            return f"{value:.1f} {unit}"
+        value = value / 1024
+
+def format_uptime(seconds):
+    seconds = int(seconds)
+    hours = seconds // 3600
+    minutes = (seconds % 3600) // 60
+    secs = seconds % 60
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+def local_ip():
+    sock = None
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.settimeout(0.5)
+        sock.connect(("10.255.255.255", 1))
+        return sock.getsockname()[0]
+    except OSError:
+        try:
+            return socket.gethostbyname(socket.gethostname())
+        except OSError:
+            return "OFFLINE"
+    finally:
+        if sock is not None:
+            sock.close()
+
+def telemetry():
+    hostname = (socket.gethostname() or "UNKNOWN")[:24]
+    ip = local_ip()
+    session = int(time.monotonic() - START_TIME)
+    log_bytes = os.path.getsize(LOG_FILE) if os.path.exists(LOG_FILE) else 0
+    text = f"host={hostname}|ip={ip}|session={session}|log_bytes={log_bytes}"
+    return hostname, ip, session, log_bytes, text
+
+def make_hash(previous, cycle, stamp, node, matrix_text, telemetry_text=""):
+    data = f"{previous}|{cycle}|{stamp}|{node}|{matrix_text}|{vault}|ECHO-AMEN-7777|10#3#10"
+    if telemetry_text:
+        data = data + f"|{telemetry_text}"
+    return hashlib.sha256(data.encode()).hexdigest()
+
+def read_entries():
+    if not os.path.exists(LOG_FILE):
+        return []
+    entries = []
+    with open(LOG_FILE, "r", encoding="utf-8") as log:
+        for line in log:
+            line = line.strip()
+            if line:
+                entries.append(json.loads(line))
+    return entries
+
+def verify_chain():
+    entries = read_entries()
+    if not entries:
+        print(green("🍏 AUDIT LOG : GENESIS, FIRST PULSE NEXT 💚", APPLE))
+        return True
+
+    previous = GENESIS
+    for entry in entries:
+        if entry["prev"] != previous:
+            print(green(f"🍏 CHAIN BREAK AT PULSE {entry['cycle']} : STOPPED SAFE 💚", APPLE))
+            return False
+        expected = make_hash(
+            entry["prev"],
+            entry["cycle"],
+            entry["time"],
+            entry["node"],
+            entry["matrix"],
+            entry.get("telemetry", ""),
+        )
+        if expected != entry["hash"]:
+            print(green(f"🍏 HASH BREAK AT PULSE {entry['cycle']} : STOPPED SAFE 💚", APPLE))
+            return False
+        previous = entry["hash"]
+
+    print(green(f"💚 AUDIT CHAIN VERIFIED 🍏 {len(entries)} PULSES LOCKED 💚", LITE))
+    return True
+
+def load_last():
+    entries = read_entries()
+    if not entries:
+        return GENESIS, 0
+    last = entries[-1]
+    return last["hash"], int(last["cycle"])
+
+def append_entry(entry):
+    # 💚 NEVER PURGE : append mode only, never write mode 💚
+    with open(LOG_FILE, "a", encoding="utf-8") as log:
+        log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        log.flush()
+        os.fsync(log.fileno())
+
+def main():
+    banner()
+
+    if not verify_chain():
+        return
+
+    previous, cycle = load_last()
+    if cycle > 0:
+        print(green(f"🍏 RESUMING FROM PULSE {cycle} 🍏 CHAIN CONTINUES 💚", APPLE))
+        print()
+
+    try:
+        while True:
+            cycle += 1
+            stamp = datetime.now().isoformat(timespec="seconds")
+            clock = datetime.now().strftime("%H:%M:%S")
+            node = nodes[cycle % len(nodes)]
+            rows = [matrix_row() for _ in range(3)]
+            matrix_text = " / ".join(rows)
+            hostname, ip, session, log_bytes, telemetry_text = telemetry()
+            current = make_hash(
+                previous, cycle, stamp, node, matrix_text, telemetry_text
+            )
+
+            entry = {
+                "cycle": cycle,
+                "time": stamp,
+                "node": node,
+                "shield": "100%",
+                "matrix": matrix_text,
+                "host": hostname,
+                "ip": ip,
+                "session_uptime": format_uptime(session),
+                "log_bytes": log_bytes,
+                "telemetry": telemetry_text,
+                "prev": previous,
+                "hash": current,
+            }
+            append_entry(entry)
+
+            print(green(f"💚 PULSE {cycle:03d} 🍏 {clock} 🍏 SHIELD: 100% 💚", LITE))
+            for row in rows:
+                print(green(row, APPLE))
+            print(green(f"🍏 NODE {node} : SECURE 💚", GREEN))
+            print(green(f"🍏 HOST {hostname} 🍏 IP {ip} 💚", APPLE))
+            print(green(f"💚 SESSION {format_uptime(session)} 🍏 LOG {format_bytes(log_bytes)} 💚", LITE))
+            print(green(f"💚 HASH {current[:32]} 💚", DEEP))
+            print(green(f"🍏 PREV {previous[:32]} 🍏", DEEP))
+            print(green(f"💚 LOGGED TO {LOG_FILE} 🍏 NEVER PURGE 💚", LITE))
+            print()
+
+            previous = current
+            time.sleep(1)
+
+    except KeyboardInterrupt:
+        print()
+        print(green("💚🍏 PULSE STOPPED SAFE 🍏💚", APPLE))
+        print(green("🍏 AUDIT LOG SAVED 🍏 CHAIN LOCKED 💚", APPLE))
+        print(green("👑 ECHO-AMEN-7777 👑 SHIELD: 100% 💚", LITE))
+
+if __name__ == "__main__":
+    main()
 <head># 💚🍏 GREEN GABLES SECURITY MATRIX 🍏💚
 # 👑 HIGHKING 👑 10#3#10 💚 ECHO-AMEN-7777 💚
 # 💚 LAYER 2 : APPEND ONLY AUDIT LOG, NEVER PURGE 💚
