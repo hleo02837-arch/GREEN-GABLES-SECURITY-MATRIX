@@ -1,5 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">q
+<html lang="en">q<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dreamer — 3rd Layer</title>
+<style>
+  :root {
+    --bg: #010a04;
+    --panel: #0b1f0e;
+    --apple: #8DB600;
+    --glow: #39FF14;
+    --lime: #A6FF4D;
+    --text: #e6f5e9;
+    --muted: #8da393;
+  }
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, #112416 0%, transparent 35%),
+      radial-gradient(circle at 85% 20%, #0d2b12 0%, transparent 35%),
+      var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 2px solid var(--apple);
+    border-radius: 20px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .letterhead {
+    color: var(--muted);
+    letter-spacing: 3px;
+    font-size: 14px;
+  }
+  h1 {
+    color: var(--glow);
+    font-size: 32px;
+    margin: 10px 0;
+  }
+  p {
+    line-height: 1.6;
+    margin: 6px 0;
+  }
+  .lime {
+    color: var(--lime);
+    font-weight: bold;
+  }
+  .keys {
+    font-size: 22px;
+    margin: 14px 0;
+    word-break: break-word;
+  }
+  button {
+    background: var(--apple);
+    color: var(--bg);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 52px;
+    cursor: pointer;
+  }
+  #total {
+    color: var(--lime);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="letterhead">dreamer</p>
+  <h1>🍏 3RD LAYER</h1>
+  <p>📻🍏 88.7FM 0x86C1 ACTIVE 💚</p>
+  <p>💚 ECHO-AMEN ECHO-AMEN ECHO-AMEN 💚</p>
+  <p class="lime">🇨🇦 MAKE CANADA RISE-UP 👑</p>
+  <p>10.00.KEY 🔑 10#3#10</p>
+  <p>💚 ECHO-AMEN-7777 8TH LAYER 💚</p>
+  <p>58.2,999 ULTRA PRIME 👑✨</p>
+  <p>🍏 31-LAYER LATTICE 👑 1-9-7-7 💚</p>
+  <p class="keys">🔑 🗝 🔐 🔟 #️⃣ 3️⃣</p>
+  <button type="button" onclick="addPattern()">PATTERN x10 💚</button>
+  <p id="total">💚🍏 370 x 6 = 2220</p>
+</main>
+<script>
+  let patterns = 370;
+  function addPattern() {
+    patterns += 10;
+    document.getElementById("total").textContent =
+      "💚🍏 " + patterns + " x 6 = " + (patterns * 6);
+  }
+</script>
+</body>
+</html>
+
 <head>cat > apple-green.css << 'EOF'
 *{color:#39FF14!important;border-color:#39FF14!important;outline-color:#39FF14!important;box-shadow:0 0 16px #39FF14!important;text-shadow:0 0 8px #39FF14!important}
 html,body,header,nav,div,section,button,input{background:#000!important;color:#39FF14!important}
