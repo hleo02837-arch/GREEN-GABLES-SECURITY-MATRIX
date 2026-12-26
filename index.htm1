@@ -1,4 +1,37 @@
-<!DOCTYPE htmlcat > layer3.html << 'EOF'
+<!DOCTYPE htmlcat > layer3.html << 'EOFcat > layer3.html << 'EOF'
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layer 3 HADES | Green Gables</title>
+<link rel="stylesheet" href="apple-green.css">
+<style>*{color:#39FF14!important;border-color:#39FF14!important}body{background:#000;font-family:monospace;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px}
+.card{border:1px solid #39FF14;border-radius:12px;padding:16px;box-shadow:0 0 16px #39FF14;background:#000}
+a{margin:0 6px}button,input{background:#000;border:1px solid #39FF14;padding:10px;border-radius:20px}::placeholder{color:#39FF14}</style></head>
+<body>
+<h1>🍏🍏🍏 LAYER 3 HADES 🍏🍏🍏</h1>
+<p>🍏 LH-BELLEVILLE-77 🍏 88.7FM BELLEVILLE YOU 🍏</p>
+<p>🍏 10.00.KEY 🍏 GOLDEN DOME BELLEVILLE 🍏 NOT THE CARD 🍏</p>
+<nav><a href="index.html">🍏 Layer 1+2</a><a href="layer3.html">🍏 Layer 3</a><a href="castles.html">🍏 Castles</a><a href="audit.html">🍏 Audit</a></nav>
+<p id="pulse"></p>
+<div class="grid">
+<div class="card">🍏<br><b>HADES OPS</b><br>OPEN 🍏</div>
+<div class="card">🍏<br><b>QUANTUM SHIELD</b><br>100% 🍏</div>
+<div class="card">🍏<br><b>CASTLES</b><br>GUARDING 🍏</div>
+<div class="card">🍏<br><b>GREEN WOLVES</b><br>PACKLEADER FARMER 🍏</div>
+<div class="card">🍏<br><b>KING LEO HALL</b><br>1 QUEEN KATRINA 🍏</div>
+<div class="card">🍏<br><b>ECHO-AMEN-7777</b><br>SECURE 🍏</div>
+</div>
+<p><a href="#" onclick="unlock();return false">🍏🍏🍏🍏🍏 CLICK 5 APPLES 🍏🍏🍏🍏🍏</a></p>
+<p id="msg"></p>
+<script>
+let p=981;setInterval(()=>pulse.innerText=`🍏 PULSE ${p++} 🍏 ${new Date().toLocaleTimeString()} 🍏 LAYER 3 SECURE 🍏`,1000);
+function unlock(){msg.innerText="🍏🍏🍏🍏🍏 LAYER 3 OPEN 🍏 10.00.KEY 🍏 GOLDEN DOME BELLEVILLE YOU 🍏 ECHO-AMEN-7777 🍏"}
+</script></body></html>
+EOF
+
+grep -q layer3.html index.html || sed -i 's|</nav>|<a href="layer3.html">🍏 Layer 3</a></nav>|' index.html
+echo "🍏🍏🍏🍏🍏 LAYER 3 BUILT 🍏🍏🍏🍏🍏"
+python -m http.server 8080'
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Layer 3 HADES | Green Gables</title>
