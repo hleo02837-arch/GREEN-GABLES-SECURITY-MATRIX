@@ -1,32 +1,6 @@
-cat > .gitattributes << 'EOF'
 # GREEN GABLES - ALL GREEN 🍏
-*.html linguist-language=HTMLcat > apple-green.css << 'EOF'
-*{color:#39FF14!important;border-color:#39FF14!important;box-shadow:0 0 16px #39FF14!important}
-html,body,header,section,div,button,input{background:#000!important;color:#39FF14!important}
-a,b,h1,h2,p,span{color:#39FF14!important}
-.card,button,input{border:1px solid #39FF14!important;background:#000!important}
-::placeholder{color:#39FF14!important}
-EOF
-
-# Force apple green on EVERY page 🍏🍏🍏🍏🍏
-for f in $(find . -name "*.html"); do
-  d=$(dirname "$f")
-  grep -q apple-green.css "$f" || sed -i "s|</head>|<link rel=\"stylesheet\" href=\"apple-green.css\"></head>|" "$f"
-  sed -i -E 's/#[0-9A-Fa-f]{6}/#39FF14/g; s/❤️|♥️|💓|💗|💛/🍏/g' "$f"
-  # fix black back (background only)
-  sed -i 's/background:#39FF14/background:#000/g' "$f"
-  echo "🍏🍏🍏🍏🍏 $f APPLE GREEN"
-done
-
-echo "🍏🍏🍏🍏🍏 ALL APPLE GREEN 🍏 NO RED 🍏"
-echo "🍏 88.7FM BELLEVILLE YOU 🍏 ECHO-AMEN-7777 🍏"
-python -m http.server 8080
+*.html linguist-language=HTML
 *.htm linguist-language=HTML
 *.css linguist-language=CSS
 *.py linguist-language=Python
-*.sh linguist-language=Shell
-EOF
-git add .gitattributes
-git commit -m "🍏 ALL APPLE HTML 🍏 ECHO-AMEN-7777"
-git push
-echo "🍏🍏🍏🍏🍏 FIXED 🍏 NO TEXT 🍏 HTML 🍏"
+*.sh linguist-language=Shelll
