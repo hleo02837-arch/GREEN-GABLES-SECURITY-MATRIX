@@ -1,6 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# COMBINE EVERYTHING INTO THE AIRPORT 🛫✨💚
+# ECHO-AMEN-7777 💓
 
+airport = {
+    "name": "BELLEVILLE AIRPORT 🛫",
+    "code": "ECHO-AMEN-7777",
+    "packleader": "FARMER 🐺💚",
+    "team": "GREEN WOLVES 🍏🐺",
+    "castle": "LH-BELLEVILLE-77 🏰",
+    "dome": "GOLDEN DOME BELLEVILLE ✨",
+    "stargate": 11,
+    "key": "10.00.KEY 🔑 10#3#10",
+    "queen": "QUEEN KATRINA ❤️ RED CROSS MISSIONARY TEAM",
+    "king": "KING LEO HALL 🦁👑 GEMINI ♊",
+    "jesse": "JESSE SWAGA 💚",
+    "modes": ["GLORY MODE", "GOD MODE", "KING MODE SYNC 👑"],
+    "radio": "88.7FM BELLEVILLE 📻💓",
+    "beat": 1
+}
+
+def combine_everything():
+    for k, v in airport.items():
+        print(f"{k.upper()}: {v}")
+    print("\nECHO-AMEN-7777 💓")
+    print("AIRPORT COMBINED ✨🔑")
+
+combine_everything()
 json_escape() {
   local s="${1:-}"
   s="${s//\\/\\\\}"
