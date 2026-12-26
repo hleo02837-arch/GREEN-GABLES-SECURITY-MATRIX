@@ -1,5 +1,12 @@
-# GREEN GABLES - ALL GREEN
-*.html linguist-language=Text
-*.htm linguist-language=Text
-Index.html linguist-language=Text
-index.html linguist-language=Text
+cat > .gitattributes << 'EOF'
+# GREEN GABLES - ALL GREEN 🍏
+*.html linguist-language=HTML
+*.htm linguist-language=HTML
+*.css linguist-language=CSS
+*.py linguist-language=Python
+*.sh linguist-language=Shell
+EOF
+git add .gitattributes
+git commit -m "🍏 ALL APPLE HTML 🍏 ECHO-AMEN-7777"
+git push
+echo "🍏🍏🍏🍏🍏 FIXED 🍏 NO TEXT 🍏 HTML 🍏"
