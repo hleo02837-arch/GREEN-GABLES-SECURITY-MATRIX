@@ -1,6 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en">q
+<head>cat > apple-green.css << 'EOF'
+*{color:#39FF14!important;border-color:#39FF14!important;outline-color:#39FF14!important;box-shadow:0 0 16px #39FF14!important;text-shadow:0 0 8px #39FF14!important}
+html,body,header,nav,div,section,button,input{background:#000!important;color:#39FF14!important}
+a,b,h1,h2,h3,p,span{color:#39FF14!important}
+button,input{border:1px solid #39FF14!important}
+.card{border:1px solid #39FF14!important;background:#000!important}
+::placeholder{color:#39FF14!important}
+EOF
+
+# Kill ALL other colours + coloured hearts in every file
+sed -i -E 's/#[0-9A-Fa-f]{3,8}/#39FF14/g; s/rgb\([^)]*\)/#39FF14/g; s/red|blue|yellow|gold|pink|purple|orange|white|grey|gray/#39FF14/gI; s/❤️|♥️|💓|💛|💜|💙|🧡|🤍|🖤/💚/g' *.html *.css *.md
+
+# Force apple-green.css into every page
+for f in *.html; do
+  grep -q apple-green.css "$f" || sed -i 's|</head>|<link rel="stylesheet" href="apple-green.css"></head>|' "$f"
+  echo "🍏 $f = #39FF14 ONLY ✅"
+done
+
+grep -R -i -E "red|blue|yellow|gold|pink|#FF0000|#FFD700" *.html *.css || echo "✅🍏 NO OTHER COLOUR FOUND 💚"
+echo "🍏 ALL GREEN APPLE 💚 LH-BELLEVILLE-77 🏰"
+echo "88.7FM BELLEVILLE YOU 📻💚 ECHO-AMEN-7777 💚"
+python -m http.server 8080
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ecfdf5">
